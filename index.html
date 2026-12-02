@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmet Akif Oltulu</title>
+<meta name="description" content="Mehmet Akif Oltulu - independent researcher, Istanbul. Nine DOI-registered records across zeta functions and the Weil quadratic form and extremal combinatorics, with Lean 4 proofs and Bitcoin-anchored timestamps.">
+<meta name="theme-color" content="#010409">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/">
+<meta property="og:title" content="Mehmet Akif Oltulu">
+<meta property="og:description" content="Independent researcher, Istanbul. Two lines of work, each published under its own DOI, timestamped into Bitcoin and machine-checked in Lean 4.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/">
+<meta property="og:type" content="profile">
+<link id="fav" rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --d1:#04060a;            /* sayfa */
+  --d2:#070b12;            /* panel */
+  --d3:#0a0f18;            /* yukseltilmis yuzey */
+  --nc:#bcd6f0;            /* birincil vurgu (eski neon camgobegi yerine) */
+  --np:#8ba7c6;            /* ikincil */
+  --ng:#a2c9b7;            /* olumlu */
+  --ny:#d9caa9;            /* sicak */
+  --tx:#c4d0de;            /* govde metni */
+  --dim:#5d7894;           /* sonuk */
+  --line:rgba(162,196,226,.13);
+  --line2:rgba(162,196,226,.26);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--d1);color:var(--tx);
+  font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  font-weight:300;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:rgba(188,214,240,.22);color:#fff;}
+a{color:var(--nc);}
+
+/* ── arka plan alani ──────────────────────────────────────────── */
+#zc-bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bgveil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 140% 100% at 50% 32%,transparent 0%,transparent 50%,rgba(4,6,10,.42) 76%,rgba(4,6,10,.88) 100%);}
+
+/* ── nav ──────────────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,4vw,46px);
+  background:rgba(4,6,10,.62);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#e8f0fa;text-decoration:none;}
+.logo span{color:var(--dim);}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px);}
+.nav-link{font-family:'JetBrains Mono',monospace;font-weight:300;
+  font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;
+  transition:color .35s;}
+.nav-link:hover{color:#e8f0fa;}
+.lang-switcher{position:relative;}
+.lang-btn{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;
+  color:var(--dim);background:transparent;border:1px solid var(--line);
+  padding:7px 12px;cursor:pointer;transition:.35s;}
+.lang-btn:hover{color:#e8f0fa;border-color:var(--line2);}
+.lang-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:148px;
+  background:rgba(7,11,18,.96);backdrop-filter:blur(14px);
+  border:1px solid var(--line);display:none;}
+.lang-dropdown.open{display:block;}
+.lang-dropdown a{display:block;padding:11px 15px;font-size:.78rem;color:var(--tx);
+  text-decoration:none;cursor:pointer;transition:background .3s;}
+.lang-dropdown a:hover{background:rgba(162,196,226,.07);}
+
+/* ── hero ─────────────────────────────────────────────────────── */
+.hero{position:relative;z-index:3;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px clamp(18px,5vw,40px) 90px;}
+.hero-glow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+  width:min(1000px,96vw);height:min(720px,88vh);pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(4,6,10,.80) 0%,rgba(4,6,10,.52) 44%,transparent 76%);
+  opacity:var(--scrim,1);}
+.badge{font-family:'JetBrains Mono',monospace;font-weight:200;
+  font-size:clamp(.5rem,1.4vw,.66rem);letter-spacing:.42em;color:var(--dim);
+  text-transform:uppercase;margin-bottom:clamp(26px,5vh,44px);}
+h1{font-weight:300;font-size:clamp(2.6rem,12vw,9rem);line-height:.94;
+  letter-spacing:clamp(.05em,1.3vw,.2em);text-indent:clamp(.05em,1.3vw,.2em);
+  color:#f3f8ff;margin-bottom:clamp(18px,3vh,28px);opacity:var(--adop,1);}
+.subtitle{font-family:'JetBrains Mono',monospace;font-weight:200;
+  font-size:clamp(.55rem,1.5vw,.74rem);letter-spacing:.3em;color:var(--dim);
+  text-transform:uppercase;margin-bottom:clamp(24px,4vh,34px);}
+.hero-desc{max-width:62ch;font-size:clamp(.95rem,2.1vw,1.07rem);line-height:1.9;
+  color:#93a7bd;margin:0 auto clamp(32px,5vh,46px);}
+.hero-desc strong{font-weight:400;}
+.cyan{color:var(--nc);} .green{color:var(--ng);} .highlight{color:#eaf2fb;}
+
+.stats{display:flex;gap:clamp(22px,6vw,64px);justify-content:center;flex-wrap:wrap;
+  margin-bottom:clamp(32px,5vh,46px);}
+.stat{min-width:92px;}
+.stat-val{display:block;font-weight:300;font-size:clamp(1.5rem,4.4vw,2.3rem);
+  color:#eaf2fb;letter-spacing:.02em;}
+.stat-label{display:block;font-family:'JetBrains Mono',monospace;font-weight:200;
+  font-size:.56rem;letter-spacing:.22em;color:var(--dim);margin-top:7px;text-transform:uppercase;}
+
+.btn-group{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;}
+.btn{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.67rem;
+  letter-spacing:.3em;text-transform:uppercase;text-decoration:none;
+  padding:15px 30px;border:1px solid;transition:.45s cubic-bezier(.16,1,.3,1);}
+.btn-primary{color:#05080d;background:var(--nc);border-color:var(--nc);}
+.btn-primary:hover{background:#fff;border-color:#fff;letter-spacing:.38em;}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(162,196,226,.02);}
+.btn-secondary:hover{color:#fff;border-color:rgba(190,220,250,.55);background:rgba(162,196,226,.07);letter-spacing:.38em;}
+
+/* ── bolumler ─────────────────────────────────────────────────── */
+section{position:relative;z-index:3;max-width:1140px;margin:0 auto;
+  padding:clamp(70px,11vh,120px) clamp(18px,5vw,40px);}
+.section-tag{display:block;font-family:'JetBrains Mono',monospace;font-weight:200;
+  font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;
+  margin-bottom:18px;}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.2;
+  letter-spacing:.01em;color:#eef4fc;margin-bottom:14px;}
+.section-sub{font-size:clamp(.88rem,2vw,1rem);color:#8296ac;max-width:70ch;
+  margin-bottom:clamp(34px,5vh,52px);line-height:1.85;}
+.divider{position:relative;z-index:3;height:1px;max-width:1140px;
+  margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent);}
+
+/* ── kartlar ──────────────────────────────────────────────────── */
+.features{display:grid;gap:clamp(14px,2vw,20px);
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.feature-card{position:relative;padding:clamp(22px,3vw,30px);
+  background:rgba(10,15,24,.46);border:1px solid var(--line);
+  transition:border-color .55s,background .55s,transform .55s cubic-bezier(.16,1,.3,1);}
+.feature-card:hover{border-color:var(--line2);background:rgba(13,19,30,.7);transform:translateY(-3px);}
+.feature-icon{display:block;font-size:1.5rem;margin-bottom:16px;color:var(--nc);line-height:1;}
+.feature-title{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.7rem;
+  letter-spacing:.2em;color:#e4eef9;margin-bottom:12px;text-transform:uppercase;}
+.feature-desc{font-size:.93rem;line-height:1.8;color:#8296ac;}
+a.feature-card{text-decoration:none;display:block;}
+a.feature-card .feature-title{color:var(--nc);}
+a.feature-card:hover .feature-title{color:#fff;}
+
+/* ── tablo ────────────────────────────────────────────────────── */
+.comp-wrapper{overflow-x:auto;border:1px solid var(--line);background:rgba(8,12,19,.5);}
+.comp-table{width:100%;border-collapse:collapse;min-width:720px;}
+.comp-table th{font-family:'JetBrains Mono',monospace;font-weight:300;
+  font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;
+  text-align:left;padding:17px 18px;border-bottom:1px solid var(--line2);
+  background:rgba(162,196,226,.03);white-space:nowrap;}
+.comp-table td{padding:16px 18px;border-bottom:1px solid var(--line);
+  font-size:.88rem;color:#94a7bc;vertical-align:top;}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:hover td{background:rgba(162,196,226,.035);color:#c8d6e6;}
+.comp-table a{color:var(--nc);text-decoration:none;border-bottom:1px solid transparent;transition:.3s;}
+.comp-table a:hover{border-bottom-color:var(--nc);}
+.ok,.good{color:var(--ng);}
+
+/* ── olcum paneli ─────────────────────────────────────────────── */
+.demo-container{position:relative;padding:clamp(24px,3.4vw,38px);
+  background:rgba(8,12,19,.55);border:1px solid var(--line);}
+.demo-container::before{content:'';position:absolute;left:0;top:0;width:34px;height:1px;background:var(--nc);opacity:.5;}
+.demo-label{font-family:'JetBrains Mono',monospace;font-weight:200;font-size:.58rem;
+  letter-spacing:.28em;color:var(--dim);text-transform:uppercase;margin-bottom:20px;}
+.demo-output{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.76rem;
+  line-height:2.1;color:#93a7bd;}
+.demo-metrics{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
+.metric{padding:16px;background:rgba(162,196,226,.03);border:1px solid var(--line);}
+.metric-val{display:block;font-weight:300;font-size:1.3rem;color:#eaf2fb;letter-spacing:.02em;}
+.metric-label{display:block;font-family:'JetBrains Mono',monospace;font-weight:200;
+  font-size:.54rem;letter-spacing:.2em;color:var(--dim);margin-top:7px;text-transform:uppercase;}
+
+/* ── footer ───────────────────────────────────────────────────── */
+footer{position:relative;z-index:3;text-align:center;
+  padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);
+  border-top:1px solid var(--line);}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;
+  color:#dce7f3;margin-bottom:16px;}
+.footer-sub{font-family:'JetBrains Mono',monospace;font-weight:200;font-size:.58rem;
+  letter-spacing:.24em;color:var(--dim);text-transform:uppercase;}
+
+@media(max-width:720px){
+  .nav-links{gap:12px;}
+  .nav-link{font-size:.55rem;letter-spacing:.16em;}
+  .hero{min-height:92vh;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+
+/* ── film greni ──────────────────────────────────────────────── */
+#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.030;
+  background-repeat:repeat;background-size:128px 128px;mix-blend-mode:overlay;}
+/* ── baslik harfleri ─────────────────────────────────────────── */
+.hero h1 .ltr{display:inline-block;opacity:0;filter:blur(16px);
+  transform:translateY(26px) rotateX(38deg);transform-origin:50% 100%;
+  animation:ltrin 1.5s forwards cubic-bezier(.16,1,.3,1);}
+@keyframes ltrin{to{opacity:1;filter:blur(0);transform:translateY(0) rotateX(0);}}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .ltr{opacity:1;filter:none;transform:none;animation:none;}
+  #grain{display:none;}
+}
+
+/* ── canli alet kontrolu ─────────────────────────────────────── */
+.ctrl{display:flex;align-items:center;gap:clamp(10px,2vw,20px);margin:16px 0 18px;flex-wrap:wrap;}
+.pre{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.64rem;letter-spacing:.16em;
+  color:var(--tx);background:rgba(162,196,226,.03);border:1px solid var(--line);
+  padding:10px 15px;cursor:pointer;white-space:nowrap;transition:.35s;}
+.pre:hover{color:#fff;border-color:var(--line2);background:rgba(162,196,226,.09);}
+.slide{flex:1 1 180px;min-width:150px;height:2px;appearance:none;-webkit-appearance:none;
+  background:linear-gradient(90deg,var(--nc),var(--ny));outline:none;cursor:ew-resize;}
+.slide::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:#eaf2fb;border:1px solid rgba(4,6,10,.7);cursor:ew-resize;}
+.slide::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#eaf2fb;border:none;cursor:ew-resize;}
+.demo-output.olcum{color:#9fc0dc;}
+.demo-output.arada{color:var(--ny);}
+
+#ipucu{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.24em;
+  color:var(--dim);white-space:nowrap;transition:opacity .6s;}
+
+/* ── SIRA imleci: yildiz + sintilasyon ────────────────────────
+   Sintilasyon yildizin degil ATMOSFERIN izidir: kabin izi.
+   --p parlaklik (sintilasyon), --o odak (0 gorme siniri / 1 kirinim
+   siniri), --w sicak kayma (sonerken atmosferik kizarma).
+   ─────────────────────────────────────────────────────────── */
+html.nis, html.nis body, html.nis a, html.nis button, html.nis .feature-card{cursor:none;}
+html.nis input, html.nis textarea, html.nis select{cursor:auto;}
+html.nis .slide{cursor:ew-resize;}
+#nisan{position:fixed;left:0;top:0;z-index:60;pointer-events:none;
+  width:0;height:0;opacity:0;transition:opacity .5s;will-change:transform;
+  --p:.78; --o:0; --w:0;}
+#nisan.on{opacity:1;}
+#nisan i{position:absolute;left:0;top:0;display:block;}
+
+/* HALE — gorme diski (seeing): odakta daralir */
+#nisan .hale{width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(216,236,255,.44) 0%, rgba(188,214,240,.19) 23%,
+    rgba(150,190,232,.080) 45%, rgba(118,163,214,.026) 66%, transparent 78%);
+  transform:scale(calc(1 - .47*var(--o)));
+  opacity:calc(.40 + .60*var(--p) - .12*var(--o));}
+
+/* SICAK HALE — sonerken one gecer (kirmizilasma) */
+#nisan .sicak{width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(217,202,169,.38) 0%, rgba(217,202,169,.13) 29%, transparent 60%);
+  transform:scale(calc(1 - .47*var(--o)));
+  opacity:calc(var(--w) * .82);}
+
+/* KIRINIM DIKENLERI — dort kol; odakta uzar ve keskinlesir */
+#nisan .diken{height:1px;width:116px;margin:-.5px 0 0 -58px;
+  background:linear-gradient(90deg,transparent 0%,rgba(188,214,240,0) 7%,
+    rgba(203,226,251,.46) 42%,rgba(240,248,255,.95) 50%,
+    rgba(203,226,251,.46) 58%,rgba(188,214,240,0) 93%,transparent 100%);
+  opacity:calc((.08 + .32*var(--p)) * (.34 + .66*var(--o)));
+  transform:rotate(var(--a,0deg)) scaleX(calc(.40 + .28*var(--p) + .36*var(--o)));}
+#nisan .diken.ince{width:74px;margin-left:-37px;
+  opacity:calc((.05 + .17*var(--p)) * (.22 + .78*var(--o)));}
+
+/* CEKIRDEK — her zaman keskin: isaret buradadir */
+#nisan .cekirdek{width:3.4px;height:3.4px;margin:-1.7px 0 0 -1.7px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 6px 1.5px rgba(228,241,255,.82), 0 0 15px 3px rgba(168,204,245,.40);
+  opacity:calc(.70 + .30*var(--p));
+  transform:scale(calc(.84 + .16*var(--p) + .20*var(--o)));}
+
+/* ESLI YILDIZ — Sirius B. Yalnizca odakta gorunur:
+   kap kalkinca ortaya cikan ikinci cisim. Kayma 11.3px = 11.333" (2023). */
+#nisan .esli{width:1.7px;height:1.7px;margin:-.85px 0 0 -.85px;border-radius:50%;
+  background:var(--ny);box-shadow:0 0 3px 1px rgba(217,202,169,.46);
+  transform:translate(11.3px,-7.6px);
+  opacity:calc(var(--o) * var(--o) * .92);}
+
+#nisan.bas .cekirdek{transform:scale(.60);}
+#nisan.bas .hale{transform:scale(.70);}
+@media (hover:none),(pointer:coarse){ #nisan{display:none;} html.nis,html.nis body{cursor:auto;} }
+@media(prefers-reduced-motion:reduce){ #nisan .sicak{opacity:0;} }
+</style>
+</head>
+<body>
+
+<canvas id="zc-bg"></canvas>
+<div class="bgveil"></div>
+<div id="grain"></div>
+<div id="nisan" aria-hidden="true"><i class="hale"></i><i class="sicak"></i><i class="diken" style="--a:0deg"></i><i class="diken" style="--a:90deg"></i><i class="diken ince" style="--a:45deg"></i><i class="diken ince" style="--a:135deg"></i><i class="cekirdek"></i><i class="esli"></i></div>
+
+<nav>
+  <a href="#" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="#record" class="nav-link" data-i18n="nav_record">RECORD</a>
+    <a href="#demo" class="nav-link" data-i18n="nav_measured">MEASURED</a>
+    <a href="#priority" class="nav-link" data-i18n="nav_priority">PRIORITY</a>
+    <a href="#video" class="nav-link" id="navVideo" data-i18n="nav_video" style="display:none">VIDEO</a>
+    <a href="#code" class="nav-link" data-i18n="nav_code">CODE</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">&#127760; EN</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <a onclick="setLang('en')">&#127482;&#127480; English</a>
+        <a onclick="setLang('tr')">&#127481;&#127479; T&uuml;rk&ccedil;e</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <span class="badge" data-i18n="badge">&#9656; 9 DOI &middot; BITCOIN-ANCHORED &middot; LEAN 4 VERIFIED</span>
+  <h1>OLTULU</h1>
+  <p class="subtitle" data-i18n="subtitle">// MEHMET AK&#304;F OLTULU &middot; INDEPENDENT RESEARCHER &middot; ISTANBUL //</p>
+  <p class="hero-desc" data-i18n="hero_desc">Independent research, <strong class="cyan">each line published under its own DOI</strong>. Every result is pre-registered before it is run, sealed, timestamped against the Bitcoin blockchain, and carried through to a <strong class="green">Lean 4 proof</strong> where it can be stated formally.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-val">9</span><span class="stat-label" data-i18n="stat_doi">DOI REGISTERED</span></div>
+    <div class="stat"><span class="stat-val">2</span><span class="stat-label" data-i18n="stat_lines">LINES OF WORK</span></div>
+    <div class="stat"><span class="stat-val">2</span><span class="stat-label" data-i18n="stat_lean">LEAN REPOSITORIES</span></div>
+    <div class="stat"><span class="stat-val">2026</span><span class="stat-label" data-i18n="stat_since">RECORD OPENED</span></div>
+  </div>
+  <div class="btn-group">
+    <a href="#record" class="btn btn-primary" data-i18n="btn_record">VIEW THE RECORD</a>
+    <a href="https://orcid.org/0009-0003-0928-0854" class="btn btn-secondary">ORCID</a>
+    <a href="#" class="btn btn-secondary" id="ytChip" style="display:none">YOUTUBE</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FOUR LINES -->
+<section>
+  <span class="section-tag" data-i18n="feat_tag">// LINES OF WORK</span>
+  <h2 class="section-title" data-i18n="feat_title">Two lines, one standard</h2>
+  <p class="section-sub" data-i18n="feat_sub">Each line published under its own DOI, each date held by a third party</p>
+  <div class="features">
+    <div class="feature-card"><span class="feature-icon" style="color:var(--nc);font-family:'Space Grotesk',sans-serif">&zeta;</span><div class="feature-title" data-i18n="f1_title">ZETA / WEIL &middot; 4 DOI</div><p class="feature-desc" data-i18n="f1_desc">Finite truncations of the Weil quadratic form: the silent-subspace dimension theorem, per-zero exclusion bounds, index-law extensions, and a positivity lock that counts off-line zeros on Epstein zeta functions.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="color:var(--np);font-family:'Space Grotesk',sans-serif">&Sigma;</span><div class="feature-title" data-i18n="f2_title">COMBINATORICS &middot; 1 DOI</div><p class="feature-desc" data-i18n="f2_desc">An equal-modulus family for Erd&#337;s Problem #973, published together with its witnesses, an independent checker, Lean 4 files and OpenTimestamps proofs.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RECORD -->
+<section id="record">
+  <span class="section-tag" data-i18n="comp_tag">// RECORD</span>
+  <h2 class="section-title" data-i18n="comp_title">Papers and notes</h2>
+  <p class="section-sub" data-i18n="comp_sub">Concept DOIs, always resolving to the current version &middot; dates are DataCite registration timestamps</p>
+  <div class="comp-wrapper">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th data-i18n="th_title">TITLE</th>
+          <th data-i18n="th_area">AREA</th>
+          <th data-i18n="th_reg">REGISTERED</th>
+          <th data-i18n="th_ver">VER</th>
+          <th data-i18n="th_doi">DOI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>&#9889; WEIL-POSITIVITY LOCK &middot; EPSTEIN</td>
+          <td class="good" data-i18n="a_zeta">Zeta / Weil</td>
+          <td class="good">2026-10-18</td>
+          <td class="good">1.0.1</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.23458944" style="color:inherit;text-decoration:none">23458944</a></td>
+        </tr>
+        <tr>
+          <td>ERD&#336;S #973 EQUAL-MODULUS FAMILY</td>
+          <td class="ok" data-i18n="a_comb">Combinatorics</td>
+          <td>2026-11-25</td>
+          <td>1.0</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.24543534" style="color:inherit;text-decoration:none">24543534</a></td>
+        </tr>
+        <tr>
+          <td>INDEX LAW &amp; RESOLVENT LOCK IN LEAN 4</td>
+          <td class="ok" data-i18n="a_formal">Formal verification</td>
+          <td>2026-10-22</td>
+          <td>1.0</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.23561286" style="color:inherit;text-decoration:none">23561286</a></td>
+        </tr>
+        <tr>
+          <td>ODD-SECTOR &amp; INDEX-LAW EXTENSIONS (CvS)</td>
+          <td class="ok" data-i18n="a_zeta2">Zeta / Weil</td>
+          <td>2026-10-18</td>
+          <td>2.2</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.23459269" style="color:inherit;text-decoration:none">23459269</a></td>
+        </tr>
+        <tr>
+          <td>PER-ZERO EXCLUSION BOUNDS</td>
+          <td class="ok" data-i18n="a_zeta3">Zeta / Weil</td>
+          <td>2026-10-08</td>
+          <td>0.4.1</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.23237558" style="color:inherit;text-decoration:none">23237558</a></td>
+        </tr>
+        <tr>
+          <td>SILENT SUBSPACES IN FINITE TRUNCATIONS</td>
+          <td class="ok" data-i18n="a_zeta4">Zeta / Weil</td>
+          <td>2026-09-12</td>
+          <td>v5</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.22730006" style="color:inherit;text-decoration:none">22730006</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(162,196,226,.32);margin-top:12px;letter-spacing:1px;" data-i18n="comp_note">* SOFTWARE AND FORMAL PROOFS &mdash; Erd&#337;s #973 witnesses, checker and OpenTimestamps proofs: <a href="https://doi.org/10.5281/zenodo.24545123">10.5281/zenodo.24545123</a> &middot; tw-silent-subspace reproduction code and Lean 4 verification: <a href="https://doi.org/10.5281/zenodo.23724476">10.5281/zenodo.23724476</a> &middot; cvs-index-law-lean: <a href="https://doi.org/10.5281/zenodo.23605690">10.5281/zenodo.23605690</a></p>
+</section>
+
+<div class="divider"></div>
+
+<!-- MEASURED -->
+<section id="demo">
+  <span class="section-tag" data-i18n="demo_tag">// MEASURED</span>
+  <h2 class="section-title" data-i18n="demo_title">The instrument, calibrated</h2>
+  <p class="section-sub" data-i18n="demo_sub">Epstein positivity lock &middot; DOI 23458944 &middot; critical strip drawn to scale</p>
+  <div class="demo-container">
+    <div class="demo-label" data-i18n="demo_input_label">// CRITICAL STRIP &mdash; ZEROS OF A TWO-DIMENSIONAL EPSTEIN ZETA FUNCTION</div>
+    <canvas id="strip" width="880" height="300" style="display:block;width:100%;height:auto;background:var(--d3);border:1px solid rgba(188,214,240,.2);margin-bottom:0"></canvas>
+    <div class="ctrl">
+      <button class="pre" id="preA" type="button">D = 7</button>
+      <input id="mix" class="slide" type="range" min="0" max="1000" value="0" step="1" aria-label="lattice">
+      <button class="pre" id="preB" type="button">&Delta; = 0.800942&hellip;</button>
+    </div>
+    <div class="demo-output" id="stripOut"></div>
+    <div class="demo-metrics" style="margin-top:18px">
+      <div class="metric"><span class="metric-val" id="mK">0</span><span class="metric-label" id="lK">&kappa; &middot; INDEX</span></div>
+      <div class="metric"><span class="metric-val" id="mLock">CLOSED</span><span class="metric-label" id="lLock">RESOLVENT LOCK</span></div>
+      <div class="metric"><span class="metric-val" id="mDev">0</span><span class="metric-label" id="lDev">DEVIATION FROM 1/2</span></div>
+      <div class="metric"><span class="metric-val" id="mH">&mdash;</span><span class="metric-label" id="lH">HEIGHT t</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO -->
+<section id="video" style="display:none">
+  <span class="section-tag" data-i18n="vid_tag">// VIDEO</span>
+  <h2 class="section-title" data-i18n="vid_title">Explainers</h2>
+  <p class="section-sub" data-i18n="vid_sub">Short visual accounts of the same results, with real numbers</p>
+  <div class="features" id="vidGrid"></div>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(162,196,226,.32);margin-top:16px;letter-spacing:1px;">
+    <a href="#" id="ytAll" data-i18n="vid_all">&#9656; ALL VIDEOS ON THE CHANNEL</a>
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRIORITY -->
+<section id="priority">
+  <span class="section-tag" data-i18n="pr_tag">// PRIORITY AND VERIFICATION</span>
+  <h2 class="section-title" data-i18n="pr_title">Three independent dates on every result</h2>
+  <p class="section-sub" data-i18n="pr_sub">Worked example &mdash; the Epstein positivity-lock note, 18 October 2026</p>
+  <div class="features">
+    <div class="feature-card"><span class="feature-icon" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--ng)">20:23:55 UTC</span><div class="feature-title" data-i18n="p1_title">PAPER BUILT</div><p class="feature-desc" data-i18n="p1_desc">The PDF carries its own creation timestamp, 18 October 2026.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--ng)">20:55:11 UTC</span><div class="feature-title" data-i18n="p2_title">DOI REGISTERED</div><p class="feature-desc" data-i18n="p2_desc">DataCite registers 10.5281/zenodo.23458944 to the second, with the ORCID attached.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--ng)">21:47:12 UTC</span><div class="feature-title" data-i18n="p3_title">CORRECTED VERSION</div><p class="feature-desc" data-i18n="p3_desc">Corrections are published as new versions rather than quiet edits: 10.5281/zenodo.23459816.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--np)">22 OCT 2026</span><div class="feature-title" data-i18n="p4_title">ANCHORED IN BITCOIN</div><p class="feature-desc" data-i18n="p4_desc">The sealed AES-256 archive's SHA-256 is timestamped through OpenTimestamps and confirmed in the Bitcoin blockchain. Nothing in that chain depends on my word.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CODE -->
+<section id="code">
+  <span class="section-tag" data-i18n="code_tag">// CODE AND MACHINE CHECKING</span>
+  <h2 class="section-title" data-i18n="code_title">Open repositories, hostile tests</h2>
+  <p class="section-sub" data-i18n="code_sub">Three standard axioms, no sorry, and negative controls that must fail to compile</p>
+  <div class="features">
+    <div class="feature-card"><span class="feature-icon" style="color:var(--nc);font-family:'JetBrains Mono',monospace;font-size:1rem">&#9656; LEAN 4</span><div class="feature-title"><a href="https://github.com/akifoltu-ui/tw-silent-subspace" style="color:var(--nc);text-decoration:none">AKIFOLTU-UI / TW-SILENT-SUBSPACE</a></div><p class="feature-desc" data-i18n="c1_desc">Reproduction code and the Lean 4 proof of the silent-subspace dimension theorem, with interval-arithmetic certificates and negative controls.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="color:var(--nc);font-family:'JetBrains Mono',monospace;font-size:1rem">&#9656; LEAN 4</span><div class="feature-title"><a href="https://github.com/akifoltu-ui/cvs-index-law-lean" style="color:var(--nc);text-decoration:none">AKIFOLTU-UI / CVS-INDEX-LAW-LEAN</a></div><p class="feature-desc" data-i18n="c2_desc">The index law and the resolvent lock, formalised in Lean 4, with signed release tags and a published axiom audit.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="color:var(--ng);font-family:'JetBrains Mono',monospace;font-size:1rem">&#9656; ORCID</span><div class="feature-title"><a href="https://orcid.org/0009-0003-0928-0854" style="color:var(--ng);text-decoration:none">0009-0003-0928-0854</a></div><p class="feature-desc" data-i18n="c3_desc">The permanent record. Independent checking of any result here is welcome; the fastest route is LinkedIn.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+</footer>
+
+<style>
+a.feature-card{text-decoration:none;display:block;}
+a.feature-card .feature-title{color:var(--nc);}
+a.feature-card:hover .feature-title{text-shadow:0 0 12px var(--nc);}
+#video .feature-icon{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--np);letter-spacing:2px;}
+</style>
+<script>
+/* ══════════════════════════════════════════
+   YOUTUBE — BURAYA LINKLERI YAPISTIR
+   Kanal adresini ve videolari buraya yaz; bolum kendiliginden gorunur.
+   url bos birakilan video LISTELENMEZ.
+   ══════════════════════════════════════════ */
+var YOUTUBE_CHANNEL = 'https://www.youtube.com/@DeepStructureLab';
+var VIDEOS = [
+  { url:   'https://www.youtube.com/watch?v=UUY1-QTNtHY',
+    sure:  '2:41',
+    baslik_en: 'Alpöge Proved It. But Why ½?',
+    baslik_tr: 'Peki Ama Neden ½?',
+    ozet_en:   "Alpöge proved it, and a machine checked every step. But there is still no human-readable account of why it is true. Why does every zero sit at exactly ½? A 2-minute visual answer with real numbers.",
+    ozet_tr:   "Alpöge ispatladı, her adımını bir makine denetledi. Ama neden doğru olduğunu anlatan, insanın okuyabileceği bir açıklama hâlâ yok. Neden her sıfır tam ½'de duruyor? Gerçek sayılarla 2 dakikalık görsel bir cevap." }
+];
+
+(function(){
+  var grid=document.getElementById('vidGrid'), sec=document.getElementById('video');
+  if(!grid||!sec) return;
+  var liste=VIDEOS.filter(function(v){ return v.url && v.url.indexOf('http')===0; });
+  if(!liste.length) return;                       // link yoksa bolum gizli kalir
+  liste.forEach(function(v){
+    var a=document.createElement('a');
+    a.className='feature-card'; a.href=v.url; a.target='_blank'; a.rel='noopener';
+    a.innerHTML='<span class="feature-icon">&#9656; '+(v.sure||'')+'</span>'+
+                '<div class="feature-title" data-vid="baslik">'+v.baslik_en+'</div>'+
+                '<p class="feature-desc" data-vid="ozet">'+v.ozet_en+'</p>';
+    a._v=v; grid.appendChild(a);
+  });
+  sec.style.display='';
+  if(YOUTUBE_CHANNEL){
+    ['navVideo','ytChip','ytAll'].forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      if(id!=='navVideo') el.href=YOUTUBE_CHANNEL;
+      el.style.display='';
+    });
+  }
+})();
+function videoDili(lang){
+  document.querySelectorAll('#vidGrid .feature-card').forEach(function(a){
+    var v=a._v; if(!v) return;
+    a.querySelector('[data-vid="baslik"]').textContent = lang==='tr'?v.baslik_tr:v.baslik_en;
+    a.querySelector('[data-vid="ozet"]').textContent   = lang==='tr'?v.ozet_tr:v.ozet_en;
+  });
+}
+</script>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// ALAN v2 — cok sayida bagimsiz yapi, her biri kendi acisinda,
+//   hepsi tek merkeze bagli. Tel kafes halkalar + 3B izdusum +
+//   kaydirmaya bagli kamera + imlec dalgasi + yakin alan parlamasi.
+// ══════════════════════════════════════════════════════════════
+(function(){
+  var cv=document.getElementById('zc-bg'); if(!cv) return;
+  var ctx=cv.getContext('2d',{alpha:false});
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=1,CX=0,CY=0,FOV=0,R=0;
+  var G=[], t=0, t0=performance.now();
+  var mx=0,my=0,tmx=0,tmy=0, px=-9e9,py=-9e9, sc=0, tsc=0;
+  var HARF=[], hU=0, sonHU=-1, HY=0;   /* ad -> 3B harf govdesi */
+
+  function kabuk(n,r){ var p=[], gr=Math.PI*(3-Math.sqrt(5));
+    for(var i=0;i<n;i++){ var y=1-(i/(n-1))*2, rad=Math.sqrt(Math.max(0,1-y*y)), a=gr*i;
+      p.push([Math.cos(a)*rad*r, y*r, Math.sin(a)*rad*r]); } return p; }
+  function cember(n,r,inc,ph){ var p=[], ci=Math.cos(inc), si=Math.sin(inc), cp=Math.cos(ph), sp=Math.sin(ph);
+    for(var i=0;i<n;i++){ var a=i/n*Math.PI*2, x=Math.cos(a)*r, z=Math.sin(a)*r;
+      var y2=-z*si, z2=z*ci; p.push([x*cp-z2*sp, y2, x*sp+z2*cp]); } return p; }
+  function iplik(n,r,tur,inc){ var p=[], ci=Math.cos(inc), si=Math.sin(inc);
+    for(var i=0;i<n;i++){ var u=i/(n-1), a=u*Math.PI*2*tur, rr=r*(0.28+0.72*Math.sin(u*Math.PI));
+      var x=Math.cos(a)*rr, z=Math.sin(a)*rr, y=(u-0.5)*r*1.9;
+      p.push([x, y*ci-z*si, y*si+z*ci]); } return p; }
+  /* adin kendisi 3B nesne: harf govdesinden nokta ornekle */
+  function harfler(metin,hedefN,olcek){
+    var oc=document.createElement('canvas'), w=1800, hh=380;
+    oc.width=w; oc.height=hh;
+    var o=oc.getContext('2d');
+    o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+    o.font='500 250px "Space Grotesk",system-ui,sans-serif';
+    try{ o.letterSpacing='40px'; }catch(e){}
+    o.fillText(metin, w/2, hh/2);
+    var im;
+    try{ im=o.getImageData(0,0,w,hh).data; }catch(e){ return []; }
+    var ham=[];
+    for(var y=0;y<hh;y+=2) for(var x=0;x<w;x+=2){
+      if(im[(y*w+x)*4+3]>128) ham.push([x,y]);
+    }
+    if(!ham.length) return [];
+    /* hedef sayisina indir */
+    var adim=Math.max(1,Math.floor(ham.length/hedefN)), p=[];
+    for(var i=0;i<ham.length;i+=adim){
+      var q=ham[i];
+      p.push([ (q[0]-w/2)*olcek, (q[1]-hh/2)*olcek, (Math.random()-0.5)*olcek*26 ]);
+    }
+    return p;
+  }
+  function toz(n,r){ var p=[];
+    for(var i=0;i<n;i++){ var u=Math.random(), v=Math.random(), w=Math.random();
+      var th=Math.acos(2*v-1), ph=2*Math.PI*w, rr=r*Math.cbrt(u);
+      p.push([rr*Math.sin(th)*Math.cos(ph), rr*Math.cos(th), rr*Math.sin(th)*Math.sin(ph)]); } return p; }
+
+  function build(){
+    DPR=Math.min(2, window.devicePixelRatio||1);
+    W=cv.width=Math.floor(cv.offsetWidth*DPR);
+    H=cv.height=Math.floor(cv.offsetHeight*DPR);
+    CX=W/2; CY=H*0.44;
+    R=Math.min(W,H)*0.80; FOV=Math.min(W,H)*1.15;
+    G=[];
+    G.push({ pts:kabuk(1100,R*0.99), ax:[0.18,1,0.07], sp:0.030, col:[150,180,212], boy:0.52, al:0.40, tel:0 });
+    var N=18;
+    for(var i=0;i<N;i++){
+      var inc=(i/N)*Math.PI*0.96 + 0.08, ph=(i*2.39996);
+      var spd=0.055 + (i%5)*0.019 + (i%3)*0.011, sgn=(i%2)?1:-1, ana=(i%4===0);
+      G.push({ pts:cember(110, R*(0.50+0.050*(i%8)), inc, ph),
+               ax:[Math.sin(ph)*0.55, 0.82, Math.cos(ph)*0.55], sp:spd*sgn,
+               col:ana?[214,234,254]:[124,162,200], boy:ana?0.88:0.62,
+               al:ana?0.82:0.50, tel:ana?0.17:0.085, kapali:1 });
+    }
+    for(var k=0;k<8;k++){
+      G.push({ pts:iplik(120, R*0.62, 2.2+k*0.42, (k/8)*Math.PI),
+               ax:[0.3,0.9,-0.25], sp:0.034+k*0.013, col:[178,208,234], boy:0.58, al:0.44, tel:0.085, kapali:0 });
+    }
+    G.push({ pts:toz(900, R*1.9), ax:[0.1,1,0.2], sp:0.013, col:[96,126,158], boy:0.44, al:0.28, tel:0 });
+    /* ADIN KENDISI: zerreler harflere toplanir, sonra dagilir */
+    /* adin 3B govdesi DOM basliginin TAM uzerine otursun: kutusunu olc */
+    HARF=harfler('OLTULU', 3200, 1);
+    HY=CY;
+    if(HARF.length){
+      var ex=0; for(var z=0;z<HARF.length;z++){ var ax=Math.abs(HARF[z][0]); if(ax>ex) ex=ax; }
+      var el1=document.querySelector('.hero h1');
+      var k0=FOV/(FOV*1.95);                       /* z=0 izdusum olcegi */
+      if(el1 && ex>0){
+        var rc=el1.getBoundingClientRect();
+        var hedefYari=(rc.width*DPR)/2;            /* yarim genislik, tuval pikseli */
+        var sc2=hedefYari/(ex*k0);
+        for(var z2=0;z2<HARF.length;z2++){ HARF[z2][0]*=sc2; HARF[z2][1]*=sc2; HARF[z2][2]*=sc2; }
+        HY=(rc.top+rc.height/2)*DPR;
+      }
+    }
+    ctx.fillStyle='#04060a'; ctx.fillRect(0,0,W,H);
+  }
+
+  function don(p,ax,a){
+    var ux=ax[0],uy=ax[1],uz=ax[2], L=Math.hypot(ux,uy,uz)||1; ux/=L; uy/=L; uz/=L;
+    var c=Math.cos(a), s=Math.sin(a), k=1-c, x=p[0],y=p[1],z=p[2], d=ux*x+uy*y+uz*z;
+    return [ x*c+(uy*z-uz*y)*s+ux*d*k, y*c+(uz*x-ux*z)*s+uy*d*k, z*c+(ux*y-uy*x)*s+uz*d*k ];
+  }
+
+  var XS=[], YS=[], DS=[], AS=[], KS=[];   /* yeniden kullanilan tamponlar */
+
+  function draw(now){
+    var dt=Math.min(0.05,(now-t0)/1000); t0=now; t+=RM?dt*0.15:dt;
+    var ac=Math.min(1,t/2.8); ac=1-Math.pow(1-ac,3);
+
+    mx+=(tmx-mx)*0.045; my+=(tmy-my)*0.045;
+    /* AD -> HARF: 13 sn devirde toplan, tut, dagil */
+    if(HARF.length){
+      var dev=(t%13);
+      var h1=(dev<2.6)?(dev/2.6):(dev<7.4?1:(dev<10?1-(dev-7.4)/2.6:0));
+      hU+=(h1-hU)*0.06;
+      if(hU<0.002) hU=0; if(hU>0.998) hU=1;
+      /* zerreler adi kurarken yazi soner, perde acilir */
+      if(Math.abs(hU-sonHU)>0.01){
+        sonHU=hU;
+        var dk=document.documentElement.style;
+        dk.setProperty('--scrim', (1-hU*0.82).toFixed(3));
+        dk.setProperty('--adop',  Math.max(0,1-hU*1.18).toFixed(3));
+      }
+    }
+    tsc=(window.scrollY||0)/Math.max(1,(document.body.scrollHeight-innerHeight));
+    sc+=(tsc-sc)*0.07;                                   /* kaydirmaya bagli kamera */
+
+    ctx.fillStyle='#04060a'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineWidth=Math.max(0.5,0.55*DPR);
+
+    var camZ=FOV*(1.95-0.52*sc);                         /* kaydirdikca icine girer */
+    var gy=mx*0.34+sc*0.9, gx=my*0.24-sc*0.34;
+    var cgy=Math.cos(gy), sgy=Math.sin(gy), cgx=Math.cos(gx), sgx=Math.sin(gx);
+    var dalga=R*0.055;
+
+    for(var g=0;g<G.length;g++){
+      var S=G[g], pts=S.pts, n=pts.length, ang=t*S.sp*Math.PI*0.2;
+      if(XS.length<n){ XS=new Float32Array(n); YS=new Float32Array(n); DS=new Float32Array(n); AS=new Float32Array(n); KS=new Float32Array(n); }
+
+      for(var i=0;i<n;i++){
+        var q=don(pts[i],S.ax,ang);
+        var x1=q[0]*cgy-q[2]*sgy, z1=q[0]*sgy+q[2]*cgy;
+        var y1=q[1]*cgx-z1*sgx, z2=q[1]*sgx+z1*cgx;
+        x1*=ac; y1*=ac; z2*=ac;
+        var zz=z2+camZ;
+        if(zz<40){ AS[i]=0; continue; }
+        var k=FOV/zz, X=CX+x1*k, Y=CY+y1*k;
+
+        /* imlec dalgasi: yakindaki zerreler itilir */
+        if(px>-9e8){ var ddx=X-px, ddy=Y-py, L2=ddx*ddx+ddy*ddy, Rr=190*DPR;
+          if(L2<Rr*Rr){ var L=Math.sqrt(L2)||1, f=(1-L/Rr); f=f*f*dalga;
+            X+=ddx/L*f; Y+=ddy/L*f; } }
+
+        var d=(z2+FOV)/(FOV*2); if(d<0)d=0; if(d>1)d=1;
+        XS[i]=X; YS[i]=Y; DS[i]=d; KS[i]=k;
+        AS[i]=(X<-90||X>W+90||Y<-90||Y>H+90)?0:1;
+      }
+
+      /* TEL KAFES: halka/iplik tek yol olarak cizilir */
+      if(S.tel){
+        ctx.beginPath(); var acik=0;
+        for(var i2=0;i2<n;i2++){
+          if(!AS[i2]){ acik=0; continue; }
+          if(acik){ ctx.lineTo(XS[i2],YS[i2]); } else { ctx.moveTo(XS[i2],YS[i2]); acik=1; }
+        }
+        if(S.kapali && AS[0] && AS[n-1]) ctx.lineTo(XS[0],YS[0]);
+        ctx.strokeStyle='rgba('+S.col[0]+','+S.col[1]+','+S.col[2]+','+(S.tel*ac).toFixed(4)+')';
+        ctx.stroke();
+      }
+
+      /* ZERRELER */
+      for(var i3=0;i3<n;i3++){
+        if(!AS[i3]) continue;
+        var d3=DS[i3];
+        var r=S.boy*DPR*KS[i3]*0.95*(0.55+1.9*d3); if(r<0.22) r=0.22;
+        var al=S.al*(1.25-d3*0.95)*ac; if(al<=0.004) continue;
+        var cr=S.col[0]*(1-0.30*d3)|0, cg=S.col[1]*(1-0.22*d3)|0, cb=S.col[2];
+        ctx.beginPath(); ctx.arc(XS[i3],YS[i3],r,0,6.2832);
+        ctx.fillStyle='rgba('+cr+','+cg+','+cb+','+al.toFixed(4)+')'; ctx.fill();
+        if(d3<0.17 && hU<0.45){ var bl=(0.17-d3)/0.17;
+          ctx.beginPath(); ctx.arc(XS[i3],YS[i3],r*(3.4+8*bl),0,6.2832);
+          ctx.fillStyle='rgba('+cr+','+cg+','+cb+','+(al*0.11*bl).toFixed(4)+')'; ctx.fill(); }
+      }
+    }
+    /* ADIN 3B GOVDESI — alanin zerreleri harflere toplanir */
+    if(HARF.length && hU>0.004){
+      var hy=HY||CY;
+      for(var q=0;q<HARF.length;q++){
+        var P3=HARF[q];
+        /* dagilmis hal: kendi yorungesinde bir yerde; toplanmis hal: harf govdesi */
+        var a0=(q*2.39996), rr=R*(0.62+0.5*((q*37)%11)/11);
+        var dx0=Math.cos(a0)*rr, dy0=Math.sin(a0)*rr*0.42, dz0=Math.sin(a0*1.7)*rr*0.5;
+        var X3=dx0+(P3[0]-dx0)*hU, Y3=dy0+(P3[1]-dy0)*hU, Z3=dz0+(P3[2]-dz0)*hU;
+        /* paralaks + izdusum */
+        var xa=X3*cgy-Z3*sgy, za=X3*sgy+Z3*cgy;
+        var ya=Y3*cgx-za*sgx, zb=Y3*sgx+za*cgx;
+        var zz4=zb+camZ; if(zz4<40) continue;
+        var k4=FOV/zz4, X4=CX+xa*k4, Y4=hy+ya*k4;
+        if(X4<-40||X4>W+40||Y4<-40||Y4>H+40) continue;
+        var al4=(0.05+1.05*hU)*ac; if(al4>1) al4=1;
+        var r4=Math.max(0.45, 1.15*DPR*k4*(1.1-0.3*hU));
+        ctx.beginPath(); ctx.arc(X4,Y4,r4,0,6.2832);
+        ctx.fillStyle='rgba(226,239,252,'+al4.toFixed(4)+')'; ctx.fill();
+      }
+    }
+
+    ctx.globalCompositeOperation='source-over';
+    requestAnimationFrame(draw);
+  }
+
+  addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();
+    tmx=((e.clientX-r.left)/r.width-0.5)*2;
+    tmy=((e.clientY-r.top)/r.height-0.5)*2;
+    px=(e.clientX-r.left)*DPR; py=(e.clientY-r.top)*DPR;
+  },{passive:true});
+  addEventListener('pointerleave',function(){ px=-9e9; },{passive:true});
+  addEventListener('deviceorientation',function(e){
+    if(e.gamma==null) return;
+    tmx=Math.max(-1,Math.min(1,e.gamma/35)); tmy=Math.max(-1,Math.min(1,(e.beta-45)/35));
+  },{passive:true});
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(build,160); });
+  build(); requestAnimationFrame(draw);
+})();
+
+// ── baslik: harf harf acilma ──────────────────────────────────
+(function(){
+  var h=document.querySelector('.hero h1'); if(!h) return;
+  var txt=h.textContent.trim(); h.textContent='';
+  for(var i=0;i<txt.length;i++){
+    var sp=document.createElement('span');
+    sp.textContent=txt[i]; sp.className='ltr';
+    sp.style.animationDelay=(0.45+i*0.085)+'s';
+    h.appendChild(sp);
+  }
+})();
+
+// ── SIRA imleci: yildiz + sintilasyon ──────────────────────────
+//   Sintilasyon yildizin kendi ozelligi DEGIL, atmosferin izidir.
+//   Bos alanda kap gorunur: titrer, sonerken kizarir, yeri oynar.
+//   Tiklanabilir sey ustunde kap kalkar: titreme durur, dikenler
+//   keskinlesir, esli yildiz (Sirius B) gorunur. Sayi uretmez.
+(function(){
+  var n=document.getElementById('nisan'); if(!n) return;
+  if(!matchMedia('(hover:hover)').matches || !matchMedia('(pointer:fine)').matches) return;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('nis');
+  var st=n.style;
+  var x=innerWidth/2, y=innerHeight/2, tx=x, ty=y, ac=0;
+  var odak=0, hedef=0, t0=performance.now();
+  var sp=-1, sw=-1, so=-1;
+  var KILIT='a,button,.feature-card,.pre,.lang-btn,.nav-link,summary,[role=button]';
+
+  addEventListener('pointermove',function(e){
+    tx=e.clientX; ty=e.clientY;
+    if(!ac){ ac=1; x=tx; y=ty; n.classList.add('on'); }
+    var el=e.target;
+    hedef = (el && el.closest && el.closest(KILIT)) ? 1 : 0;
+  },{passive:true});
+  addEventListener('pointerdown',function(){ n.classList.add('bas'); },{passive:true});
+  addEventListener('pointerup',  function(){ n.classList.remove('bas'); },{passive:true});
+  addEventListener('pointerleave',function(){ n.classList.remove('on'); ac=0; },{passive:true});
+
+  function tik(now){
+    var dt=Math.min(0.1,(now-t0)/1000); t0=now; if(dt<=0) dt=1/60;
+    var t=now/1000;
+    odak += (hedef-odak)*(RM?1:(1-Math.exp(-dt*9)));
+    if(Math.abs(hedef-odak)<0.002) odak=hedef;
+
+    /* SINTILASYON — uc oransiz frekansin toplami; rastgele degil,
+       yari-periyodik. Genlikler toplami 1, yani s in [-1,1].        */
+    var s = RM ? 0 :
+      0.60*Math.sin(t*6.7) + 0.27*Math.sin(t*15.3+1.7) + 0.13*Math.sin(t*34.1+0.6);
+    var genlik = 0.22 - 0.195*odak;          /* odakta neredeyse durur */
+    var par = 0.78 + genlik*s;
+    var sic = Math.max(0,-s) * (0.55 - 0.48*odak);   /* sonerken kizarir */
+
+    /* GORME TITREMESI — atmosferin goruntuyu oynatmasi; odakta siner */
+    var jx=0, jy=0;
+    if(!RM){ var q=1-odak;
+      jx=(0.80*Math.sin(t*19.7)      + 0.45*Math.sin(t*37.3+2.1))*q;
+      jy=(0.80*Math.sin(t*23.1+0.9)  + 0.45*Math.sin(t*41.9+0.4))*q; }
+
+    var e=RM?1:(1-Math.exp(-dt*21));         /* aletin agirligi: %30/kare */
+    x+=(tx-x)*e; y+=(ty-y)*e;
+    st.transform='translate('+(x+jx).toFixed(2)+'px,'+(y+jy).toFixed(2)+'px)';
+    if(Math.abs(par-sp)>0.004){ sp=par; st.setProperty('--p',par.toFixed(3)); }
+    if(Math.abs(sic-sw)>0.006){ sw=sic; st.setProperty('--w',sic.toFixed(3)); }
+    if(Math.abs(odak-so)>0.004){ so=odak; st.setProperty('--o',odak.toFixed(3)); }
+    requestAnimationFrame(tik);
+  }
+  requestAnimationFrame(tik);
+})();
+
+// ── film greni: 128x128 gurultu dokusu, cok dusuk opaklikta ────
+(function(){
+  var g=document.getElementById('grain'); if(!g) return;
+  var n=document.createElement('canvas'); n.width=n.height=128;
+  var c=n.getContext('2d'), im=c.createImageData(128,128), d=im.data;
+  for(var i=0;i<d.length;i+=4){
+    var v=(Math.random()*255)|0;
+    d[i]=d[i+1]=d[i+2]=v; d[i+3]=255;
+  }
+  c.putImageData(im,0,0);
+  g.style.backgroundImage='url('+n.toDataURL('image/png')+')';
+})();
+
+// ══════════════════════════════════════════════════════════════
+// KRITIK SERIT — CANLI ALET
+//   Iki ÖLÇÜLMÜŞ durum arasinda gidiyor: D = 7 (kappa = 0, kilit kapali)
+//   ve Delta = 0.800942... (kappa = 4, kilit acik).
+//   ARADAKI HICBIR DEGER OLCULMEDI: alet orada sayi basmaz, "OLCULMEDI" der.
+//   Kaynak: DOI 10.5281/zenodo.23458944 (v1.0.1: 23459816)
+// ══════════════════════════════════════════════════════════════
+(function(){
+  var cv=document.getElementById('strip'); if(!cv) return;
+  var cx=cv.getContext('2d');
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ÖLÇÜLMÜŞ iki durum — baska deger yok */
+  var A={ zeros:[{t:10.1978,d:0},{t:12.4896,d:0},{t:14.1347,d:0}], k:0, ad:'D = 7' };
+  var B={ zeros:[{t:9.20896,d:0.24266}],                            k:4, ad:'Δ = 0.800942…' };
+  var T0=8, T1=16, f=0, k=1, u=0, hedef=0, sonD=null;
+  var oto=0, otoT=0, dokunuldu=0, sT=0;   /* kendini tanitan tur */
+
+  var el=function(i){return document.getElementById(i);};
+  var mix=el('mix'), out=el('stripOut');
+
+  function dil(){ return (document.documentElement.lang==='tr')?'tr':'en'; }
+  var S={
+    en:{ measured:'MEASURED', between:'NOT MEASURED', closed:'CLOSED', open:'OPEN',
+         k:'κ · INDEX', lock:'RESOLVENT LOCK', dev:'DEVIATION FROM 1/2', h:'HEIGHT t',
+         a:'D = 7 — three measured zeros sit on σ = 1/2. The lock is closed and the index law counts κ = 0.',
+         b:'Δ = 0.800942… — a genuine zero stands at 1/2 ± 0.24266 + 9.20896i. The lock opens and the index law counts κ = 4.',
+         m:'Between the two records. These lattices were not measured, so the instrument reports no index here — drag to either end for a measured state.' },
+    tr:{ measured:'ÖLÇÜLDÜ', between:'ÖLÇÜLMEDİ', closed:'KAPALI', open:'AÇIK',
+         k:'κ · İNDEKS', lock:'REZOLVENT KİLİDİ', dev:'1/2’DEN SAPMA', h:'YÜKSEKLİK t',
+         a:'D = 7 — üç ölçülmüş sıfır σ = 1/2 üzerinde duruyor. Kilit kapalı, indeks yasası κ = 0 sayar.',
+         b:'Δ = 0.800942… — gerçek bir sıfır 1/2 ± 0.24266 + 9.20896i’de duruyor. Kilit açılır, indeks yasası κ = 4 sayar.',
+         m:'İki kaydın arası. Bu kafesler ölçülmedi; alet burada indeks bildirmez — ölçülmüş duruma gitmek için uçlardan birine sürükle.' }
+  };
+
+  function durum(){
+    if(u<0.001) return 'A';
+    if(u>0.999) return 'B';
+    return 'M';
+  }
+
+  function yaz(){
+    var s=S[dil()], d=durum();
+    el('lK').textContent=s.k; el('lLock').textContent=s.lock;
+    el('lDev').textContent=s.dev; el('lH').textContent=s.h;
+    if(d==='A'){
+      el('mK').textContent='0'; el('mLock').textContent=s.closed;
+      el('mDev').textContent='0'; el('mH').textContent='10.1978';
+      out.textContent=s.a; out.className='demo-output olcum';
+    } else if(d==='B'){
+      el('mK').textContent='4'; el('mLock').textContent=s.open;
+      el('mDev').textContent='0.24266'; el('mH').textContent='9.20896';
+      out.textContent=s.b; out.className='demo-output olcum';
+    } else {
+      el('mK').textContent='—'; el('mLock').textContent='—';
+      el('mDev').textContent='—'; el('mH').textContent='—';
+      out.textContent=s.m; out.className='demo-output arada';
+    }
+  }
+
+  function panel(ox,w,h){
+    var top=40*k, bot=h-58*k;
+    var X=function(q){return ox+q*w;}, Y=function(t){return bot-(t-T0)/(T1-T0)*(bot-top);};
+    cx.lineWidth=Math.max(1,1.2*k);
+    cx.strokeStyle='rgba(188,214,240,.20)'; cx.strokeRect(ox+.5,top+.5,w,bot-top);
+    cx.font=(12*k)+"px 'JetBrains Mono',monospace"; cx.textBaseline='middle';
+    for(var tv=9;tv<=15;tv+=2){ var yy=Y(tv);
+      cx.strokeStyle='rgba(188,214,240,.07)';
+      cx.beginPath(); cx.moveTo(ox,yy); cx.lineTo(ox+w,yy); cx.stroke();
+      cx.fillStyle='rgba(222,235,248,.30)'; cx.textAlign='right'; cx.fillText('t='+tv,ox-9*k,yy); }
+    /* kritik dogru */
+    cx.save(); cx.setLineDash([5*k,6*k]); cx.strokeStyle='rgba(188,214,240,.55)';
+    cx.beginPath(); cx.moveTo(X(.5),top); cx.lineTo(X(.5),bot); cx.stroke(); cx.restore();
+    cx.textBaseline='alphabetic'; cx.fillStyle='rgba(222,235,248,.30)';
+    cx.textAlign='left';  cx.fillText('σ=0',ox,bot+20*k);
+    cx.textAlign='right'; cx.fillText('σ=1',ox+w,bot+20*k);
+    cx.textAlign='center';cx.fillStyle='rgba(188,214,240,.72)'; cx.fillText('σ = 1/2',X(.5),bot+20*k);
+    return {X:X,Y:Y,top:top,bot:bot};
+  }
+
+  function nokta(x,y,c,p,r0){ var r=(r0+p*1.6)*k;
+    cx.save(); cx.shadowBlur=(15+p*13)*k; cx.shadowColor=c;
+    cx.beginPath(); cx.arc(x,y,r,0,Math.PI*2); cx.fillStyle=c; cx.fill(); cx.restore(); }
+
+  function draw(now){
+    var W=cv.width,H=cv.height; cx.clearRect(0,0,W,H);
+    k=W/900;
+    var dt=Math.min(0.1,((now||0)-sT)/1000); sT=(now||0); if(dt<=0) dt=1/60;
+    /* zaman-bagimli yumusatma: kare hizindan bagimsiz, ~0.45 sn sabiti */
+    u+=(hedef-u)*(RM?1:(1-Math.exp(-dt*7)));
+    if(Math.abs(hedef-u)<0.002) u=hedef;      /* uca kenetlen: olculmus duruma tam otur */
+    var P=panel(W*0.10, W*0.80, H);
+    var p=RM?0.5:(Math.sin(f/26)+1)/2;
+    var d=durum();
+    var ANA='#bcd6f0', KUM='#d9caa9', ARA='#6f8ca8';
+    var renk = d==='M' ? ARA : (d==='A'?ANA:KUM);
+
+    /* baslik: hangi kafes */
+    cx.font='500 '+(15*k)+"px 'Space Grotesk',sans-serif"; cx.textAlign='left';
+    cx.fillStyle=renk;
+    cx.fillText(d==='A'?A.ad:(d==='B'?B.ad:'—'), W*0.10, 26*k);
+
+    /* KILIT GOSTERGESI: cizginin iki yanindaki duvar */
+    var kap=1-u;                                  /* 1 = tam kapali */
+    var gw=W*0.80, ox=W*0.10;
+    cx.strokeStyle='rgba(188,214,240,'+(0.30*kap+0.04).toFixed(3)+')';
+    cx.lineWidth=Math.max(1.4,2.2*k);
+    var agiz=(0.045+0.30*u);
+    cx.beginPath();
+    cx.moveTo(ox+gw*(0.5-agiz),P.top+6*k); cx.lineTo(ox+gw*(0.5-agiz),P.bot-6*k);
+    cx.moveTo(ox+gw*(0.5+agiz),P.top+6*k); cx.lineTo(ox+gw*(0.5+agiz),P.bot-6*k);
+    cx.stroke();
+
+    /* SIFIRLAR — iki olculmus durum arasinda tasinir, ayna simetrisi korunur */
+    for(var i=0;i<A.zeros.length;i++){
+      var z=A.zeros[i];
+      var hedefZ = (i===0) ? B.zeros[0] : null;
+      var t = hedefZ ? z.t+(hedefZ.t-z.t)*u : z.t;
+      var dd = hedefZ ? hedefZ.d*u : 0;
+      var y=P.Y(t);
+      if(dd>0.0005){
+        cx.strokeStyle='rgba(217,202,169,'+(0.42*u).toFixed(3)+')'; cx.lineWidth=Math.max(1,1.2*k);
+        cx.beginPath(); cx.moveTo(P.X(.5-dd),y); cx.lineTo(P.X(.5+dd),y); cx.stroke();
+        nokta(P.X(.5-dd),y,renk,p,4.2); nokta(P.X(.5+dd),y,renk,p,4.2);
+      } else {
+        /* D = 7 kaydinin obur iki sifiri: Delta kaydinda yer almiyor, sonerek cikar */
+        var gor = (i===0) ? 1 : (1-u);
+        if(gor>0.02){
+          cx.save(); cx.globalAlpha=gor; nokta(P.X(.5),y,renk,p,4.2); cx.restore();
+        }
+      }
+    }
+
+    /* arada: ÖLÇÜLMEDİ serifi */
+    if(d==='M'){
+      cx.textAlign='right'; cx.font=(11.5*k)+"px 'JetBrains Mono',monospace";
+      cx.fillStyle='rgba(217,202,169,.75)';
+      cx.fillText(S[dil()].between, ox+gw, 26*k);
+    } else {
+      cx.textAlign='right'; cx.font=(11.5*k)+"px 'JetBrains Mono',monospace";
+      cx.fillStyle='rgba(162,201,183,.8)';
+      cx.fillText(S[dil()].measured, ox+gw, 26*k);
+    }
+
+    /* kendini tanitan tur: A -> B -> A, sonra kontrol ziyaretciye gecer */
+    if(oto){
+      otoT+=dt;
+      if(oto===1 && otoT>0.7){ oto=2; otoT=0; hedef=1; if(mix) mix.value=1000; }
+      else if(oto===2 && otoT>3.0){ oto=3; otoT=0; hedef=0; if(mix) mix.value=0; }
+      else if(oto===3 && otoT>2.4){ oto=0; }
+    }
+    var dd2=durum();
+    if(dd2!==sonD){ sonD=dd2; yaz(); }   /* gosterge animasyona bagli */
+    f++; requestAnimationFrame(draw);
+  }
+
+  function ayarla(v){ dokunuldu=1; oto=0; ipucuGizle(); hedef=v; if(mix) mix.value=Math.round(v*1000); yaz(); }
+  if(mix) mix.addEventListener('input',function(){ dokunuldu=1; oto=0; ipucuGizle(); hedef=(+mix.value)/1000; yaz(); });
+  var pa=el('preA'), pb=el('preB');
+  if(pa) pa.addEventListener('click',function(){ ayarla(0); });
+  if(pb) pb.addEventListener('click',function(){ ayarla(1); });
+  window.__stripYaz=yaz;    /* dil degisince cagrilir */
+
+  function fit(){ cv.width=Math.max(680,Math.round(cv.clientWidth*2)); cv.height=Math.round(cv.width*0.34); }
+  /* "surukle" ipucu */
+  var ip=document.createElement('span'); ip.id='ipucu';
+  ip.textContent=(dil()==='tr')?'\u2190 s\u00FCr\u00FCkle \u2192':'\u2190 drag \u2192';
+  var ctrl=document.querySelector('.ctrl'); if(ctrl) ctrl.appendChild(ip);
+  function ipucuGizle(){ if(ip) ip.style.opacity='0'; }
+
+  fit(); yaz(); requestAnimationFrame(draw);
+
+  /* gorus alanina girince kendini tanit */
+  if('IntersectionObserver' in window && !RM){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting && !dokunuldu && oto===0 && u===0){ oto=1; otoT=0; io.disconnect(); }
+      });
+    },{threshold:0.45});
+    io.observe(cv);
+  }
+  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,200);});
+})();
+
+// ══════════════════════════════════════════
+// TRANSLATIONS
+// ══════════════════════════════════════════
+var T={
+en:{},
+tr:{
+ nav_record:'KAYIT', nav_video:'VİDEO',
+ vid_tag:'// VİDEO', vid_title:'Anlatımlar',
+ vid_sub:'Aynı sonuçların gerçek sayılarla kısa görsel anlatımları',
+ vid_all:'&#9656; KANALDAKİ TÜM VİDEOLAR', nav_measured:'ÖLÇÜM', nav_priority:'ÖNCELİK', nav_code:'KOD',
+ badge:'&#9656; 9 DOI &middot; BITCOIN&#8217;E BAĞLI &middot; LEAN 4 DOĞRULANDI',
+ subtitle:'// MEHMET AKİF OLTULU &middot; BAĞIMSIZ ARAŞTIRMACI &middot; İSTANBUL //',
+ hero_desc:'Bağımsız araştırma; <strong class="cyan">her hat kendi DOI&#8217;siyle yayımlanıyor</strong>. Her sonuç koşulmadan önce ön-kayda alınır, mühürlenir, Bitcoin zincirine zaman damgası atılır ve biçimsel olarak ifade edilebildiği yerde <strong class="green">Lean 4 ispatına</strong> kadar götürülür.',
+ stat_doi:'KAYITLI DOI', stat_lines:'ÇALIŞMA HATTI', stat_lean:'LEAN DEPOSU', stat_since:'KAYIT AÇILDI',
+ btn_record:'KAYDA BAK',
+ feat_tag:'// ÇALIŞMA HATLARI', feat_title:'İki hat, tek ölçüt',
+ feat_sub:'Her hat kendi DOI&#8217;siyle yayımlanıyor, her tarihi üçüncü bir taraf tutuyor',
+ f1_title:'ZETA / WEIL &middot; 4 DOI',
+ f1_desc:'Weil kuadratik formunun sonlu kesmeleri: sessiz altuzay boyut teoremi, sıfır-başına dışlama sınırları, indeks yasası genişlemeleri ve Epstein zeta fonksiyonlarında çizgi dışı sıfırları sayan bir pozitiflik kilidi.',
+ f2_title:'KOMBİNATORİK &middot; 1 DOI',
+ f2_desc:'Erdős Problem #973 için eş-modüllü bir aile; tanıkları, bağımsız denetleyicisi, Lean 4 dosyaları ve OpenTimestamps kanıtlarıyla birlikte yayımlandı.',
+ f3_title:'BİLGİ SİSTEMLERİ &middot; 1 DOI',
+ f3_desc:'Canlı bir 572.660 düğümlü bilgi sisteminde ölçülmüş istatistiksel kanıt; beş istatistik, ölçüm koşulları ilan edilerek raporlandı.',
+ f4_title:'SIKIŞTIRMA &middot; 1 DOI',
+ f4_desc:'Yüksek boyutlu yapay zekâ gömme vektörlerinin FFT tabanlı yüksek sadakatli sıkıştırılması &mdash; ZerreCodec hattı, arkasında bir TÜRKPATENT başvurusuyla.',
+ comp_tag:'// KAYIT', comp_title:'Makaleler ve notlar',
+ comp_sub:'Her zaman en son sürüme çözümlenen kavram DOI&#8217;leri &middot; tarihler DataCite kayıt zaman damgaları',
+ th_title:'BAŞLIK', th_area:'ALAN', th_reg:'KAYIT', th_ver:'SÜR', th_doi:'DOI',
+ a_zeta:'Zeta / Weil', a_comb:'Kombinatorik', a_formal:'Biçimsel doğrulama',
+ a_zeta2:'Zeta / Weil', a_zeta3:'Zeta / Weil', a_zeta4:'Zeta / Weil',
+ a_know:'Bilgi sistemleri', a_comp:'Sıkıştırma',
+ comp_note:'* YAZILIM VE BİÇİMSEL İSPATLAR &mdash; Erdős #973 tanıkları, denetleyici ve OpenTimestamps kanıtları: <a href="https://doi.org/10.5281/zenodo.24545123">10.5281/zenodo.24545123</a> &middot; tw-silent-subspace yeniden üretim kodu ve Lean 4 doğrulaması: <a href="https://doi.org/10.5281/zenodo.23724476">10.5281/zenodo.23724476</a> &middot; cvs-index-law-lean: <a href="https://doi.org/10.5281/zenodo.23605690">10.5281/zenodo.23605690</a>',
+ demo_tag:'// ÖLÇÜM', demo_title:'Alet, kalibre edilmiş hâliyle',
+ demo_sub:'Epstein pozitiflik kilidi &middot; DOI 23458944 &middot; kritik şerit ölçekli çizildi',
+ demo_input_label:'// KRİTİK ŞERİT &mdash; İKİ BOYUTLU BİR EPSTEIN ZETA FONKSİYONUNUN SIFIRLARI',
+ demo_out:'D = 7 &rarr; ölçülen sıfırlar &sigma; = 1/2 üzerinde, t = 10.1978, 12.4896, 14.1347 &rarr; kilit kapalı, &kappa; = 0<br>&Delta; = 0.800942... &rarr; 1/2 &plusmn; 0.24266 + 9.20896i noktasında gerçek bir sıfır &rarr; kilit açılıyor, indeks yasası &kappa; = 4 sayıyor',
+ m_k0:'&kappa; &middot; D = 7', m_k4:'&kappa; &middot; &Delta; = 0,8009', m_dev:'SAPMA', m_h:'YÜKSEKLİK',
+ pr_tag:'// ÖNCELİK VE DOĞRULAMA', pr_title:'Her sonuçta üç bağımsız tarih',
+ pr_sub:'Çalışmış örnek &mdash; Epstein pozitiflik kilidi notu, 18 Ekim 2026',
+ p1_title:'MAKALE ÜRETİLDİ', p1_desc:'PDF kendi oluşturma zaman damgasını taşıyor, 18 Ekim 2026.',
+ p2_title:'DOI KAYDEDİLDİ', p2_desc:'DataCite 10.5281/zenodo.23458944&#8217;ü saniyesine kadar kaydediyor, ORCID ekli.',
+ p3_title:'DÜZELTİLMİŞ SÜRÜM', p3_desc:'Düzeltmeler sessiz düzenleme olarak değil, yeni sürüm olarak yayımlanıyor: 10.5281/zenodo.23459816.',
+ p4_title:'BITCOIN&#8217;E BAĞLANDI', p4_desc:'Mühürlü AES-256 kasanın SHA-256&#8217;sı OpenTimestamps üzerinden damgalanıp Bitcoin zincirinde onaylandı. Bu zincirin hiçbir halkası benim sözüme dayanmıyor.',
+ code_tag:'// KOD VE MAKİNE DENETİMİ', code_title:'Açık depolar, düşman testler',
+ code_sub:'Üç standart aksiyom, sorry yok, ve derlenmemesi gereken negatif kontroller',
+ c1_desc:'Sessiz altuzay boyut teoreminin yeniden üretim kodu ve Lean 4 ispatı; aralık aritmetiği sertifikaları ve negatif kontrollerle.',
+ c2_desc:'İndeks yasası ve rezolvent kilidi, Lean 4&#8217;te biçimselleştirilmiş; imzalı sürüm etiketleri ve yayımlanmış aksiyom denetimiyle.',
+ c3_desc:'Kalıcı kayıt. Buradaki herhangi bir sonucun bağımsız olarak denetlenmesine açığım; en hızlı yol LinkedIn.',
+ footer_rights:'WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI'
+}};
+
+(function(){
+  // EN sozlugu sayfanin kendisinden toplanir -> tek kaynak
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    T.en[el.getAttribute('data-i18n')] = el.innerHTML;
+  });
+})();
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key = el.getAttribute('data-i18n');
+    var v = T[lang] && T[lang][key];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.getElementById('langBtn').innerHTML = '🌐 ' + lang.toUpperCase();
+  document.getElementById('langDropdown').classList.remove('open');
+  document.querySelectorAll('.lang-dropdown a').forEach(function(a){
+    a.classList.toggle('active', a.getAttribute('onclick').indexOf("'"+lang+"'")>=0);
+  });
+  if (typeof videoDili === 'function') videoDili(lang);
+  if (typeof window.__stripYaz === 'function') window.__stripYaz();
+  try { localStorage.setItem('mao-lang', lang); } catch(e){}
+}
+function toggleLang(){ document.getElementById('langDropdown').classList.toggle('open'); }
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.lang-switcher')) document.getElementById('langDropdown').classList.remove('open');
+});
+(function(){
+  var start='en';
+  try { var s=localStorage.getItem('mao-lang'); if(s==='tr'||s==='en') start=s; } catch(e){}
+  if(start==='en'){ try{ if((navigator.language||'').toLowerCase().indexOf('tr')===0) start='tr'; }catch(e){} }
+  setLang(start);
+})();
+</script>
+<script>
+// ══════════════════════════════════════════
+// ANIMATED FAVICON — 12-pointed Seljuk star + 3 electrons
+// ══════════════════════════════════════════
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fc=document.createElement('canvas'); fc.width=fc.height=64;
+  var fx=fc.getContext('2d'), lnk=document.getElementById('fav'), ft=0;
+  function star12(cx,cy,R,r,n){ n=n||12; var p=[];
+    for(var i=0;i<n*2;i++){ var a=(i*Math.PI/n)-Math.PI/2, rad=i%2===0?R:r;
+      p.push({x:cx+Math.cos(a)*rad,y:cy+Math.sin(a)*rad}); } return p; }
+  function drawFavicon(){
+    var cx=32, cy=32, rot=ft*0.05;
+    fx.clearRect(0,0,64,64);
+    fx.beginPath(); fx.arc(cx,cy,31,0,Math.PI*2); fx.fillStyle='#010409'; fx.fill();
+    for(var i=0;i<3;i++){
+      var a=rot+i*2.094, ex=cx+Math.cos(a)*24, ey=cy+Math.sin(a)*10;
+      var g=fx.createRadialGradient(ex,ey,0,ex,ey,5);
+      g.addColorStop(0,i===1?'rgba(217,202,169,0.9)':'rgba(188,214,240,0.9)');
+      g.addColorStop(1,'transparent');
+      fx.beginPath(); fx.arc(ex,ey,5,0,Math.PI*2); fx.fillStyle=g; fx.fill();
+      fx.beginPath(); fx.arc(ex,ey,2,0,Math.PI*2); fx.fillStyle=i===1?'#d9caa9':'#bcd6f0'; fx.fill();
+    }
+    var pts=star12(cx,cy,9,5);
+    fx.save(); fx.translate(cx,cy); fx.rotate(rot*0.3); fx.translate(-cx,-cy);
+    fx.beginPath(); pts.forEach(function(p,i){ i===0?fx.moveTo(p.x,p.y):fx.lineTo(p.x,p.y); }); fx.closePath();
+    fx.strokeStyle='rgba(188,214,240,0.8)'; fx.lineWidth=0.8; fx.stroke();
+    fx.fillStyle='rgba(188,214,240,0.12)'; fx.fill(); fx.restore();
+    var ng=fx.createRadialGradient(cx,cy,0,cx,cy,6);
+    ng.addColorStop(0,'rgba(188,214,240,0.9)'); ng.addColorStop(1,'transparent');
+    fx.beginPath(); fx.arc(cx,cy,6,0,Math.PI*2); fx.fillStyle=ng; fx.fill();
+    fx.beginPath(); fx.arc(cx,cy,2.5,0,Math.PI*2); fx.fillStyle='#bcd6f0'; fx.fill();
+    fx.beginPath(); fx.arc(cx,cy,1,0,Math.PI*2); fx.fillStyle='#fff'; fx.fill();
+    lnk.href=fc.toDataURL('image/png'); ft++; setTimeout(drawFavicon,50);
+  }
+  drawFavicon();
+})();
+</script>
+
+</body>
+</html>
