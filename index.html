@@ -216,6 +216,15 @@ footer{position:relative;z-index:3;text-align:center;
 #ipucu{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.24em;
   color:var(--dim);white-space:nowrap;transition:opacity .6s;}
 
+/* ── ILETISIM ─────────────────────────────────────────────── */
+.iletisim{margin-top:18px;font-family:'JetBrains Mono',monospace;font-weight:200;
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);}
+.iletisim a{color:var(--nc);text-decoration:none;
+  /* adres kendi kasasinda kalir: tr'de i -> İ olup adresi bozmasin */
+  text-transform:none;letter-spacing:.09em;font-size:.70rem;
+  border-bottom:1px solid transparent;transition:border-color .35s,color .35s;}
+.iletisim a:hover{color:#fff;border-bottom-color:var(--nc);}
+
 /* ── VIDEO: tiklayinca yuklenen cephe ─────────────────────── */
 .vid-grid{display:grid;gap:clamp(16px,2.2vw,24px);
   grid-template-columns:repeat(auto-fit,minmax(360px,1fr));}
@@ -685,6 +694,7 @@ html.nis .slide{cursor:ew-resize;}
   <span class="footer-logo">OLTULU</span>
   <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
   <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
 </footer>
 
 <style>
@@ -1089,6 +1099,16 @@ function videoDili(lang){
   requestAnimationFrame(tik);
 })();
 
+// ── E-POSTA: adres kaynakta duz metin durmaz, burada kurulur ───
+(function(){
+  var a=document.getElementById('eposta'); if(!a) return;
+  var k=['Akifoltu', String.fromCharCode(64), 'gmail', '.', 'com'];
+  var adres=k.join('');
+  a.textContent=adres;
+  a.setAttribute('href', 'mail'+'to'+':'+adres);
+  a.setAttribute('rel','nofollow');
+})();
+
 // ── film greni: 128x128 gurultu dokusu, cok dusuk opaklikta ────
 (function(){
   var g=document.getElementById('grain'); if(!g) return;
@@ -1385,6 +1405,7 @@ tr:{
  c1_desc:'Sessiz altuzay boyut teoreminin yeniden üretim kodu ve Lean 4 ispatı; aralık aritmetiği sertifikaları ve negatif kontrollerle.',
  c2_desc:'İndeks yasası ve rezolvent kilidi, Lean 4&#8217;te biçimselleştirilmiş; imzalı sürüm etiketleri ve yayımlanmış aksiyom denetimiyle.',
  c3_desc:'Kalıcı kayıt. Buradaki herhangi bir sonucun bağımsız olarak denetlenmesine açığım; en hızlı yol LinkedIn.',
+ iletisim_et:'İLETİŞİM',
  footer_rights:'WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI'
 }};
 
