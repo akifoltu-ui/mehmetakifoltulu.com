@@ -216,6 +216,34 @@ footer{position:relative;z-index:3;text-align:center;
 #ipucu{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.24em;
   color:var(--dim);white-space:nowrap;transition:opacity .6s;}
 
+/* ── SEKILLER: her kaydin sonucu tek resimde ──────────────── */
+.sek-grid{display:grid;gap:clamp(14px,2vw,20px);
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+.sek{padding:clamp(18px,2.4vw,26px);background:rgba(10,15,24,.46);
+  border:1px solid var(--line);transition:border-color .55s,background .55s;}
+.sek:hover{border-color:var(--line2);background:rgba(13,19,30,.7);}
+.sek-fig{display:block;width:100%;height:auto;margin-bottom:16px;
+  background:var(--d3);border:1px solid rgba(188,214,240,.12);}
+.sek-h{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.7rem;
+  letter-spacing:.2em;color:#e4eef9;text-transform:uppercase;margin-bottom:10px;}
+.sek-p{font-size:.88rem;line-height:1.8;color:#8296ac;margin-bottom:12px;}
+.sek-cap{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;
+  color:var(--dim);text-transform:uppercase;margin:-6px 0 12px;}
+.sek-doi{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;}
+.sek-doi a{color:var(--nc);text-decoration:none;border-bottom:1px solid transparent;transition:.3s;}
+.sek-doi a:hover{border-bottom-color:var(--nc);}
+/* sekillerin ortak boyalari */
+.f-ln{stroke:rgba(188,214,240,.55);fill:none;}
+.f-ax{stroke:rgba(162,196,226,.22);fill:none;}
+.f-dot{fill:#bcd6f0;}
+.f-warm{fill:#d9caa9;}
+.f-wline{stroke:#d9caa9;fill:none;}
+.f-txt{fill:rgba(222,235,248,.55);font-family:'JetBrains Mono',monospace;font-size:9px;}
+.f-key{fill:#bcd6f0;font-family:'JetBrains Mono',monospace;font-size:10px;}
+.f-warmtxt{fill:#d9caa9;font-family:'JetBrains Mono',monospace;font-size:9px;}
+.f-cell{fill:rgba(188,214,240,.16);stroke:rgba(188,214,240,.42);}
+.f-mute{fill:rgba(10,15,24,.9);stroke:rgba(217,202,169,.60);}
+
 /* ── SIRA imleci: yildiz + sintilasyon ────────────────────────
    Sintilasyon yildizin degil ATMOSFERIN izidir: kabin izi.
    --p parlaklik (sintilasyon), --o odak (0 gorme siniri / 1 kirinim
@@ -286,6 +314,7 @@ html.nis .slide{cursor:ew-resize;}
   <a href="#" class="logo">M.A.<span>OLTULU</span></a>
   <div class="nav-links">
     <a href="#record" class="nav-link" data-i18n="nav_record">RECORD</a>
+    <a href="#sekiller" class="nav-link" data-i18n="nav_sekiller">FIGURES</a>
     <a href="#demo" class="nav-link" data-i18n="nav_measured">MEASURED</a>
     <a href="#priority" class="nav-link" data-i18n="nav_priority">PRIORITY</a>
     <a href="#video" class="nav-link" id="navVideo" data-i18n="nav_video" style="display:none">VIDEO</a>
@@ -398,6 +427,164 @@ html.nis .slide{cursor:ew-resize;}
     </table>
   </div>
   <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(162,196,226,.32);margin-top:12px;letter-spacing:1px;" data-i18n="comp_note">* SOFTWARE AND FORMAL PROOFS &mdash; Erd&#337;s #973 witnesses, checker and OpenTimestamps proofs: <a href="https://doi.org/10.5281/zenodo.24545123">10.5281/zenodo.24545123</a> &middot; tw-silent-subspace reproduction code and Lean 4 verification: <a href="https://doi.org/10.5281/zenodo.23724476">10.5281/zenodo.23724476</a> &middot; cvs-index-law-lean: <a href="https://doi.org/10.5281/zenodo.23605690">10.5281/zenodo.23605690</a></p>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEKILLER -->
+<section id="sekiller">
+  <span class="section-tag" data-i18n="sek_tag">// WHAT EACH RECORD SHOWS</span>
+  <h2 class="section-title" data-i18n="sek_title">One picture per record</h2>
+  <p class="section-sub" data-i18n="sek_sub">Each figure draws the measured <strong>result</strong> of its record, in the words of its own abstract. Nothing here is a sketch of a method.</p>
+
+  <div class="sek-grid">
+
+    <!-- 1 — EPSTEIN KILIDI -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Epstein lock">
+        <text class="f-key" x="12" y="18">D = 7</text><text class="f-warmtxt" x="178" y="18">&#916; = 0.800942&#8230;</text>
+        <g>
+          <rect class="f-ax" x="12" y="28" width="134" height="118"/>
+          <line class="f-ln" x1="79" y1="30" x2="79" y2="144" stroke-dasharray="4 5"/>
+          <line class="f-ln" x1="68" y1="34" x2="68" y2="140" stroke-width="1.6"/>
+          <line class="f-ln" x1="90" y1="34" x2="90" y2="140" stroke-width="1.6"/>
+          <circle class="f-dot" cx="79" cy="118" r="3.1"/><circle class="f-dot" cx="79" cy="94" r="3.1"/><circle class="f-dot" cx="79" cy="70" r="3.1"/>
+          <text class="f-txt" x="79" y="160" text-anchor="middle" style="font-size:8px">&#954; = 0 &#183; LOCK CLOSED</text>
+        </g>
+        <g>
+          <rect class="f-ax" x="174" y="28" width="134" height="118"/>
+          <line class="f-ln" x1="241" y1="30" x2="241" y2="144" stroke-dasharray="4 5"/>
+          <line class="f-wline" x1="196" y1="34" x2="196" y2="140" stroke-width="1.6"/>
+          <line class="f-wline" x1="286" y1="34" x2="286" y2="140" stroke-width="1.6"/>
+          <line class="f-wline" x1="213" y1="118" x2="269" y2="118" stroke-width="1"/>
+          <circle class="f-warm" cx="213" cy="118" r="3.1"/><circle class="f-warm" cx="269" cy="118" r="3.1"/>
+          <line class="f-wline" x1="205" y1="92" x2="277" y2="92" stroke-width="1"/>
+          <circle class="f-warm" cx="205" cy="92" r="3.1"/><circle class="f-warm" cx="277" cy="92" r="3.1"/>
+          <line class="f-wline" x1="221" y1="66" x2="261" y2="66" stroke-width="1"/>
+          <circle class="f-warm" cx="221" cy="66" r="3.1"/><circle class="f-warm" cx="261" cy="66" r="3.1"/>
+          <text class="f-warmtxt" x="241" y="160" text-anchor="middle" style="font-size:8px">&#954; = 4 = 2+2+0 &#183; LOCK OPEN</text>
+        </g>
+      </svg>
+      <p class="sek-cap" data-i18n="sek1_cap">Left: lock closed. Right: three off-line quadruples, lock open</p>
+      <div class="sek-h" data-i18n="sek1_h">The Epstein lock</div>
+      <p class="sek-p" data-i18n="sek1_p">&#8220;On the lattice D = 7, whose zeros all lie on the line, the lock is closed (&#954; = 0). On the lattice &#916; = 0.800942&#8230; the lock opens with &#954; = 4, and the index law splits the count as 4 = 2 + 2 + 0.&#8221; All numbers were reproduced on two machines.</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.23458944">10.5281/zenodo.23458944</a> &#183; <a href="#demo" data-i18n="sek1_live">live instrument &#8594;</a></div>
+    </div>
+
+    <!-- 2 — ESIT MODUL AILESI -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Equal-modulus family">
+        <line class="f-ax" x1="160" y1="16" x2="160" y2="164"/>
+        <line class="f-ax" x1="46" y1="90" x2="274" y2="90"/>
+        <circle class="f-ln" cx="160" cy="90" r="70" stroke-dasharray="3 4"/>
+        <circle class="f-wline" cx="160" cy="90" r="8.75" stroke-width="1.4"/>
+        <line class="f-ln" x1="160" y1="90" x2="209.5" y2="40.5" stroke-width="1"/>
+        <circle class="f-dot" cx="209.5" cy="40.5" r="3.4"/>
+        <circle class="f-dot" cx="110.5" cy="139.5" r="3.4"/>
+        <circle class="f-warm" cx="166.2" cy="83.8" r="2.4"/>
+        <text class="f-key" x="214" y="34">p&#8322;</text>
+        <text class="f-key" x="88" y="134">p&#8323;</text>
+        <text class="f-key" x="12" y="156" style="font-size:9px">n = 2 &#183; &#949; = 0.618034&#8230;</text>
+        <text class="f-warmtxt" x="12" y="170" style="font-size:9px">n &#8594; &#8734; &#183; &#949;&#8734; = 0.0772548&#8230;</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek2_cap">One circle: every power sum has the same modulus</p>
+      <div class="sek-h" data-i18n="sek2_h">The equal-modulus family</div>
+      <p class="sek-p" data-i18n="sek2_p">An explicit family in which &#8220;the n power sums p&#8322;, &#8230;, p&#8342;&#8330;&#8321; share the common modulus &#949;.&#8221; For n = 2 it gives &#916;*&#8322; = (&#8730;5 &#8722; 1)/2, and lim sup &#916;*&#8345; &#8804; &#949;&#8734; = 0.0772548420&#8230;; &#8220;1/2 + &#949;&#8734; is the ground-state energy of the harmonic oscillator on a half-line with a Dirichlet wall.&#8221;</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.24543534">10.5281/zenodo.24543534</a></div>
+    </div>
+
+    <!-- 3 — BICIMSEL DOGRULAMA -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Formal verification seal">
+        <rect class="f-ax" x="26" y="22" width="268" height="136" rx="3"/>
+        <text class="f-key" x="160" y="46" text-anchor="middle">LEAN 4 / MATHLIB</text>
+        <line class="f-ax" x1="46" y1="58" x2="274" y2="58"/>
+        <rect class="f-cell" x="46" y="70" width="62" height="20" rx="2"/>
+        <rect class="f-cell" x="114" y="70" width="92" height="20" rx="2"/>
+        <rect class="f-cell" x="212" y="70" width="62" height="20" rx="2"/>
+        <text class="f-txt" x="77" y="84" text-anchor="middle" style="font-size:7.5px">propext</text>
+        <text class="f-txt" x="160" y="84" text-anchor="middle" style="font-size:7.5px">Classical.choice</text>
+        <text class="f-txt" x="243" y="84" text-anchor="middle" style="font-size:7.5px">Quot.sound</text>
+        <text class="f-txt" x="46" y="106">3 STANDARD AXIOMS</text>
+        <rect class="f-ax" x="46" y="116" width="228" height="12" rx="2"/>
+        <rect class="f-dot" x="47" y="117" width="226" height="10" rx="2" opacity=".55"/>
+        <text class="f-key" x="160" y="126" text-anchor="middle" style="font-size:9px">60 / 60 NEGATIVE CONTROL</text>
+        <text class="f-txt" x="46" y="146">0 SORRY</text>
+        <text class="f-txt" x="274" y="146" text-anchor="end">INDEPENDENT CI BUILD</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek3_cap">The seal: what the machine checked, and on what it rests</p>
+      <div class="sek-h" data-i18n="sek3_h">Formal verification</div>
+      <p class="sek-p" data-i18n="sek3_p">&#8220;Theorem 5(a) (index law) and Theorem 6 (resolvent lock) are formally verified in Lean 4 / Mathlib: complete proofs, axiom audit with the three standard axioms, 60/60 negative control, independent CI build.&#8221;</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.23561286">10.5281/zenodo.23561286</a></div>
+    </div>
+
+    <!-- 4 — TEK SEKTOR -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Odd sector: zeros on the axes only">
+        <rect class="f-ax" x="40" y="16" width="240" height="148" opacity=".45"/>
+        <line class="f-ln" x1="46" y1="90" x2="274" y2="90" stroke-width="1.5"/>
+        <line class="f-ln" x1="160" y1="22" x2="160" y2="158" stroke-width="1.5"/>
+        <circle class="f-dot" cx="86" cy="90" r="3.4"/><circle class="f-dot" cx="120" cy="90" r="3.4"/>
+        <circle class="f-dot" cx="200" cy="90" r="3.4"/><circle class="f-dot" cx="234" cy="90" r="3.4"/>
+        <circle class="f-warm" cx="160" cy="40" r="3.4"/><circle class="f-warm" cx="160" cy="62" r="3.4"/>
+        <circle class="f-warm" cx="160" cy="118" r="3.4"/><circle class="f-warm" cx="160" cy="140" r="3.4"/>
+        <text class="f-txt" x="274" y="86" text-anchor="end">REAL AXIS</text>
+        <text class="f-warmtxt" x="166" y="30">IMAGINARY AXIS</text>
+        <text class="f-txt" x="160" y="176" text-anchor="middle">NOWHERE ELSE &#183; 237 / 237 EIGENVECTORS</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek4_cap">A cross: the zeros sit on two axes and nowhere else</p>
+      <div class="sek-h" data-i18n="sek4_h">The odd sector</div>
+      <p class="sek-p" data-i18n="sek4_p">&#8220;Theorem 2: the ground state of the odd sector alone has all its zeros on the real or the imaginary axis.&#8221; For truncated Weil forms at q = 13, 29, 61 &#8220;the index law holds in all 237 eigenvectors with interval-certified signs.&#8221;</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.23459269">10.5281/zenodo.23459269</a></div>
+    </div>
+
+    <!-- 5 — SIFIR-BASINA DISLAMA -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Per-zero exclusion boxes">
+        <line class="f-ln" x1="160" y1="20" x2="160" y2="150" stroke-dasharray="4 5"/>
+        <text class="f-txt" x="160" y="166" text-anchor="middle">&#963; = 1/2 &#183; WIDTH ON A LOG SCALE</text>
+        <rect class="f-mute" x="36" y="30" width="248" height="18" rx="2"/>
+        <text class="f-warmtxt" x="42" y="42">&#961;&#8321;&#8328;</text><text class="f-txt" x="278" y="42" text-anchor="end">5.74&#215;10&#8315;&#179;</text>
+        <rect class="f-mute" x="86" y="56" width="148" height="18" rx="2"/>
+        <text class="f-warmtxt" x="92" y="68">&#961;&#8321;&#8320;</text><text class="f-txt" x="228" y="68" text-anchor="end">4.31&#215;10&#8315;&#185;&#8304;</text>
+        <rect class="f-mute" x="118" y="82" width="84" height="18" rx="2"/>
+        <text class="f-warmtxt" x="124" y="94">&#961;&#8325;</text><text class="f-txt" x="196" y="94" text-anchor="end">9.93&#215;10&#8315;&#185;&#8309;</text>
+        <rect class="f-mute" x="149" y="108" width="22" height="18" rx="2"/>
+        <text class="f-warmtxt" x="143" y="120" text-anchor="end">&#961;&#8321;</text><text class="f-key" x="178" y="120">3.50&#215;10&#8315;&#185;&#8313;</text>
+        <text class="f-txt" x="36" y="144">q = 13 &#183; &#937; = 75.55 &#183; d = 21</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek5_cap">Boxes the zero cannot leave &#8212; narrowing by sixteen orders</p>
+      <div class="sek-h" data-i18n="sek5_h">Per-zero exclusion</div>
+      <p class="sek-p" data-i18n="sek5_p">&#8220;In the cell q = 13, &#937; = 75.55, d = 21: |Re &#961;&#8321; &#8722; &#189;| &#8804; 3.50&#215;10&#8315;&#185;&#8313;, |Re &#961;&#8325; &#8722; &#189;| &#8804; 9.93&#215;10&#8315;&#185;&#8309;, |Re &#961;&#8321;&#8320; &#8722; &#189;| &#8804; 4.31&#215;10&#8315;&#185;&#8304;, |Re &#961;&#8321;&#8328; &#8722; &#189;| &#8804; 5.74&#215;10&#8315;&#179;&#8221; &#8212; with no assumption on the location of the infinitely many zeros above the band.</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.23237558">10.5281/zenodo.23237558</a></div>
+    </div>
+
+    <!-- 6 — SESSIZ ALTUZAY -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Silent subspace dimension">
+        <text class="f-txt" x="160" y="34" text-anchor="middle">d = N + 3</text>
+        <line class="f-ax" x1="30" y1="42" x2="290" y2="42"/>
+        <line class="f-ax" x1="30" y1="38" x2="30" y2="46"/><line class="f-ax" x1="290" y1="38" x2="290" y2="46"/>
+        <rect class="f-cell" x="30" y="58" width="196" height="44" rx="2"/>
+        <rect class="f-mute" x="232" y="58" width="58" height="44" rx="2"/>
+        <text class="f-key" x="128" y="85" text-anchor="middle">rank L = N + 1</text>
+        <text class="f-warmtxt" x="261" y="76" text-anchor="middle" style="font-size:8.5px">dim W</text>
+        <text class="f-warmtxt" x="261" y="95" text-anchor="middle" style="font-size:14px">2</text>
+        <text class="f-txt" x="128" y="118" text-anchor="middle">HEARD</text>
+        <text class="f-warmtxt" x="261" y="118" text-anchor="middle">SILENT</text>
+        <line class="f-ax" x1="30" y1="132" x2="290" y2="132"/>
+        <text class="f-txt" x="30" y="146" style="font-size:8.5px">CELL A &#963;min &gt; 1.4134497e&#8722;12</text>
+        <text class="f-txt" x="30" y="158" style="font-size:8.5px">CELL B &#963;min &gt; 7.6366900e&#8722;17</text>
+        <text class="f-txt" x="290" y="152" text-anchor="end" style="font-size:8.5px">INDEPENDENCE CERTIFIED</text>
+        <text class="f-txt" x="290" y="164" text-anchor="end" style="font-size:8.5px">BY INTERVAL LDL&#7488;</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek6_cap">What the form cannot hear is exactly two dimensions wide</p>
+      <div class="sek-h" data-i18n="sek6_h">The silent subspace</div>
+      <p class="sek-p" data-i18n="sek6_p">&#8220;dim ker L = d &#8722; rank L &#8805; max(0, d &#8722; N &#8722; 1)&#8221;, with equality precisely when the conditions are independent. &#8220;Two independent prolate computations &#8230; confirm a two-dimensional joint kernel in both test cells, with agreement to about 22 relative digits.&#8221;</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.22730006">10.5281/zenodo.22730006</a></div>
+    </div>
+
+  </div>
 </section>
 
 <div class="divider"></div>
@@ -846,8 +1033,10 @@ function videoDili(lang){
 
   /* ÖLÇÜLMÜŞ iki durum — baska deger yok */
   var A={ zeros:[{t:10.1978,d:0},{t:12.4896,d:0},{t:14.1347,d:0}], k:0, ad:'D = 7' };
-  var B={ zeros:[{t:9.20896,d:0.24266}],                            k:4, ad:'Δ = 0.800942…' };
-  var T0=8, T1=16, f=0, k=1, u=0, hedef=0, sonD=null;
+  var B={ zeros:[{t:9.20896,d:0.24266}],                            k:4, ad:'Δ = 0.800942…',
+          /* ozette bildirilen iki sifir daha; 17.21'in gercel kismi verilmemis */
+          ek:[{t:17.21,d:null},{t:23.06,d:0.826}] };
+  var T0=8, T1=24, S0=-0.45, S1=1.45, f=0, k=1, u=0, hedef=0, sonD=null;
   var oto=0, otoT=0, dokunuldu=0, sT=0;   /* kendini tanitan tur */
 
   var el=function(i){return document.getElementById(i);};
@@ -858,12 +1047,14 @@ function videoDili(lang){
     en:{ measured:'MEASURED', between:'NOT MEASURED', closed:'CLOSED', open:'OPEN',
          k:'κ · INDEX', lock:'RESOLVENT LOCK', dev:'DEVIATION FROM 1/2', h:'HEIGHT t',
          a:'D = 7 — three measured zeros sit on σ = 1/2. The lock is closed and the index law counts κ = 0.',
-         b:'Δ = 0.800942… — a genuine zero stands at 1/2 ± 0.24266 + 9.20896i. The lock opens and the index law counts κ = 4.',
+         unpub:'OFF-LINE \u00b7 REAL PART NOT QUOTED',
+         b:'Δ = 0.800942… — three off-line quadruples stand inside the band: 1/2 ± 0.24266 at height 9.20896, one more at height 17.21, and one of real part 1.326 at height 23.06, outside the strip. The lock opens and the index law counts κ = 4 = 2 + 2 + 0.',
          m:'Between the two records. These lattices were not measured, so the instrument reports no index here — drag to either end for a measured state.' },
     tr:{ measured:'ÖLÇÜLDÜ', between:'ÖLÇÜLMEDİ', closed:'KAPALI', open:'AÇIK',
          k:'κ · İNDEKS', lock:'REZOLVENT KİLİDİ', dev:'1/2’DEN SAPMA', h:'YÜKSEKLİK t',
          a:'D = 7 — üç ölçülmüş sıfır σ = 1/2 üzerinde duruyor. Kilit kapalı, indeks yasası κ = 0 sayar.',
-         b:'Δ = 0.800942… — gerçek bir sıfır 1/2 ± 0.24266 + 9.20896i’de duruyor. Kilit açılır, indeks yasası κ = 4 sayar.',
+         unpub:'ÇİZGİ DIŞI \u00b7 GERÇEL KISIM VERİLMEDİ',
+         b:'Δ = 0.800942… — bandın içinde üç çizgi dışı dörtlü duruyor: 9.20896 yüksekliğinde 1/2 ± 0.24266, 17.21 yüksekliğinde bir tane daha ve 23.06 yüksekliğinde gerçel kısmı 1.326 olan — şeridin dışında. Kilit açılır, indeks yasası κ = 4 = 2 + 2 + 0 sayar.',
          m:'İki kaydın arası. Bu kafesler ölçülmedi; alet burada indeks bildirmez — ölçülmüş duruma gitmek için uçlardan birine sürükle.' }
   };
 
@@ -894,21 +1085,24 @@ function videoDili(lang){
 
   function panel(ox,w,h){
     var top=40*k, bot=h-58*k;
-    var X=function(q){return ox+q*w;}, Y=function(t){return bot-(t-T0)/(T1-T0)*(bot-top);};
+    var X=function(s){return ox+(s-S0)/(S1-S0)*w;}, Y=function(t){return bot-(t-T0)/(T1-T0)*(bot-top);};
     cx.lineWidth=Math.max(1,1.2*k);
     cx.strokeStyle='rgba(188,214,240,.20)'; cx.strokeRect(ox+.5,top+.5,w,bot-top);
     cx.font=(12*k)+"px 'JetBrains Mono',monospace"; cx.textBaseline='middle';
-    for(var tv=9;tv<=15;tv+=2){ var yy=Y(tv);
+    for(var tv=10;tv<=22;tv+=4){ var yy=Y(tv);
       cx.strokeStyle='rgba(188,214,240,.07)';
       cx.beginPath(); cx.moveTo(ox,yy); cx.lineTo(ox+w,yy); cx.stroke();
       cx.fillStyle='rgba(222,235,248,.30)'; cx.textAlign='right'; cx.fillText('t='+tv,ox-9*k,yy); }
     /* kritik dogru */
     cx.save(); cx.setLineDash([5*k,6*k]); cx.strokeStyle='rgba(188,214,240,.55)';
     cx.beginPath(); cx.moveTo(X(.5),top); cx.lineTo(X(.5),bot); cx.stroke(); cx.restore();
+    /* seridin kenarlari: 0 < sigma < 1 */
+    cx.strokeStyle='rgba(188,214,240,.16)'; cx.lineWidth=Math.max(1,1*k);
+    cx.beginPath(); cx.moveTo(X(0),top); cx.lineTo(X(0),bot);
+    cx.moveTo(X(1),top); cx.lineTo(X(1),bot); cx.stroke();
     cx.textBaseline='alphabetic'; cx.fillStyle='rgba(222,235,248,.30)';
-    cx.textAlign='left';  cx.fillText('σ=0',ox,bot+20*k);
-    cx.textAlign='right'; cx.fillText('σ=1',ox+w,bot+20*k);
-    cx.textAlign='center';cx.fillStyle='rgba(188,214,240,.72)'; cx.fillText('σ = 1/2',X(.5),bot+20*k);
+    cx.textAlign='center'; cx.fillText('σ=0',X(0),bot+20*k); cx.fillText('σ=1',X(1),bot+20*k);
+    cx.fillStyle='rgba(188,214,240,.72)'; cx.fillText('σ = 1/2',X(.5),bot+20*k);
     return {X:X,Y:Y,top:top,bot:bot};
   }
 
@@ -961,6 +1155,33 @@ function videoDili(lang){
         var gor = (i===0) ? 1 : (1-u);
         if(gor>0.02){
           cx.save(); cx.globalAlpha=gor; nokta(P.X(.5),y,renk,p,4.2); cx.restore();
+        }
+      }
+    }
+
+    /* EK SIFIRLAR — yalniz durum B'ye ait, u ile belirir */
+    if(u>0.02 && B.ek){
+      for(var e=0;e<B.ek.length;e++){
+        var z2=B.ek[e], y2=P.Y(z2.t);
+        if(z2.d===null){
+          /* gercel kismi yayimlanmamis: yer uydurulmaz, yalniz yukseklik */
+          cx.save(); cx.globalAlpha=u; cx.setLineDash([3*k,5*k]);
+          cx.strokeStyle='rgba(217,202,169,.42)'; cx.lineWidth=Math.max(1,1*k);
+          cx.beginPath(); cx.moveTo(ox+4*k,y2); cx.lineTo(ox+gw-4*k,y2); cx.stroke();
+          cx.setLineDash([]); cx.font=(10.5*k)+"px 'JetBrains Mono',monospace";
+          cx.textAlign='left'; cx.textBaseline='bottom';
+          cx.fillStyle='rgba(217,202,169,.72)';
+          cx.fillText('t = '+z2.t.toFixed(2)+'  '+S[dil()].unpub, ox+8*k, y2-4*k);
+          cx.restore();
+        } else {
+          cx.save(); cx.globalAlpha=u;
+          cx.strokeStyle='rgba(217,202,169,.42)'; cx.lineWidth=Math.max(1,1.2*k);
+          cx.beginPath(); cx.moveTo(P.X(.5-z2.d),y2); cx.lineTo(P.X(.5+z2.d),y2); cx.stroke();
+          nokta(P.X(.5-z2.d),y2,renk,p,4.2); nokta(P.X(.5+z2.d),y2,renk,p,4.2);
+          cx.font=(10.5*k)+"px 'JetBrains Mono',monospace"; cx.textBaseline='bottom';
+          cx.textAlign='right'; cx.fillStyle='rgba(217,202,169,.80)';
+          cx.fillText('Re = '+(0.5+z2.d).toFixed(3), P.X(.5+z2.d)-7*k, y2-5*k);
+          cx.restore();
         }
       }
     }
@@ -1022,6 +1243,27 @@ function videoDili(lang){
 var T={
 en:{},
 tr:{
+ sek_tag:'// HER KAYIT NE GÖSTERİYOR', sek_title:'Her kayda bir resim',
+ sek_sub:'Her şekil, kendi kaydının ölçülmüş <strong>sonucunu</strong>, o kaydın kendi özetinin diliyle çiziyor. Hiçbiri bir yöntemin krokisi değildir.',
+ sek1_cap:'Solda kilit kapalı. Sağda üç çizgi dışı dörtlü, kilit açık',
+ sek1_h:'Epstein kilidi', sek1_live:'canlı alet &#8594;',
+ sek1_p:'&#8220;D = 7 kafesinde, sıfırlarının hepsi çizgi üzerindedir, kilit kapalıdır (&#954; = 0). &#916; = 0.800942&#8230; kafesinde kilit &#954; = 4 ile açılır ve indeks yasası sayımı 4 = 2 + 2 + 0 diye böler.&#8221; Bütün sayılar iki makinede yeniden üretildi.',
+ sek2_cap:'Tek çember: her kuvvet toplamının modülü aynı',
+ sek2_h:'Eşit modül ailesi',
+ sek2_p:'&#8220;p&#8322;, &#8230;, p&#8342;&#8330;&#8321; kuvvet toplamlarının ortak &#949; modülünü paylaştığı&#8221; açık bir aile. n = 2 için &#916;*&#8322; = (&#8730;5 &#8722; 1)/2 verir; lim sup &#916;*&#8345; &#8804; &#949;&#8734; = 0,0772548420&#8230; ve &#8220;1/2 + &#949;&#8734;, Dirichlet duvarlı yarı-doğruda harmonik osilatörün taban durum enerjisidir.&#8221;',
+ sek3_cap:'Mühür: makinenin denetlediği ve neye dayandığı',
+ sek3_h:'Biçimsel doğrulama',
+ sek3_p:'&#8220;Teorem 5(a) (indeks yasası) ve Teorem 6 (rezolvent kilidi) Lean 4 / Mathlib&#8217;de biçimsel olarak doğrulanmıştır&#8221;: tam ispatlar, üç standart aksiyomla aksiyom denetimi, 60/60 negatif kontrol, bağımsız CI derlemesi.',
+ sek4_cap:'Bir haç: sıfırlar iki eksende, başka hiçbir yerde değil',
+ sek4_h:'Tek sektör',
+ sek4_p:'&#8220;Teorem 2: tek sektörün taban durumunun bütün sıfırları gerçel ya da sanal eksendedir.&#8221; q = 13, 29, 61&#8217;de kesik Weil formlarında &#8220;indeks yasası 237 özvektörün hepsinde, aralıkla sertifikalı işaretlerle tutar.&#8221;',
+ sek5_cap:'Sıfırın çıkamadığı kutular &#8212; on altı mertebe daralıyor',
+ sek5_h:'Sıfır-başına dışlama',
+ sek5_p:'&#8220;q = 13, &#937; = 75,55, d = 21 hücresinde: |Re &#961;&#8321; &#8722; &#189;| &#8804; 3,50&#215;10&#8315;&#185;&#8313;, |Re &#961;&#8325; &#8722; &#189;| &#8804; 9,93&#215;10&#8315;&#185;&#8309;, |Re &#961;&#8321;&#8320; &#8722; &#189;| &#8804; 4,31&#215;10&#8315;&#185;&#8304;, |Re &#961;&#8321;&#8328; &#8722; &#189;| &#8804; 5,74&#215;10&#8315;&#179;&#8221; &#8212; bandın üstündeki sonsuz sayıda sıfırın yeri hakkında hiçbir varsayım olmadan.',
+ sek6_cap:'Formun duyamadığı yer tam iki boyut genişliğinde',
+ sek6_h:'Sessiz altuzay',
+ sek6_p:'&#8220;dim ker L = d &#8722; rank L &#8805; maks(0, d &#8722; N &#8722; 1)&#8221;; eşitlik tam olarak koşullar bağımsız olduğunda. &#8220;İki bağımsız prolate hesabı &#8230; iki sınav hücresinde de iki boyutlu ortak çekirdeği, yaklaşık 22 bağıl haneye kadar uyumla doğruluyor.&#8221;',
+ nav_sekiller:'ŞEKİLLER',
  nav_record:'KAYIT', nav_video:'VİDEO',
  vid_tag:'// VİDEO', vid_title:'Anlatımlar',
  vid_sub:'Aynı sonuçların gerçek sayılarla kısa görsel anlatımları',
