@@ -394,6 +394,7 @@ html.nis .slide{cursor:ew-resize;}
     <a href="#record" class="nav-link" data-i18n="nav_record">RECORD</a>
     <a href="#sekiller" class="nav-link" data-i18n="nav_sekiller">FIGURES</a>
     <a href="#demo" class="nav-link" data-i18n="nav_measured">MEASURED</a>
+    <a href="/pcat-test/" class="nav-link nav-test" data-i18n="nav_test">TEST</a>
     <a href="#priority" class="nav-link" data-i18n="nav_priority">PRIORITY</a>
     <a href="#video" class="nav-link" id="navVideo" data-i18n="nav_video" style="display:none">VIDEO</a>
     <a href="#code" class="nav-link" data-i18n="nav_code">CODE</a>
@@ -712,6 +713,19 @@ html.nis .slide{cursor:ew-resize;}
     </div>
   </div>
 </section>
+
+<div class="divider"></div>
+
+<!-- PCAT FREE TEST -->
+<section id="test">
+  <span class="section-tag" data-i18n="test_tag">// FREE TOOL</span>
+  <h2 class="section-title" data-i18n="test_title">Do the measurements see the whole state?</h2>
+  <p class="section-sub" data-i18n="test_sub">Paste a quantum measurement table: the test tells you whether a blind direction remains, measures the noise, and gives its answer as a receipt anyone can check in their own browser.</p>
+  <div class="features" style="max-width:600px">
+    <a class="feature-card" href="/pcat-test/"><span class="feature-icon" style="color:var(--ng);font-family:'Space Grotesk',sans-serif">&rho;</span><div class="feature-title" data-i18n="test_card_title">PCAT FREE TEST</div><p class="feature-desc" data-i18n="test_card_desc">Visible dimension, blind directions, noise and a verifiable receipt for your measurement set. Computed in your browser; your table stays on your computer.</p></a>
+  </div>
+</section>
+<style>@media(max-width:820px){.nav-link.nav-test{display:none;}}</style>
 
 <div class="divider"></div>
 
@@ -1411,6 +1425,9 @@ function videoDili(lang){
 var T={
 en:{},
 tr:{
+ nav_test:'TEST', test_tag:'// ÜCRETSİZ ARAÇ', test_title:'Ölçümler durumu tam görüyor mu?',
+ test_sub:'Bir kuantum ölçüm tablosu yapıştır: test kör yön kalıp kalmadığını söyler, gürültüyü ölçer ve cevabını herkesin kendi tarayıcısında denetleyebileceği bir makbuzla verir.',
+ test_card_title:'PCAT ÜCRETSİZ TEST', test_card_desc:'Ölçüm setin için görülen boyut, kör yönler, gürültü payı ve doğrulanabilir makbuz. Hesap tarayıcında yapılır; tablon bilgisayarında kalır.',
  sek_tag:'// HER KAYIT NE GÖSTERİYOR', sek_title:'Her kayda bir resim',
  sek_sub:'Her şekil, kendi kaydının ölçülmüş <strong>sonucunu</strong>, o kaydın kendi özetinin diliyle çiziyor. Hiçbiri bir yöntemin krokisi değildir.',
  sek1_cap:'Solda kilit kapalı. Sağda üç çizgi dışı dörtlü, kilit açık',
