@@ -310,6 +310,9 @@ footer{position:relative;z-index:3;text-align:center;
 .sek-doi{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;}
 .sek-doi a{color:var(--nc);text-decoration:none;border-bottom:1px solid transparent;transition:.3s;}
 .sek-doi a:hover{border-bottom-color:var(--nc);}
+.sek-fig-link{display:block;color:inherit;text-decoration:none;}
+.sek-fig-link:hover .sek-fig,.sek-fig-link:focus-visible .sek-fig{border-color:rgba(162,201,183,.55);}
+.sek-fig-link:focus-visible{outline:1px solid var(--ng);outline-offset:3px;}
 /* sekillerin ortak boyalari */
 .f-ln{stroke:rgba(188,214,240,.55);fill:none;}
 .f-ax{stroke:rgba(162,196,226,.22);fill:none;}
@@ -686,6 +689,48 @@ html.nis .slide{cursor:ew-resize;}
       <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.22730006">10.5281/zenodo.22730006</a></div>
     </div>
 
+    <!-- 8 — PCAT UCRETSIZ TEST (giris karti: canli arac; sekil xy orneginin olculen sonucu) -->
+    <div class="sek">
+      <a class="sek-fig-link" href="/pcat-test/" aria-label="Open the PCAT free test">
+        <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="PCAT free test: X and Y are seen, Z stays blind">
+          <path d="M96 64L19.8 108L19.8 57.4L96 13.4Z" fill="rgba(10,15,24,.9)" stroke="rgba(162,196,226,.16)"/>
+          <text class="f-txt" x="57.9" y="61.8" text-anchor="middle" style="font-size:7.5px">NO SIDE LIGHT</text>
+          <path d="M96 64L172.2 108L96 152L19.8 108Z" fill="rgba(24,38,58,.55)" stroke="rgba(162,196,226,.3)"/>
+          <line class="f-ax" x1="115.1" y1="75" x2="38.8" y2="119" stroke-opacity=".45"/>
+          <line class="f-ax" x1="76.9" y1="75" x2="153.2" y2="119" stroke-opacity=".45"/>
+          <line class="f-ax" x1="134.1" y1="86" x2="57.9" y2="130" stroke-opacity=".9"/>
+          <line class="f-ax" x1="57.9" y1="86" x2="134.1" y2="130" stroke-opacity=".9"/>
+          <line class="f-ax" x1="153.2" y1="97" x2="76.9" y2="141" stroke-opacity=".45"/>
+          <line class="f-ax" x1="38.8" y1="97" x2="115.1" y2="141" stroke-opacity=".45"/>
+          <text class="f-txt" x="143" y="138">X</text>
+          <text class="f-txt" x="41" y="138">Y</text>
+          <ellipse cx="102.1" cy="116.8" rx="14" ry="6.5" fill="#020409" opacity=".55"/>
+          <ellipse cx="102.1" cy="116.8" rx="9" ry="4.2" fill="#020409" opacity=".95"/>
+          <line class="f-ln" x1="102.1" y1="77.8" x2="102.1" y2="116.8" stroke-dasharray="2 4" stroke-opacity=".7"/>
+          <circle class="f-dot" cx="102.1" cy="94.8" r="3.6" opacity=".35"/>
+          <circle class="f-dot" cx="102.1" cy="72.8" r="9" opacity=".14"/>
+          <circle class="f-dot" cx="102.1" cy="72.8" r="4.2"/>
+          <path class="f-wline" d="M118.1 101.4L118.1 66.2" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <path class="f-wline" d="M115.1 70.7L118.1 66.2L121.1 70.7M115.1 96.9L118.1 101.4L121.1 96.9" stroke-width="1.2"/>
+          <text class="f-warmtxt" x="124.1" y="71.2" style="font-size:10px">Z</text>
+          <text class="f-warmtxt" x="124.1" y="81.2" style="font-size:7.5px">BLIND</text>
+          <line class="f-ax" x1="192" y1="22" x2="192" y2="158"/>
+          <text class="f-txt" x="204" y="34" style="font-size:8px">SEEN</text>
+          <text class="f-key" x="204" y="56" style="font-size:17px">2 / 3</text>
+          <text class="f-txt" x="204" y="78" style="font-size:8px">BLIND</text>
+          <text class="f-warmtxt" x="204" y="100" style="font-size:17px">1</text>
+          <text class="f-warmtxt" x="204" y="118" style="font-size:8.5px">INSUFFICIENT</text>
+          <line class="f-ax" x1="204" y1="130" x2="306" y2="130"/>
+          <text class="f-txt" x="204" y="146" style="font-size:7.5px">TAMPERED RECEIPTS</text>
+          <text class="f-key" x="204" y="160" style="font-size:9.5px">5 / 5 REJECTED</text>
+        </svg>
+      </a>
+      <p class="sek-cap" data-i18n="sek8_cap">The point rises, the shadow stays put: Z is never seen</p>
+      <div class="sek-h" data-i18n="sek8_h">PCAT free test</div>
+      <p class="sek-p" data-i18n="sek8_p">Paste a quantum measurement table. The test tells you how many directions your measurements see, which ones stay blind, and how much noise reaches the result, and it gives the answer as a receipt anyone can check in their own browser. On the example drawn here (only X and Y) it sees 2 of 3 directions, finds 1 blind one, and rejects all 5 tampered copies of its receipt.</p>
+      <div class="sek-doi"><a href="/pcat-test/" data-i18n="sek8_link">open the free test &#8594;</a></div>
+    </div>
+
   </div>
 </section>
 
@@ -795,7 +840,13 @@ var VIDEOS = [
     baslik_en: 'Alpöge Proved It. But Why ½?',
     baslik_tr: 'Peki Ama Neden ½?',
     ozet_en:   "Alpöge proved it, and a machine checked every step. But there is still no human-readable account of why it is true. Why does every zero sit at exactly ½? A 2-minute visual answer with real numbers.",
-    ozet_tr:   "Alpöge ispatladı, her adımını bir makine denetledi. Ama neden doğru olduğunu anlatan, insanın okuyabileceği bir açıklama hâlâ yok. Neden her sıfır tam ½'de duruyor? Gerçek sayılarla 2 dakikalık görsel bir cevap." }
+    ozet_tr:   "Alpöge ispatladı, her adımını bir makine denetledi. Ama neden doğru olduğunu anlatan, insanın okuyabileceği bir açıklama hâlâ yok. Neden her sıfır tam ½'de duruyor? Gerçek sayılarla 2 dakikalık görsel bir cevap." },
+  { url:   'https://youtu.be/-bEUzpBESGw',
+    sure:  '1:04',
+    baslik_en: 'Do your measurements see the whole state?',
+    baslik_tr: 'Ölçümlerin durumu tam görüyor mu?',
+    ozet_en:   "A measurement set can miss a direction of a quantum state, and the data never show it. One minute on the free PCAT test: paste your table, get the verdict and a receipt anyone can check.",
+    ozet_tr:   "Bir ölçüm seti kuantum durumunun bir yönünü hiç göremeyebilir ve veri bunu göstermez. Ücretsiz PCAT testi üzerine bir dakika: tablonu yapıştır, kararı ve herkesin denetleyebileceği makbuzu al." }
 ];
 
 (function(){
@@ -1451,6 +1502,10 @@ tr:{
  sek6_cap:'Formun duyamadığı yer tam iki boyut genişliğinde',
  sek6_h:'Sessiz altuzay',
  sek6_p:'&#8220;dim ker L = d &#8722; rank L &#8805; maks(0, d &#8722; N &#8722; 1)&#8221;; eşitlik tam olarak koşullar bağımsız olduğunda. &#8220;İki bağımsız prolate hesabı &#8230; iki sınav hücresinde de iki boyutlu ortak çekirdeği, yaklaşık 22 bağıl haneye kadar uyumla doğruluyor.&#8221;',
+ sek8_cap:'Nokta yükseliyor, gölge kımıldamıyor: Z hiç görülmüyor',
+ sek8_h:'PCAT ücretsiz test',
+ sek8_p:'Bir kuantum ölçüm tablosu yapıştır. Test, ölçümlerinin kaç yönü gördüğünü, hangilerinin kör kaldığını ve gürültünün sonuca ne kadar yansıdığını söyler; cevabını herkesin kendi tarayıcısında denetleyebileceği bir makbuzla verir. Burada çizilen örnekte (yalnız X ve Y) 3 yönden 2&#8217;sini görür, 1 kör yön bulur ve makbuzun 5 bozulmuş kopyasının 5&#8217;ini de reddeder.',
+ sek8_link:'ücretsiz testi aç &#8594;',
  nav_sekiller:'ŞEKİLLER',
  nav_record:'KAYIT', nav_video:'VİDEO',
  vid_tag:'// VİDEO', vid_title:'Anlatımlar',
