@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PCAT free test: do the measurements see the whole state? | Mehmet Akif Oltulu</title>
-<meta name="description" content="Paste a quantum measurement table: the free PCAT test tells you whether a blind direction remains, measures the noise, and gives its answer as a receipt anyone can check in their own browser.">
+<meta name="description" content="Paste a quantum measurement table: the free PCAT test tells you whether a blind direction remains, measures the noise, and gives its answer as a receipt anyone can check in their own browser. Ready-made examples include qubits and a light mode with at most 7 quanta.">
 <meta name="theme-color" content="#010409">
 <link rel="canonical" href="https://www.mehmetakifoltulu.com/pcat-test/">
 <meta property="og:title" content="PCAT free test: do the measurements see the whole state?">
@@ -133,6 +133,7 @@ details.ek p{color:var(--tx3);font-size:.86rem;margin:6px 0 0}
 /* ── video: tıklayınca yüklenir, öncesinde YouTube'a hiçbir istek gitmez ── */
 .vid-sahne{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;overflow:hidden;background:var(--d3);border:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .55s,background .55s}
 .vid-sahne:hover,.vid-sahne:focus-visible{border-color:var(--line2);background:#0c1220;outline:none}
+.vid-alt-baslik{font-weight:300;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.3;color:#eef4fc;margin:38px 0 14px}
 .vid-desen{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
 .vid-oynat{position:relative;width:62px;height:62px;border-radius:50%;border:1px solid rgba(188,214,240,.45);display:flex;align-items:center;justify-content:center;background:rgba(4,6,10,.45);transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .5s,background .5s}
 .vid-sahne:hover .vid-oynat,.vid-sahne:focus-visible .vid-oynat{transform:scale(1.1);border-color:var(--ny);background:rgba(217,202,169,.10)}
@@ -300,6 +301,13 @@ details.tablo pre{font-family:var(--mono);font-size:.76rem;color:var(--tx2);over
     <span class="vid-sure">1:04</span>
     <span class="vid-not" data-i18n="video_not">YOUTUBE &middot; LOADS ON PLAY</span>
   </div>
+  <h3 class="vid-alt-baslik" id="video2-baslik" data-i18n="video2_baslik">Proof run: seven quanta, seven rings</h3>
+  <div class="vid-sahne" id="vid-sahne-2" role="button" tabindex="0" aria-labelledby="video2-baslik">
+    <svg class="vid-desen" viewBox="0 0 320 180" aria-hidden="true"><path d="M228 66L162.2 104L162.2 62.2L228 24.2Z" fill="rgba(10,15,24,.9)" stroke="rgba(162,196,226,.18)"/><path d="M228 66L293.8 104L228 142L162.2 104Z" fill="rgba(24,38,58,.6)" stroke="rgba(162,196,226,.3)"/><line x1="244.5" y1="75.5" x2="178.6" y2="113.5" stroke="rgba(162,196,226,.16)"/><line x1="211.5" y1="75.5" x2="277.4" y2="113.5" stroke="rgba(162,196,226,.16)"/><line x1="260.9" y1="85" x2="195.1" y2="123" stroke="rgba(162,196,226,.16)"/><line x1="195.1" y1="85" x2="260.9" y2="123" stroke="rgba(162,196,226,.16)"/><line x1="277.4" y1="94.5" x2="211.5" y2="132.5" stroke="rgba(162,196,226,.16)"/><line x1="178.6" y1="94.5" x2="244.5" y2="132.5" stroke="rgba(162,196,226,.16)"/><ellipse cx="233.3" cy="111.6" rx="9" ry="4.2" fill="#020409"/><line x1="233.3" y1="78.6" x2="233.3" y2="111.6" stroke="rgba(188,214,240,.5)" stroke-dasharray="2 4"/><circle cx="233.3" cy="90.7" r="3.2" fill="#bcd6f0" opacity=".35"/><circle cx="233.3" cy="73.6" r="9" fill="#bcd6f0" opacity=".16"/><circle cx="233.3" cy="73.6" r="4" fill="#e8f0fa"/><path d="M246.3 98.3L246.3 67.9" stroke="#d9caa9" stroke-dasharray="3 3" fill="none"/><path d="M243.3 71.9L246.3 67.9L249.3 71.9M243.3 94.3L246.3 98.3L249.3 94.3" stroke="#d9caa9" fill="none"/></svg>
+    <div class="vid-oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></div>
+    <span class="vid-sure">1:36</span>
+    <span class="vid-not" data-i18n="video_not">YOUTUBE &middot; LOADS ON PLAY</span>
+  </div>
 </section>
 
 <div class="divider"></div>
@@ -396,7 +404,7 @@ details.tablo pre{font-family:var(--mono);font-size:.76rem;color:var(--tx2);over
   <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
   <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
   <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
-  <p class="surum" data-i18n="surum">PCAT free test, version 2 &middot; receipt format pcat_sertifika_v1</p>
+  <p class="surum" data-i18n="surum">PCAT free test, version 3 &middot; receipt format pcat_sertifika_v1</p>
 </footer>
 
 <div class="ipucu" id="ipucu" role="tooltip"></div>
@@ -881,7 +889,7 @@ details.tablo pre{font-family:var(--mono);font-size:.76rem;color:var(--tx2);over
 var setLang, toggleLang;
 (function () {
   "use strict";
-  const M = window.PCATMakbuz, ORNEKLER = [{"ad":"xy","etiket":"X, Y","not_tr":"Tek kübit; yalnız X ve Y koordinatları ölçülüyor.","not_en":"One qubit; only the X and Y coordinates are measured.","A":[["1","0","0"],["0","1","0"]]},{"ad":"xyz","etiket":"X, Y, Z","not_tr":"Tek kübit; üç koordinatın üçü de ölçülüyor.","not_en":"One qubit; all three coordinates are measured.","A":[["1","0","0"],["0","1","0"],["0","0","1"]]},{"ad":"mub5","etiket":"MUB5","not_tr":"İki kübit; karşılıklı yansız 5 ölçüm tabanı, 20 sonuç.","not_en":"Two qubits; five mutually unbiased bases, 20 outcomes.","A":[["0","0","0","0","0","0","0","0","0","0","0","0","1","1","1"],["0","0","0","0","0","0","0","0","0","0","0","0","-1","1","1"],["0","0","0","0","0","0","0","0","0","0","0","0","0","-2","1"],["0","0","0","0","0","0","0","0","0","0","0","0","0","0","-3"],["2","0","2","0","2","0","2","0","2","0","2","0","0","0","0"],["2","0","-2","0","-2","0","-2","0","-2","0","2","0","0","0","0"],["-2","0","-2","0","2","0","2","0","-2","0","-2","0","0","0","0"],["-2","0","2","0","-2","0","-2","0","2","0","-2","0","0","0","0"],["-2","0","0","-2","0","-2","0","2","0","2","2","0","0","0","0"],["-2","0","0","2","0","2","0","-2","0","-2","2","0","0","0","0"],["2","0","0","2","0","-2","0","2","0","-2","-2","0","0","0","0"],["2","0","0","-2","0","2","0","-2","0","2","-2","0","0","0","0"],["0","-2","0","-2","-2","0","2","0","0","-2","0","-2","0","0","0"],["0","-2","0","2","2","0","-2","0","0","2","0","-2","0","0","0"],["0","2","0","2","-2","0","2","0","0","2","0","2","0","0","0"],["0","2","0","-2","2","0","-2","0","0","-2","0","2","0","0","0"],["0","-2","-2","0","0","-2","0","-2","2","0","0","2","0","0","0"],["0","-2","2","0","0","2","0","2","-2","0","0","2","0","0","0"],["0","2","-2","0","0","2","0","2","2","0","0","-2","0","0","0"],["0","2","2","0","0","-2","0","-2","-2","0","0","-2","0","0","0"]]},{"ad":"local9","etiket":"LOCAL9","not_tr":"İki kübit; her kübitte X, Y, Z ile 9 yerel ayar, 36 sonuç.","not_en":"Two qubits; nine local settings from X, Y, Z on each qubit, 36 outcomes.","A":[["2","0","2","0","2","0","2","0","2","0","2","0","0","0","0"],["-2","0","2","0","-2","0","-2","0","2","0","-2","0","0","0","0"],["2","0","-2","0","-2","0","-2","0","-2","0","2","0","0","0","0"],["-2","0","-2","0","2","0","2","0","-2","0","-2","0","0","0","0"],["0","2","2","0","0","2","0","-2","2","0","0","2","0","0","0"],["0","-2","2","0","0","-2","0","2","2","0","0","-2","0","0","0"],["0","2","-2","0","0","-2","0","2","-2","0","0","2","0","0","0"],["0","-2","-2","0","0","2","0","-2","-2","0","0","-2","0","0","0"],["0","0","4","0","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","4","0","0","0","-2","2","-4"],["0","0","-4","0","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","-4","0","0","0","-2","2","-4"],["2","0","0","2","0","2","0","2","0","2","2","0","0","0","0"],["-2","0","0","2","0","-2","0","-2","0","2","-2","0","0","0","0"],["2","0","0","-2","0","-2","0","-2","0","-2","2","0","0","0","0"],["-2","0","0","-2","0","2","0","2","0","-2","-2","0","0","0","0"],["0","2","0","2","-2","0","2","0","0","2","0","2","0","0","0"],["0","-2","0","2","2","0","-2","0","0","2","0","-2","0","0","0"],["0","2","0","-2","2","0","-2","0","0","-2","0","2","0","0","0"],["0","-2","0","-2","-2","0","2","0","0","-2","0","-2","0","0","0"],["0","0","0","4","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","0","4","0","0","-2","2","-4"],["0","0","0","-4","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","0","-4","0","0","-2","2","-4"],["4","0","0","0","0","0","0","0","0","0","0","0","0","4","4"],["-4","0","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","0","0","0","0","0","0","0","0","0","4","0","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","-4","0","0","-4","-4"],["0","4","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","-4","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","0","0","0","0","0","0","0","0","0","0","4","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","0","-4","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","0","0","4","4","4"],["0","0","0","0","0","0","0","0","0","0","0","0","-4","4","4"],["0","0","0","0","0","0","0","0","0","0","0","0","0","-8","4"],["0","0","0","0","0","0","0","0","0","0","0","0","0","0","-12"]]}];
+  const M = window.PCATMakbuz, ORNEKLER = [{"ad":"xy","etiket":"X, Y","not_tr":"Tek kübit; yalnız X ve Y koordinatları ölçülüyor.","not_en":"One qubit; only the X and Y coordinates are measured.","A":[["1","0","0"],["0","1","0"]]},{"ad":"xyz","etiket":"X, Y, Z","not_tr":"Tek kübit; üç koordinatın üçü de ölçülüyor.","not_en":"One qubit; all three coordinates are measured.","A":[["1","0","0"],["0","1","0"],["0","0","1"]]},{"ad":"mub5","etiket":"MUB5","not_tr":"İki kübit; karşılıklı yansız 5 ölçüm tabanı, 20 sonuç.","not_en":"Two qubits; five mutually unbiased bases, 20 outcomes.","A":[["0","0","0","0","0","0","0","0","0","0","0","0","1","1","1"],["0","0","0","0","0","0","0","0","0","0","0","0","-1","1","1"],["0","0","0","0","0","0","0","0","0","0","0","0","0","-2","1"],["0","0","0","0","0","0","0","0","0","0","0","0","0","0","-3"],["2","0","2","0","2","0","2","0","2","0","2","0","0","0","0"],["2","0","-2","0","-2","0","-2","0","-2","0","2","0","0","0","0"],["-2","0","-2","0","2","0","2","0","-2","0","-2","0","0","0","0"],["-2","0","2","0","-2","0","-2","0","2","0","-2","0","0","0","0"],["-2","0","0","-2","0","-2","0","2","0","2","2","0","0","0","0"],["-2","0","0","2","0","2","0","-2","0","-2","2","0","0","0","0"],["2","0","0","2","0","-2","0","2","0","-2","-2","0","0","0","0"],["2","0","0","-2","0","2","0","-2","0","2","-2","0","0","0","0"],["0","-2","0","-2","-2","0","2","0","0","-2","0","-2","0","0","0"],["0","-2","0","2","2","0","-2","0","0","2","0","-2","0","0","0"],["0","2","0","2","-2","0","2","0","0","2","0","2","0","0","0"],["0","2","0","-2","2","0","-2","0","0","-2","0","2","0","0","0"],["0","-2","-2","0","0","-2","0","-2","2","0","0","2","0","0","0"],["0","-2","2","0","0","2","0","2","-2","0","0","2","0","0","0"],["0","2","-2","0","0","2","0","2","2","0","0","-2","0","0","0"],["0","2","2","0","0","-2","0","-2","-2","0","0","-2","0","0","0"]]},{"ad":"local9","etiket":"LOCAL9","not_tr":"İki kübit; her kübitte X, Y, Z ile 9 yerel ayar, 36 sonuç.","not_en":"Two qubits; nine local settings from X, Y, Z on each qubit, 36 outcomes.","A":[["2","0","2","0","2","0","2","0","2","0","2","0","0","0","0"],["-2","0","2","0","-2","0","-2","0","2","0","-2","0","0","0","0"],["2","0","-2","0","-2","0","-2","0","-2","0","2","0","0","0","0"],["-2","0","-2","0","2","0","2","0","-2","0","-2","0","0","0","0"],["0","2","2","0","0","2","0","-2","2","0","0","2","0","0","0"],["0","-2","2","0","0","-2","0","2","2","0","0","-2","0","0","0"],["0","2","-2","0","0","-2","0","2","-2","0","0","2","0","0","0"],["0","-2","-2","0","0","2","0","-2","-2","0","0","-2","0","0","0"],["0","0","4","0","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","4","0","0","0","-2","2","-4"],["0","0","-4","0","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","-4","0","0","0","-2","2","-4"],["2","0","0","2","0","2","0","2","0","2","2","0","0","0","0"],["-2","0","0","2","0","-2","0","-2","0","2","-2","0","0","0","0"],["2","0","0","-2","0","-2","0","-2","0","-2","2","0","0","0","0"],["-2","0","0","-2","0","2","0","2","0","-2","-2","0","0","0","0"],["0","2","0","2","-2","0","2","0","0","2","0","2","0","0","0"],["0","-2","0","2","2","0","-2","0","0","2","0","-2","0","0","0"],["0","2","0","-2","2","0","-2","0","0","-2","0","2","0","0","0"],["0","-2","0","-2","-2","0","2","0","0","-2","0","-2","0","0","0"],["0","0","0","4","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","0","4","0","0","-2","2","-4"],["0","0","0","-4","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","0","-4","0","0","-2","2","-4"],["4","0","0","0","0","0","0","0","0","0","0","0","0","4","4"],["-4","0","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","0","0","0","0","0","0","0","0","0","4","0","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","-4","0","0","-4","-4"],["0","4","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","-4","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","0","0","0","0","0","0","0","0","0","0","4","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","0","-4","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","0","0","4","4","4"],["0","0","0","0","0","0","0","0","0","0","0","0","-4","4","4"],["0","0","0","0","0","0","0","0","0","0","0","0","0","-8","4"],["0","0","0","0","0","0","0","0","0","0","0","0","0","0","-12"]]},{"ad":"mod7_6halka","etiket":"MODE · 6 RINGS","etiket_i18n":"ornek_mod6","uret":[7,6,false],"not_tr":"Bir ışık modu, en çok 7 kuanta: 63 koordinat. Heterodin dedektörü 6 halkada, halka başına 16 noktada ölçüyor. S ve A sütunları Bargmann ölçeğinde (√(j!k!) ile çarpılmış): tablo tam kesirli kalıyor, görülen boyut ve kör yönler aynı kalıyor.","not_en":"A light mode with at most 7 quanta: 63 coordinates. A heterodyne detector samples 6 rings, 16 points per ring. The S and A columns are in Bargmann scale (multiplied by √(j!k!)): the table stays exact, and the seen dimension and the blind directions stay the same."},{"ad":"mod7_7halka","etiket":"MODE · 7 RINGS","etiket_i18n":"ornek_mod7","uret":[7,7,false],"not_tr":"Aynı mod, 7 halka (yarıçaplar 1/4, 2/4, …, 7/4). En çok 7 kuantalık bir mod için yedi farklı yarıçap.","not_en":"The same mode, 7 rings (radii 1/4, 2/4, …, 7/4): seven distinct radii for a mode with at most 7 quanta."},{"ad":"mod7_7halka_6yaricap","etiket":"MODE · 7 RINGS, 6 RADII","etiket_i18n":"ornek_mod7t","uret":[7,7,true],"not_tr":"Negatif kontrol: yedinci halka altıncının yarıçapını 16 yeni açıyla tekrarlıyor; test bunu 6 yarıçap olarak sayar.","not_en":"Negative control: the seventh ring repeats the sixth radius at 16 new angles; the test counts it as 6 radii."}];
   /* ---------- kutudaki mod: en çok 7 kuantalık ışık modu, heterodin halka tabloları ----------
      Tıklanınca kesin kesirlerle üretilir (hesabı yapan PCATMakbuz modülü değişmedi).
      Satır: dedektör noktası α için ⟨α|ρ|α⟩'nın Gell-Mann koordinatlarına göre katsayıları; ortak e^{-|α|²} çarpanı
@@ -919,20 +927,10 @@ var setLang, toggleLang;
       return out;
     };
   })();
-  [["mod7_6halka", 6, false, "ornek_mod6",
-    "Bir ışık modu, en çok 7 kuanta: 63 koordinat. Heterodin dedektörü 6 halkada, halka başına 16 noktada ölçüyor. S ve A sütunları Bargmann ölçeğinde (√(j!k!) ile çarpılmış): tablo tam kesirli kalıyor, görülen boyut ve kör yönler aynı kalıyor.",
-    "A light mode with at most 7 quanta: 63 coordinates. A heterodyne detector samples 6 rings, 16 points per ring. The S and A columns are in Bargmann scale (multiplied by √(j!k!)): the table stays exact, and the seen dimension and the blind directions stay the same."],
-   ["mod7_7halka", 7, false, "ornek_mod7",
-    "Aynı mod, 7 halka (yarıçaplar 1/4, 2/4, …, 7/4). En çok 7 kuantalık bir mod için yedi farklı yarıçap.",
-    "The same mode, 7 rings (radii 1/4, 2/4, …, 7/4): seven distinct radii for a mode with at most 7 quanta."],
-   ["mod7_7halka_6yaricap", 7, true, "ornek_mod7t",
-    "Negatif kontrol: yedinci halka altıncının yarıçapını 16 yeni açıyla tekrarlıyor; test bunu 6 yarıçap olarak sayar.",
-    "Negative control: the seventh ring repeats the sixth radius at 16 new angles; the test counts it as 6 radii."],
-  ].forEach(([ad, R, tekrar, anahtar, ntr, nen]) => {
-    const o = { ad, etiket_i18n: anahtar, not_tr: ntr, not_en: nen };
-    let bellek = null;
-    Object.defineProperty(o, "A", { enumerable: true, get: () => bellek || (bellek = modTablo(7, R, tekrar)) });
-    ORNEKLER.push(o);
+  ORNEKLER.forEach((o) => {
+    if (!o.uret) return;
+    const [n, R, tekrar] = o.uret; let bellek = null;
+    Object.defineProperty(o, "A", { enumerable: true, get: () => bellek || (bellek = modTablo(n, R, tekrar)) });
   });
   // GitHub Sponsors profili açılınca buraya adresi yaz; boşken düğme gizli kalır.
   const SPONSOR_URL = "https://github.com/sponsors/akifoltu-ui";
@@ -948,7 +946,7 @@ var setLang, toggleLang;
   const METIN = {
     tr: {
       nav_record: "KAYIT", nav_sekiller: "ŞEKİLLER", nav_code: "KOD", nav_test: "TEST",
-      nav_destek: "DESTEK", cta_destek: "Destek ol", video_tag: "// VİDEO", video_baslik: "Bir dakikada test", video_not: "YOUTUBE &middot; BASINCA YÜKLENİR",
+      nav_destek: "DESTEK", cta_destek: "Destek ol", video_tag: "// VİDEO", video_baslik: "Bir dakikada test", video2_baslik: "Kanıt kaydı: yedi kuanta, yedi halka", video_not: "YOUTUBE &middot; BASINCA YÜKLENİR",
       etiket: "// PCAT ÜCRETSİZ TEST",
       baslik: "Ölçümler durumu tam görüyor mu?",
       on: "Bir ölçüm seti, kuantum durumunun bazı yönlerini hiç göremeyebilir. Bu test kör yön kalıp kalmadığını söyler ve cevabını, herkesin kendi tarayıcısında denetleyebileceği bir makbuzla verir.",
@@ -984,7 +982,7 @@ var setLang, toggleLang;
       destek_tasarim: "Kendi düzeneğin için bir ölçüm seti tasarımı ya da testle ilgili bir soru için de yazabilirsin.",
       destek_dugme: "Destek için yaz", destek_konu: "PCAT ücretsiz test: destek",
       footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", iletisim_et: "İLETİŞİM",
-      surum: "PCAT ücretsiz test, sürüm 2 &middot; makbuz biçimi pcat_sertifika_v1",
+      surum: "PCAT ücretsiz test, sürüm 3 &middot; makbuz biçimi pcat_sertifika_v1",
       // sonuçlar
       tam_b: "Tam görüyor", kor1_b: "Bir kör yön var", kork_b: "{k} kör yön var",
       tam_p: "Ölçümler {n} boyutun hepsini görüyor; her durum tek türlü belirlenir.",
@@ -1044,7 +1042,7 @@ var setLang, toggleLang;
     },
     en: {
       nav_record: "RECORD", nav_sekiller: "FIGURES", nav_code: "CODE", nav_test: "TEST",
-      nav_destek: "SUPPORT", cta_destek: "Support this test", video_tag: "// VIDEO", video_baslik: "The test in one minute", video_not: "YOUTUBE &middot; LOADS ON PLAY",
+      nav_destek: "SUPPORT", cta_destek: "Support this test", video_tag: "// VIDEO", video_baslik: "The test in one minute", video2_baslik: "Proof run: seven quanta, seven rings", video_not: "YOUTUBE &middot; LOADS ON PLAY",
       etiket: "// PCAT FREE TEST",
       baslik: "Do the measurements see the whole state?",
       on: "A set of measurements can miss some directions of a quantum state entirely. This test tells you whether any blind direction remains, and gives its answer as a receipt anyone can check in their own browser.",
@@ -1080,7 +1078,7 @@ var setLang, toggleLang;
       destek_tasarim: "You can also write about a measurement design for your own setup, or with a question about the test.",
       destek_dugme: "Write to support", destek_konu: "PCAT free test: support",
       footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", iletisim_et: "GET IN TOUCH",
-      surum: "PCAT free test, version 2 &middot; receipt format pcat_sertifika_v1",
+      surum: "PCAT free test, version 3 &middot; receipt format pcat_sertifika_v1",
       tam_b: "Sees the whole state", kor1_b: "One blind direction", kork_b: "{k} blind directions",
       tam_p: "The measurements see all {n} dimensions; every state is determined uniquely.",
       kor_p1: "The measurements see {r} of {n} dimensions; along one direction the state can change while the outcomes stay the same.",
@@ -1522,7 +1520,7 @@ var setLang, toggleLang;
   const ok = $("#ornekler");
   let seciliOrnek = null;
   ORNEKLER.forEach((o) => {
-    const b = h("button", "", kac(o.etiket || t(o.etiket_i18n))); if (o.etiket_i18n) b.setAttribute("data-i18n", o.etiket_i18n); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    const b = h("button", "", kac(o.etiket_i18n ? t(o.etiket_i18n) : o.etiket)); if (o.etiket_i18n) b.setAttribute("data-i18n", o.etiket_i18n); b.type = "button"; b.setAttribute("aria-pressed", "false");
     b.onclick = () => {
       $("#tablo").value = o.A.map((r) => r.join(" ")).join("\n"); $("#tablo").dataset.ad = o.ad; seciliOrnek = o;
       $("#ornek-not").textContent = o["not_" + dil];
@@ -1593,22 +1591,25 @@ var setLang, toggleLang;
   }
 
   /* ============================================================ video: YouTube'a yalnız oynatınca bağlanır */
-  const VIDEO_ID = "-bEUzpBESGw";
-  const vidSahne = $("#vid-sahne");
-  function videoAc() {
-    if (vidSahne.querySelector("iframe")) return;
-    const fr = document.createElement("iframe");
-    fr.src = "https://www.youtube-nocookie.com/embed/" + VIDEO_ID + "?autoplay=1&rel=0&modestbranding=1";
-    fr.title = t("video_baslik");
-    fr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-    fr.setAttribute("allowfullscreen", "");
-    fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    vidSahne.innerHTML = ""; vidSahne.style.cursor = "default";
-    ["role", "tabindex", "aria-labelledby"].forEach((a) => vidSahne.removeAttribute(a));
-    vidSahne.appendChild(fr);
+  const VIDEOLAR = [["#vid-sahne", "-bEUzpBESGw", "video_baslik"], ["#vid-sahne-2", "l8mbY0i4fRY", "video2_baslik"]];
+  function videoKur([secici, kimlik, anahtar]) {
+    const sahne = $(secici); if (!sahne) return;
+    const ac = () => {
+      if (sahne.querySelector("iframe")) return;
+      const fr = document.createElement("iframe");
+      fr.src = "https://www.youtube-nocookie.com/embed/" + kimlik + "?autoplay=1&rel=0&modestbranding=1";
+      fr.title = t(anahtar); fr.dataset.anahtar = anahtar;
+      fr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      fr.setAttribute("allowfullscreen", "");
+      fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      sahne.innerHTML = ""; sahne.style.cursor = "default";
+      ["role", "tabindex", "aria-labelledby"].forEach((x) => sahne.removeAttribute(x));
+      sahne.appendChild(fr);
+    };
+    sahne.addEventListener("click", ac);
+    sahne.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ac(); } });
   }
-  vidSahne.addEventListener("click", videoAc);
-  vidSahne.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); videoAc(); } });
+  VIDEOLAR.forEach(videoKur);
 
   /* ============================================================ dil değiştirme */
   setLang = function (yeni) {
@@ -1625,7 +1626,7 @@ var setLang, toggleLang;
     if (seciliOrnek) $("#ornek-not").textContent = seciliOrnek["not_" + dil];
     epostaKur();
     if (sonCizim) sonCizim();
-    const vf = $("#vid-sahne iframe"); if (vf) vf.title = t("video_baslik");
+    document.querySelectorAll(".vid-sahne iframe").forEach((f) => { f.title = t(f.dataset.anahtar || "video_baslik"); });
     try { localStorage.setItem("mao-lang", dil); } catch (e) {}
   };
   toggleLang = function () { $("#langDropdown").classList.toggle("open"); };
