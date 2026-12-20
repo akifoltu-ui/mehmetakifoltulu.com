@@ -440,7 +440,7 @@ html.nis .slide{cursor:ew-resize;}
   <p class="section-sub" data-i18n="feat_sub">Each line published under its own DOI, each date held by a third party</p>
   <div class="features">
     <div class="feature-card"><span class="feature-icon" style="color:var(--nc);font-family:'Space Grotesk',sans-serif">&zeta;</span><div class="feature-title" data-i18n="f1_title">ZETA / WEIL &middot; 4 DOI</div><p class="feature-desc" data-i18n="f1_desc">Finite truncations of the Weil quadratic form: the silent-subspace dimension theorem, per-zero exclusion bounds, index-law extensions, and a positivity lock that counts off-line zeros on Epstein zeta functions.</p></div>
-    <div class="feature-card"><span class="feature-icon" style="color:var(--np);font-family:'Space Grotesk',sans-serif">&Sigma;</span><div class="feature-title" data-i18n="f2_title">COMBINATORICS &middot; 1 DOI</div><p class="feature-desc" data-i18n="f2_desc">An equal-modulus family for Erd&#337;s Problem #973, published together with its witnesses, an independent checker, Lean 4 files and OpenTimestamps proofs.</p></div>
+    <div class="feature-card"><span class="feature-icon" style="color:var(--np);font-family:'Space Grotesk',sans-serif">&Sigma;</span><div class="feature-title" data-i18n="f2_title">COMBINATORICS &middot; 3 DOI</div><p class="feature-desc" data-i18n="f2_desc">An equal-modulus family for Erd&#337;s Problem #973, published together with its witnesses, an independent checker, Lean 4 files and OpenTimestamps proofs; the exact value for n = 7; and the oscillator form, in which &#916;*&#8345; is, for 2 &#8804; n &#8804; 7, the ground-state energy of a displaced oscillator confined to n quanta.</p></div>
   </div>
 </section>
 
@@ -476,6 +476,20 @@ html.nis .slide{cursor:ew-resize;}
           <td>2026-11-25</td>
           <td>1.0</td>
           <td class="good"><a href="https://doi.org/10.5281/zenodo.24543534" style="color:inherit;text-decoration:none">24543534</a></td>
+        </tr>
+        <tr>
+          <td>ERD&#336;S #973 &middot; EXACT VALUE FOR n = 7</td>
+          <td class="ok" data-i18n="a_comb">Combinatorics</td>
+          <td>2026-12-19</td>
+          <td>1.0</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.25430986" style="color:inherit;text-decoration:none">25430986</a></td>
+        </tr>
+        <tr>
+          <td>ERD&#336;S #973 &middot; OSCILLATOR FORM</td>
+          <td class="ok" data-i18n="a_mphys">Combinatorics &middot; Physics</td>
+          <td>2026-12-20</td>
+          <td>1.0</td>
+          <td class="good"><a href="https://doi.org/10.5281/zenodo.25434079" style="color:inherit;text-decoration:none">25434079</a></td>
         </tr>
         <tr>
           <td>INDEX LAW &amp; RESOLVENT LOCK IN LEAN 4</td>
@@ -596,6 +610,75 @@ html.nis .slide{cursor:ew-resize;}
       <div class="sek-h" data-i18n="sek7_h">One wall, one constant</div>
       <p class="sek-p" data-i18n="sek7_p">From the same record: &#8220;1/2 + &#949;&#8734; is the ground-state energy of the harmonic oscillator on a half-line with a Dirichlet wall.&#8221; Computed from its equation: the wall sits 1.5075 oscillator lengths behind the center, and the energy it adds is exactly &#949;&#8734;. Slide the wall to the center and the ground energy becomes 3/2, exactly three times the free value.</p>
       <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.24543534">10.5281/zenodo.24543534</a></div>
+    </div>
+
+    <!-- 9 — n = 7 KESIN DEGER (kaydin ozetinden; noktalar kaydin yapilandirmasi) -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="The minimiser for n = 7: two points on the wall, five outside">
+        <line class="f-ax" x1="12.0" y1="90.0" x2="172.0" y2="90.0"/>
+        <line class="f-ax" x1="92.0" y1="8.0" x2="92.0" y2="172.0"/>
+        <circle class="f-ln" cx="92.0" cy="90.0" r="61.9" stroke-dasharray="2 4" stroke-width=".8"/>
+        <circle class="f-ln" cx="92.0" cy="90.0" r="69.7" stroke-dasharray="2 4" stroke-width=".8"/>
+        <circle class="f-ln" cx="92.0" cy="90.0" r="72.3" stroke-dasharray="2 4" stroke-width=".8"/>
+        <circle class="f-wline" cx="92.0" cy="90.0" r="49.0" stroke-width="1.8"/>
+        <circle class="f-warm" cx="141.0" cy="90.0" r="3.4"/>
+        <circle class="f-warm" cx="44.9" cy="76.7" r="3.4"/>
+        <circle class="f-dot" cx="33.5" cy="110.3" r="3.4"/>
+        <circle class="f-dot" cx="142.8" cy="125.5" r="3.4"/>
+        <circle class="f-dot" cx="48.2" cy="144.2" r="3.4"/>
+        <circle class="f-dot" cx="119.3" cy="154.1" r="3.4"/>
+        <circle class="f-dot" cx="82.1" cy="161.6" r="3.4"/>
+        <text class="f-warmtxt" x="146.0" y="86.0" style="font-size:8px">z&#8321; = 1</text>
+        <line class="f-ax" x1="186" y1="22" x2="186" y2="158"/>
+        <text class="f-key" x="198" y="36" style="font-size:10px">n = 7</text>
+        <text class="f-warmtxt" x="198" y="58" style="font-size:10.5px">&#916;*&#8327; = 0.27627996&#8230;</text>
+        <text class="f-txt" x="198" y="82" style="font-size:8px">ON THE WALL</text><text class="f-warmtxt" x="296" y="82" text-anchor="end" style="font-size:11px">2</text>
+        <text class="f-txt" x="198" y="100" style="font-size:8px">OUTSIDE</text><text class="f-key" x="296" y="100" text-anchor="end" style="font-size:11px">5</text>
+        <text class="f-txt" x="198" y="120" style="font-size:7.5px">|z| = 1.2640&#8230; &#215;2</text>
+        <text class="f-txt" x="198" y="132" style="font-size:7.5px">1.4219&#8230; &#215;2 &#183; 1.4751&#8230;</text>
+        <line class="f-ax" x1="198" y1="142" x2="306" y2="142"/>
+        <text class="f-txt" x="198" y="158" style="font-size:7.5px">INTERVAL ARITHMETIC</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek9_cap">Two points on the wall, five outside: the minimiser for n = 7</p>
+      <div class="sek-h" data-i18n="sek9_h">The exact value for n = 7</div>
+      <p class="sek-p" data-i18n="sek9_p">&#8220;This note establishes the case n = 7: &#916;*&#8327; = &#949;*(7) = 0.27627996587874847402&#8230;; the infimum is attained, and every minimising configuration is the family configuration up to complex conjugation and the order of z&#8322;, &#8230;, z&#8327;.&#8221; &#8220;The minimiser has two points on the unit circle and five outside it.&#8221; &#8220;The proof is computer-assisted and uses interval arithmetic.&#8221; Its full record is sealed, with its hash attested in Bitcoin block 979&#8201;355.</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.25430986">10.5281/zenodo.25430986</a></div>
+    </div>
+
+    <!-- 10 — OSILATOR BICIMI (kaydin ozetinden; seviyeler kaydin tablolarindan) -->
+    <div class="sek">
+      <svg class="sek-fig" viewBox="0 0 320 180" role="img" aria-label="Ground level: 0 in the full space, Delta*7 in a box of seven quanta">
+        <line class="f-ax" x1="22" y1="154.0" x2="22" y2="32.5"/>
+        <line class="f-ax" x1="18" y1="150.0" x2="22" y2="150.0"/><text class="f-txt" x="15" y="153.0" text-anchor="end" style="font-size:7.5px">0</text>
+        <line class="f-ax" x1="18" y1="100.0" x2="22" y2="100.0"/><text class="f-txt" x="15" y="103.0" text-anchor="end" style="font-size:7.5px">1</text>
+        <line class="f-ax" x1="18" y1="50.0" x2="22" y2="50.0"/><text class="f-txt" x="15" y="53.0" text-anchor="end" style="font-size:7.5px">2</text>
+        <text class="f-txt" x="70" y="30.5" text-anchor="middle" style="font-size:7.5px">FULL SPACE</text>
+        <line class="f-ln" x1="34" y1="100.0" x2="106" y2="100.0" stroke-width="1"/>
+        <line class="f-ln" x1="34" y1="50.0" x2="106" y2="50.0" stroke-width="1"/>
+        <line class="f-ln" x1="34" y1="150.0" x2="106" y2="150.0" stroke-width="2.2"/>
+        <text class="f-key" x="70" y="164.0" text-anchor="middle" style="font-size:8px">E&#8320; = 0</text>
+        <rect class="f-wline" x="118" y="34.5" width="102" height="136.5" rx="5" fill="none" stroke-width="1.4"/>
+        <text class="f-warmtxt" x="169" y="30.5" text-anchor="middle" style="font-size:7.5px">&#8804; 7 QUANTA</text>
+        <line class="f-ln" x1="124" y1="150.0" x2="214" y2="150.0" stroke-dasharray="3 4" stroke-width=".9"/>
+        <line class="f-ln" x1="124" y1="52.2" x2="214" y2="52.2" stroke-width="1"/>
+        <text class="f-txt" x="169" y="48.2" text-anchor="middle" style="font-size:7.5px">E&#8321; = 1.9551957815&#8230;</text>
+        <line class="f-wline" x1="124" y1="136.2" x2="214" y2="136.2" stroke-width="2.4"/>
+        <text class="f-warmtxt" x="163" y="131.2" text-anchor="middle" style="font-size:7.5px">&#916;*&#8327; = 0.27627996&#8230;</text>
+        <path class="f-wline" d="M206 149.0L206 138.2M203.5 141.7L206 138.2L208.5 141.7" stroke-width="1"/>
+        <path class="f-ln" d="M220 136.2 L230 136.2 L230 141.8 L245 141.8 L245 145.4 L260 145.4 L260 147.6 L275 147.6 L275 149.5 L290 149.5 L290 150.0 L305 150.0" fill="none" stroke-width="1.4"/>
+        <text class="f-txt" x="237.5" y="162.0" text-anchor="middle" style="font-size:6.5px">8</text>
+        <text class="f-txt" x="252.5" y="162.0" text-anchor="middle" style="font-size:6.5px">9</text>
+        <text class="f-txt" x="267.5" y="162.0" text-anchor="middle" style="font-size:6.5px">10</text>
+        <text class="f-txt" x="282.5" y="162.0" text-anchor="middle" style="font-size:6.5px">12</text>
+        <text class="f-txt" x="297.5" y="162.0" text-anchor="middle" style="font-size:6.5px">15</text>
+        <text class="f-txt" x="267.5" y="95.0" text-anchor="middle" style="font-size:7.5px">LARGER BOXES</text>
+        <text class="f-key" x="267.5" y="106.0" text-anchor="middle" style="font-size:8px">&#8594; 0</text>
+        <text class="f-txt" x="267.5" y="174.0" text-anchor="middle" style="font-size:6.5px">BOX SIZE n&#8242;</text>
+      </svg>
+      <p class="sek-cap" data-i18n="sek10_cap">Confined to seven quanta, the ground level rises from 0 to exactly &#916;*&#8327;</p>
+      <div class="sek-h" data-i18n="sek10_h">The oscillator form</div>
+      <p class="sek-p" data-i18n="sek10_p">&#8220;For 2 &#8804; n &#8804; 7, &#916;*&#8345; is the ground-state energy of the displaced oscillator confined to n quanta; for n = 7, &#916;*&#8327; = 0.27627996587874847402&#8230; at R* = 5.06366574395746268827&#8230;.&#8221; &#8220;In the full Fock space the ground state is the coherent state |&#8730;R*&#10217;, of energy 0; the confinement to seven quanta raises its energy to &#916;*&#8327;, and every enlargement of the box lowers it again toward 0.&#8221; The seven points of the minimiser are the seven Bargmann zeros of this ground state, through z<sub>j</sub> = v&#8321;/v<sub>j</sub>.</p>
+      <div class="sek-doi"><a href="https://doi.org/10.5281/zenodo.25434079">10.5281/zenodo.25434079</a></div>
     </div>
 
     <!-- 3 — BICIMSEL DOGRULAMA -->
@@ -846,7 +929,13 @@ var VIDEOS = [
     baslik_en: 'Do your measurements see the whole state?',
     baslik_tr: 'Ölçümlerin durumu tam görüyor mu?',
     ozet_en:   "A measurement set can miss a direction of a quantum state, and the data never show it. One minute on the free PCAT test: paste your table, get the verdict and a receipt anyone can check.",
-    ozet_tr:   "Bir ölçüm seti kuantum durumunun bir yönünü hiç göremeyebilir ve veri bunu göstermez. Ücretsiz PCAT testi üzerine bir dakika: tablonu yapıştır, kararı ve herkesin denetleyebileceği makbuzu al." }
+    ozet_tr:   "Bir ölçüm seti kuantum durumunun bir yönünü hiç göremeyebilir ve veri bunu göstermez. Ücretsiz PCAT testi üzerine bir dakika: tablonu yapıştır, kararı ve herkesin denetleyebileceği makbuzu al." },
+  { url:   '',
+    sure:  '1:36',
+    baslik_en: 'Seven points, one wall, one oscillator',
+    baslik_tr: 'Yedi nokta, tek duvar, bir osilatör',
+    ozet_en:   "The exact value of Erdős Problem #973 for n = 7, and what it is: the ground-state energy of a quantum oscillator confined to seven quanta. 96 seconds, with real numbers.",
+    ozet_tr:   "Erdős Problemi #973'ün n = 7 için kesin değeri ve ne olduğu: yedi kuantumla sınırlanmış bir kuantum osilatörün taban enerjisi. Gerçek sayılarla 96 saniye." }
 ];
 
 (function(){
@@ -1490,6 +1579,12 @@ tr:{
  sek7_cap:'Merkezin gerisindeki tek duvar taban seviyesini tam &#949;&#8734; kadar yükseltir',
  sek7_h:'Tek duvar, tek sabit',
  sek7_p:'Aynı kayıttan: &#8220;1/2 + &#949;&#8734;, Dirichlet duvarlı yarı-doğruda harmonik osilatörün taban durum enerjisidir.&#8221; Denkleminden hesaplandı: duvar merkezin 1,5075 osilatör uzunluğu gerisinde duruyor ve eklediği enerji tam &#949;&#8734;. Duvar merkeze kaydırılınca taban enerjisi 3/2 olur, serbest değerin tam üç katı.',
+ sek9_cap:'İki nokta duvarda, beşi dışarıda: n = 7 için en küçükleyen yapılandırma',
+ sek9_h:'n = 7 için kesin değer',
+ sek9_p:'&#8220;Bu not n = 7 durumunu gösterir: &#916;*&#8327; = &#949;*(7) = 0,27627996587874847402&#8230;; infimuma ulaşılır ve en küçükleyen her yapılandırma, karmaşık eşlenik alma ve z&#8322;, &#8230;, z&#8327;&#8217;nin sırası dışında, ailenin yapılandırmasıdır.&#8221; &#8220;En küçükleyen yapılandırmanın iki noktası birim çemberin üzerinde, beşi dışındadır.&#8221; &#8220;İspat bilgisayar desteklidir ve aralık aritmetiği kullanır.&#8221; Tam kaydı mühürlüdür; özeti Bitcoin bloğu 979&#8201;355&#8217;te tasdiklidir.',
+ sek10_cap:'Yedi kuantumla sınırlanınca taban seviyesi 0&#8217;dan tam &#916;*&#8327;&#8217;ye çıkar',
+ sek10_h:'Osilatör biçimi',
+ sek10_p:'&#8220;2 &#8804; n &#8804; 7 için &#916;*&#8345;, n kuantumla sınırlanmış ötelenmiş osilatörün taban enerjisidir; n = 7 için R* = 5,06366574395746268827&#8230; ötelemesinde &#916;*&#8327; = 0,27627996587874847402&#8230;&#8217;dir.&#8221; &#8220;Fock uzayının tamamında taban durumu, enerjisi 0 olan |&#8730;R*&#10217; eşevreli (koherent) durumudur; yedi kuantumluk sınır bu enerjiyi &#916;*&#8327;&#8217;ye çıkarır, kutunun her genişletilmesi ise onu yeniden 0&#8217;a doğru indirir.&#8221; En küçükleyen yapılandırmanın yedi noktası, z<sub>j</sub> = v&#8321;/v<sub>j</sub> ile bu taban durumunun yedi Bargmann sıfırıdır.',
  sek3_cap:'Mühür: makinenin denetlediği ve neye dayandığı',
  sek3_h:'Biçimsel doğrulama',
  sek3_p:'&#8220;Teorem 5(a) (indeks yasası) ve Teorem 6 (rezolvent kilidi) Lean 4 / Mathlib&#8217;de biçimsel olarak doğrulanmıştır&#8221;: tam ispatlar, üç standart aksiyomla aksiyom denetimi, 60/60 negatif kontrol, bağımsız CI derlemesi.',
@@ -1520,12 +1615,12 @@ tr:{
  feat_sub:'Her hat kendi DOI&#8217;siyle yayımlanıyor, her tarihi üçüncü bir taraf tutuyor',
  f1_title:'ZETA / WEIL &middot; 4 DOI',
  f1_desc:'Weil kuadratik formunun sonlu kesmeleri: sessiz altuzay boyut teoremi, sıfır-başına dışlama sınırları, indeks yasası genişlemeleri ve Epstein zeta fonksiyonlarında çizgi dışı sıfırları sayan bir pozitiflik kilidi.',
- f2_title:'KOMBİNATORİK &middot; 1 DOI',
- f2_desc:'Erdős Problem #973 için eş-modüllü bir aile; tanıkları, bağımsız denetleyicisi, Lean 4 dosyaları ve OpenTimestamps kanıtlarıyla birlikte yayımlandı.',
+ f2_title:'KOMBİNATORİK &middot; 3 DOI',
+ f2_desc:'Erdős Problem #973 için eş-modüllü bir aile; tanıkları, bağımsız denetleyicisi, Lean 4 dosyaları ve OpenTimestamps kanıtlarıyla birlikte yayımlandı. Ardından n = 7 için kesin değer ve osilatör biçimi: 2 &#8804; n &#8804; 7 için &#916;*&#8345;, n kuantumla sınırlanmış ötelenmiş bir osilatörün taban enerjisidir.',
  comp_tag:'// KAYIT', comp_title:'Makaleler ve notlar',
  comp_sub:'Her zaman en son sürüme çözümlenen kavram DOI&#8217;leri &middot; tarihler DataCite kayıt zaman damgaları',
  th_title:'BAŞLIK', th_area:'ALAN', th_reg:'KAYIT', th_ver:'SÜR', th_doi:'DOI',
- a_zeta:'Zeta / Weil', a_comb:'Kombinatorik', a_formal:'Biçimsel doğrulama',
+ a_zeta:'Zeta / Weil', a_comb:'Kombinatorik', a_formal:'Biçimsel doğrulama', a_mphys:'Kombinatorik &middot; Fizik',
  a_zeta2:'Zeta / Weil', a_zeta3:'Zeta / Weil', a_zeta4:'Zeta / Weil',
  a_know:'Bilgi sistemleri', a_comp:'Sıkıştırma',
  comp_note:'* YAZILIM VE BİÇİMSEL İSPATLAR &mdash; Erdős #973 tanıkları, denetleyici ve OpenTimestamps kanıtları: <a href="https://doi.org/10.5281/zenodo.24545123">10.5281/zenodo.24545123</a> &middot; tw-silent-subspace yeniden üretim kodu ve Lean 4 doğrulaması: <a href="https://doi.org/10.5281/zenodo.23724476">10.5281/zenodo.23724476</a> &middot; cvs-index-law-lean: <a href="https://doi.org/10.5281/zenodo.23605690">10.5281/zenodo.23605690</a>',
