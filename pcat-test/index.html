@@ -882,6 +882,58 @@ var setLang, toggleLang;
 (function () {
   "use strict";
   const M = window.PCATMakbuz, ORNEKLER = [{"ad":"xy","etiket":"X, Y","not_tr":"Tek kübit; yalnız X ve Y koordinatları ölçülüyor.","not_en":"One qubit; only the X and Y coordinates are measured.","A":[["1","0","0"],["0","1","0"]]},{"ad":"xyz","etiket":"X, Y, Z","not_tr":"Tek kübit; üç koordinatın üçü de ölçülüyor.","not_en":"One qubit; all three coordinates are measured.","A":[["1","0","0"],["0","1","0"],["0","0","1"]]},{"ad":"mub5","etiket":"MUB5","not_tr":"İki kübit; karşılıklı yansız 5 ölçüm tabanı, 20 sonuç.","not_en":"Two qubits; five mutually unbiased bases, 20 outcomes.","A":[["0","0","0","0","0","0","0","0","0","0","0","0","1","1","1"],["0","0","0","0","0","0","0","0","0","0","0","0","-1","1","1"],["0","0","0","0","0","0","0","0","0","0","0","0","0","-2","1"],["0","0","0","0","0","0","0","0","0","0","0","0","0","0","-3"],["2","0","2","0","2","0","2","0","2","0","2","0","0","0","0"],["2","0","-2","0","-2","0","-2","0","-2","0","2","0","0","0","0"],["-2","0","-2","0","2","0","2","0","-2","0","-2","0","0","0","0"],["-2","0","2","0","-2","0","-2","0","2","0","-2","0","0","0","0"],["-2","0","0","-2","0","-2","0","2","0","2","2","0","0","0","0"],["-2","0","0","2","0","2","0","-2","0","-2","2","0","0","0","0"],["2","0","0","2","0","-2","0","2","0","-2","-2","0","0","0","0"],["2","0","0","-2","0","2","0","-2","0","2","-2","0","0","0","0"],["0","-2","0","-2","-2","0","2","0","0","-2","0","-2","0","0","0"],["0","-2","0","2","2","0","-2","0","0","2","0","-2","0","0","0"],["0","2","0","2","-2","0","2","0","0","2","0","2","0","0","0"],["0","2","0","-2","2","0","-2","0","0","-2","0","2","0","0","0"],["0","-2","-2","0","0","-2","0","-2","2","0","0","2","0","0","0"],["0","-2","2","0","0","2","0","2","-2","0","0","2","0","0","0"],["0","2","-2","0","0","2","0","2","2","0","0","-2","0","0","0"],["0","2","2","0","0","-2","0","-2","-2","0","0","-2","0","0","0"]]},{"ad":"local9","etiket":"LOCAL9","not_tr":"İki kübit; her kübitte X, Y, Z ile 9 yerel ayar, 36 sonuç.","not_en":"Two qubits; nine local settings from X, Y, Z on each qubit, 36 outcomes.","A":[["2","0","2","0","2","0","2","0","2","0","2","0","0","0","0"],["-2","0","2","0","-2","0","-2","0","2","0","-2","0","0","0","0"],["2","0","-2","0","-2","0","-2","0","-2","0","2","0","0","0","0"],["-2","0","-2","0","2","0","2","0","-2","0","-2","0","0","0","0"],["0","2","2","0","0","2","0","-2","2","0","0","2","0","0","0"],["0","-2","2","0","0","-2","0","2","2","0","0","-2","0","0","0"],["0","2","-2","0","0","-2","0","2","-2","0","0","2","0","0","0"],["0","-2","-2","0","0","2","0","-2","-2","0","0","-2","0","0","0"],["0","0","4","0","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","4","0","0","0","-2","2","-4"],["0","0","-4","0","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","-4","0","0","0","-2","2","-4"],["2","0","0","2","0","2","0","2","0","2","2","0","0","0","0"],["-2","0","0","2","0","-2","0","-2","0","2","-2","0","0","0","0"],["2","0","0","-2","0","-2","0","-2","0","-2","2","0","0","0","0"],["-2","0","0","-2","0","2","0","2","0","-2","-2","0","0","0","0"],["0","2","0","2","-2","0","2","0","0","2","0","2","0","0","0"],["0","-2","0","2","2","0","-2","0","0","2","0","-2","0","0","0"],["0","2","0","-2","2","0","-2","0","0","-2","0","2","0","0","0"],["0","-2","0","-2","-2","0","2","0","0","-2","0","-2","0","0","0"],["0","0","0","4","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","0","4","0","0","-2","2","-4"],["0","0","0","-4","0","0","0","0","0","0","0","0","2","-2","4"],["0","0","0","0","0","0","0","0","0","-4","0","0","-2","2","-4"],["4","0","0","0","0","0","0","0","0","0","0","0","0","4","4"],["-4","0","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","0","0","0","0","0","0","0","0","0","4","0","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","-4","0","0","-4","-4"],["0","4","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","-4","0","0","0","0","0","0","0","0","0","0","0","4","4"],["0","0","0","0","0","0","0","0","0","0","0","4","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","0","-4","0","-4","-4"],["0","0","0","0","0","0","0","0","0","0","0","0","4","4","4"],["0","0","0","0","0","0","0","0","0","0","0","0","-4","4","4"],["0","0","0","0","0","0","0","0","0","0","0","0","0","-8","4"],["0","0","0","0","0","0","0","0","0","0","0","0","0","0","-12"]]}];
+  /* ---------- kutudaki mod: en çok 7 kuantalık ışık modu, heterodin halka tabloları ----------
+     Tıklanınca kesin kesirlerle üretilir (hesabı yapan PCATMakbuz modülü değişmedi).
+     Satır: dedektör noktası α için ⟨α|ρ|α⟩'nın Gell-Mann koordinatlarına göre katsayıları; ortak e^{-|α|²} çarpanı
+     satır ölçeğidir. S_jk ve A_jk sütunları √(j!k!) ile çarpılır (Bargmann ölçeği): tablo kesirli kalır, rank ve kör
+     yönlerin hangi koordinatlarda olduğu değişmez. Halka i'nin yarıçapı i/4, halka başına 16 rasyonel nokta. */
+  const modTablo = (() => {
+    const ebobB = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+    const Q = (p, q = 1n) => { if (q < 0n) { p = -p; q = -q; } const g = ebobB(p, q) || 1n; return [p / g, q / g]; };
+    const qT = (a, b) => Q(a[0] * b[1] + b[0] * a[1], a[1] * b[1]), qF = (a, b) => Q(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+    const qC = (a, b) => Q(a[0] * b[0], a[1] * b[1]), qS = (a, b) => Q(BigInt(a), BigInt(b));
+    const kC = (x, y) => [qF(qC(x[0], y[0]), qC(x[1], y[1])), qT(qC(x[0], y[1]), qC(x[1], y[0]))];
+    const NA = [[1,1,0,1],[0,1,1,1],[-1,1,0,1],[0,1,-1,1],[3,5,4,5],[-4,5,3,5],[-3,5,-4,5],[4,5,-3,5],
+      [4,5,3,5],[-3,5,4,5],[-4,5,-3,5],[3,5,-4,5],[5,13,12,13],[-12,13,5,13],[-5,13,-12,13],[12,13,-5,13]];
+    const NB = [[8,17,15,17],[-15,17,8,17],[-8,17,-15,17],[15,17,-8,17],[15,17,8,17],[-8,17,15,17],[-15,17,-8,17],[8,17,-15,17],
+      [7,25,24,25],[-24,25,7,25],[-7,25,-24,25],[24,25,-7,25],[20,29,21,29],[-21,29,20,29],[-20,29,-21,29],[21,29,-20,29]];
+    return function (n, halka, tekrar) {
+      const d = n + 1, out = [];
+      for (let i = 1; i <= halka; i++) {
+        const son = tekrar && i === halka, r = qS(son ? i - 1 : i, 4);
+        for (const [a, b, c, e] of son ? NB : NA) {
+          const al = [qC(r, qS(a, b)), qC(r, qS(c, e))], es = [al[0], Q(-al[1][0], al[1][1])];
+          const g = [[qS(1, 1), qS(0, 1)]], h = [[qS(1, 1), qS(0, 1)]];
+          for (let k = 1; k < d; k++) { g.push(kC(g[k - 1], al)); h.push(kC(h[k - 1], es)); }
+          const m2 = qT(qC(al[0], al[0]), qC(al[1], al[1])), em = [];
+          let us = qS(1, 1), fak = 1n;
+          for (let m = 0; m < d; m++) { if (m) { us = qC(us, m2); fak *= BigInt(m); } em.push(qC(us, Q(1n, fak))); }
+          const row = [];
+          for (let j = 0; j < d; j++) for (let k = j + 1; k < d; k++) { const E = kC(g[j], h[k]); row.push(qC(qS(2, 1), E[0]), qC(qS(-2, 1), E[1])); }
+          for (let t = 1; t < d; t++) { let s = qS(0, 1); for (let q = 0; q < t; q++) s = qT(s, em[q]); row.push(qF(s, qC(qS(t, 1), em[t]))); }
+          let L = 1n; for (const x of row) L = (L * x[1]) / ebobB(L, x[1]);
+          const v = row.map((x) => x[0] * (L / x[1])); let G = 0n; for (const x of v) G = ebobB(G, x);
+          out.push(v.map((x) => (G ? x / G : 0n).toString()));
+        }
+      }
+      return out;
+    };
+  })();
+  [["mod7_6halka", 6, false, "ornek_mod6",
+    "Bir ışık modu, en çok 7 kuanta: 63 koordinat. Heterodin dedektörü 6 halkada, halka başına 16 noktada ölçüyor. S ve A sütunları Bargmann ölçeğinde (√(j!k!) ile çarpılmış): tablo tam kesirli kalıyor, görülen boyut ve kör yönler aynı kalıyor.",
+    "A light mode with at most 7 quanta: 63 coordinates. A heterodyne detector samples 6 rings, 16 points per ring. The S and A columns are in Bargmann scale (multiplied by √(j!k!)): the table stays exact, and the seen dimension and the blind directions stay the same."],
+   ["mod7_7halka", 7, false, "ornek_mod7",
+    "Aynı mod, 7 halka (yarıçaplar 1/4, 2/4, …, 7/4). En çok 7 kuantalık bir mod için yedi farklı yarıçap.",
+    "The same mode, 7 rings (radii 1/4, 2/4, …, 7/4): seven distinct radii for a mode with at most 7 quanta."],
+   ["mod7_7halka_6yaricap", 7, true, "ornek_mod7t",
+    "Negatif kontrol: yedinci halka altıncının yarıçapını 16 yeni açıyla tekrarlıyor; test bunu 6 yarıçap olarak sayar.",
+    "Negative control: the seventh ring repeats the sixth radius at 16 new angles; the test counts it as 6 radii."],
+  ].forEach(([ad, R, tekrar, anahtar, ntr, nen]) => {
+    const o = { ad, etiket_i18n: anahtar, not_tr: ntr, not_en: nen };
+    let bellek = null;
+    Object.defineProperty(o, "A", { enumerable: true, get: () => bellek || (bellek = modTablo(7, R, tekrar)) });
+    ORNEKLER.push(o);
+  });
   // GitHub Sponsors profili açılınca buraya adresi yaz; boşken düğme gizli kalır.
   const SPONSOR_URL = "https://github.com/sponsors/akifoltu-ui";
   const $ = (s) => document.querySelector(s);
@@ -963,6 +1015,12 @@ var setLang, toggleLang;
       fizik_kor: "Kör yön varken gürültü hesabı yapılmaz: kör yöndeki hata hiçbir ölçümle küçülmez.",
       fizik_yok: "Gürültü hesabı, her satır bir ölçüm sonucunun olasılığı olduğunda ve her ayarda d sonuç bulunduğunda yapılır.",
       fizik_neden: " Bu tabloda: {r}.",
+      fizik_mod: "Heterodin dedektörünün sonucu sürekli bir yoğunluktur. Gürültü payı, satırları olasılık olan tablolar için, yani her ayarda d sonuçlu izdüşümsel ölçümler için hesaplanır; bu tabloda test, görülen boyutu ve kör yönleri kesin olarak verir.",
+      ornek_mod6: "MOD · 6 HALKA", ornek_mod7: "MOD · 7 HALKA", ornek_mod7t: "MOD · 7 HALKA, 6 YARIÇAP",
+      fock_d: "Fock okuması: foton sayısı dağılımı, yani seviyelerin dolulukları.",
+      fock_faz1: "Fock okuması: komşu seviyeler (1 kuanta aralıklı) arasındaki faz.",
+      fock_faz: "Fock okuması: {k} kuanta aralıklı seviyeler arasındaki faz.",
+      fock_karisik: "Fock okuması: birden çok kesim ({s}).",
       indir_json: "Makbuzu indir", indir_lean: "Lean kanıtını indir",
       indir_not: "Lean 4 dosyası, rank_eq_of_certificates teoremini içeren genel dosyayla birlikte derlenir; o dosya için yazabilirsin.",
       duyuru: "Sonuç: {b}. Makbuz denetimi {d}.",
@@ -1052,6 +1110,12 @@ var setLang, toggleLang;
       fizik_kor: "No noise figure while a blind direction remains: no measurement reduces the error along it.",
       fizik_yok: "The noise figure is computed when every row is the probability of a measurement outcome, with d outcomes per setting.",
       fizik_neden: " In this table: {r}.",
+      fizik_mod: "A heterodyne detector's outcome is a continuous density. The noise figure is computed for tables whose rows are probabilities, that is, for projective settings with d outcomes each; for this table the test gives the seen dimension and the blind directions exactly.",
+      ornek_mod6: "MODE · 6 RINGS", ornek_mod7: "MODE · 7 RINGS", ornek_mod7t: "MODE · 7 RINGS, 6 RADII",
+      fock_d: "Fock reading: the photon-number distribution, that is, the level populations.",
+      fock_faz1: "Fock reading: the phase between neighbouring levels (1 quantum apart).",
+      fock_faz: "Fock reading: the phase between levels {k} quanta apart.",
+      fock_karisik: "Fock reading: several sectors ({s}).",
       indir_json: "Download receipt", indir_lean: "Download Lean proof",
       indir_not: "The Lean 4 file compiles together with the general file that contains the rank_eq_of_certificates theorem; write for that file.",
       duyuru: "Result: {b}. Receipt check {d}.",
@@ -1233,6 +1297,14 @@ var setLang, toggleLang;
     ipucu.style.top = Math.max(8, y - r.height - 10) + "px";
   }
   function ipucuGizle() { ipucu.style.display = "none"; }
+  const modMu = (s) => typeof s.ad === "string" && s.ad.indexOf("mod7_") === 0 && s.n === 63;
+  function fockOku(v, adlar) {
+    const kes = new Set();
+    v.forEach((x, j) => { if (x === "0") return; const a = adlar[j]; kes.add(a[0] === "D" ? "D" : String(Math.abs(+a[2] - +a[1]))); });
+    const l = [...kes];
+    if (l.length === 1) return l[0] === "D" ? t("fock_d") : l[0] === "1" ? t("fock_faz1") : t("fock_faz", { k: l[0] });
+    return t("fock_karisik", { s: l.map((x) => (x === "D" ? "D" : "Δ" + x)).join(", ") });
+  }
   function koordinatAdlari(n) {
     if (n === 3) return ["X", "Y", "Z"];
     const d = Math.round(Math.sqrt(n + 1));
@@ -1330,6 +1402,7 @@ var setLang, toggleLang;
       li.appendChild(svg);
       const sifirdisi = vs.map((x, j) => (x !== 0 ? j : -1)).filter((j) => j >= 0);
       li.appendChild(h("div", "not", sifirdisi.length === 1 ? t("kor_tek", { ad: kac(adlar[sifirdisi[0]]) }) : t("kor_cok", { c: sifirdisi.length })));
+      if (modMu(s)) li.appendChild(h("div", "not", kac(fockOku(v, adlar))));
       ul.appendChild(li);
     }
     if (k > goster) ul.appendChild(h("li", "not", t("kor_daha", { k: k - goster })));
@@ -1407,7 +1480,7 @@ var setLang, toggleLang;
       const cb = gurultuCubuk(fz);
       if (cb) { fb.appendChild(h("p", "aciklama", t("cubuk_p"))); fb.appendChild(cb); }
     } else {
-      fb.appendChild(h("p", "aciklama", !tam ? t("fizik_kor") : t("fizik_yok") + (fz.uygulanamaz ? t("fizik_neden", { r: kac(cevir(fz.uygulanamaz)) }) : "")));
+      fb.appendChild(h("p", "aciklama", !tam ? t("fizik_kor") : modMu(s) ? t("fizik_mod") : t("fizik_yok") + (fz.uygulanamaz ? t("fizik_neden", { r: kac(cevir(fz.uygulanamaz)) }) : "")));
     }
     sonuc.appendChild(fb);
 
@@ -1449,7 +1522,7 @@ var setLang, toggleLang;
   const ok = $("#ornekler");
   let seciliOrnek = null;
   ORNEKLER.forEach((o) => {
-    const b = h("button", "", kac(o.etiket)); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    const b = h("button", "", kac(o.etiket || t(o.etiket_i18n))); if (o.etiket_i18n) b.setAttribute("data-i18n", o.etiket_i18n); b.type = "button"; b.setAttribute("aria-pressed", "false");
     b.onclick = () => {
       $("#tablo").value = o.A.map((r) => r.join(" ")).join("\n"); $("#tablo").dataset.ad = o.ad; seciliOrnek = o;
       $("#ornek-not").textContent = o["not_" + dil];
@@ -1497,7 +1570,8 @@ var setLang, toggleLang;
     const f = e.target.files && e.target.files[0]; if (!f) return;
     f.text().then((x) => { $("#makbuz-metin").value = x; e.target.value = ""; makbuzDenetle(x, { not: "not_dosya", notDeg: { f: f.name } }); });
   });
-  const tabanMakbuz = () => sonMakbuz || M.uret(ORNEKLER[ORNEKLER.length - 1].ad, ORNEKLER[ORNEKLER.length - 1].A);
+  const tabanOrnek = ORNEKLER.find((o) => o.ad === "local9") || ORNEKLER[0];
+  const tabanMakbuz = () => sonMakbuz || M.uret(tabanOrnek.ad, tabanOrnek.A);
   $("#dogru").onclick = () => {
     $("#makbuz-metin").value = JSON.stringify(tabanMakbuz(), null, 1);
     makbuzDenetle($("#makbuz-metin").value, { not: "not_dogru" });
