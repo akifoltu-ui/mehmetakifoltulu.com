@@ -254,6 +254,16 @@ details.makbuz-alani>summary{font-weight:500;color:var(--bas);font-size:1rem;mar
   <div id="p-isi" role="tabpanel" aria-labelledby="t-isi">
     <p class="ipucu-yazi" data-i18n="isi_ipucu"></p>
     <div class="kontrol">
+      <span class="grup-ad" data-i18n="boy_ad">Plate size</span>
+      <div class="secenek" id="isi-boy">
+        <button type="button" data-boy="8">8×8</button>
+        <button type="button" data-boy="16">16×16</button>
+        <button type="button" data-boy="24">24×24</button>
+        <button type="button" data-boy="32">32×32</button>
+        <button type="button" data-boy="48">48×48</button>
+      </div>
+    </div>
+    <div class="kontrol">
       <span class="grup-ad" data-i18n="hazir">Ready layouts</span>
       <div class="secenek" id="isi-hazir">
         <button type="button" data-hazir="ust2" data-i18n="h_ust2">Top two rows</button>
@@ -1230,15 +1240,455 @@ details.makbuz-alani>summary{font-weight:500;color:var(--bas);font-size:1rem;mar
 });
 </script>
 <script>
-/* kor_nokta_arayuz_v1_2.js — Kör Nokta Denetçisi sayfa arayüzü: sade katman ve ölçüm planı (hesap kor_nokta_v1.js, plan kor_nokta_plan_v1.js) */
+/* kor_nokta_v2.js — Kör Nokta Denetçisi motoru, sürüm 2: çok asallı kesin hesap ve hafif sertifika.
+   Hesap: tam sayı satırları birçok asal modunda seyrek elenir; kör uzay tabanı D·K Çin kalan teoremiyle
+   tam sayı olarak kurulur ve A·(D·K) = 0 tam sayılarla doğrulanmadan sonuç verilmez.
+   Sertifika (kanıt dosyası v2):
+     (1) det(A[R,C]) mod p ≠ 0  ⇒  o tam sayı minör sıfırdan farklı  ⇒  rank ≥ r;
+     (2) A·(D·K) = 0 tam sayılarda ve D·K'nin serbest satırları D·I (D ≠ 0)  ⇒  kör boyut ≥ k = n − r;
+     ikisi birlikte: rank = r ve kör uzay = span(K) kesin.
+   Hücre sınıfı: A sütunu sıfır → hic; D·K satırı sıfır → gorulen; değilse kismen (sınıflar v1 ile aynı tanım). */
+(function (kok, fabrika) {
+  if (typeof module === "object" && module.exports) module.exports = fabrika();
+  else kok.KorNoktaV2 = fabrika();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  const SURUM = "kor_nokta_sertifika_v2";
+
+  // ---------------------------------------------------------------- asallar ve mod aritmetiği
+  let ASAL = null;
+  function asallar(adet) {                       // 2^26'nın altındaki en büyük asallar; çarpım 2^52'yi aşmaz
+    if (ASAL && ASAL.length >= adet) return ASAL.slice(0, adet);
+    const kucuk = [];
+    for (let i = 2; i < 8200; i++) { let a = true; for (const q of kucuk) { if (q * q > i) break; if (i % q === 0) { a = false; break; } } if (a) kucuk.push(i); }
+    const out = [];
+    for (let x = 67108863; out.length < adet; x -= 2) { let a = true; for (const q of kucuk) { if (q * q > x) break; if (x % q === 0) { a = false; break; } } if (a) out.push(x); }
+    ASAL = out; return out.slice();
+  }
+  function ters(a, p) {
+    let t = 0, nt = 1, r = p, nr = ((a % p) + p) % p;
+    while (nr) { const q = Math.floor(r / nr); [t, nt] = [nt, t - q * nt]; [r, nr] = [nr, r - q * nr]; }
+    if (r !== 1) throw new Error("mod tersi yok");
+    return t < 0 ? t + p : t;
+  }
+  const modB = (x, P) => { let y = x % P; if (y < 0n) y += P; return y; };
+
+  // ---------------------------------------------------------------- girdi: tam sayı satırları
+  function oku(s) {
+    if (typeof s === "bigint") return [s, 1n];
+    if (typeof s === "number") { if (!Number.isInteger(s)) throw new Error("tam sayı ya da p/q bekleniyor: " + s); return [BigInt(s), 1n]; }
+    const m = String(s).trim().match(/^([+-]?\d+)(?:\/(\d+))?$/);
+    if (!m) throw new Error("sayı okunamadı: " + s);
+    const q = m[2] ? BigInt(m[2]) : 1n; if (q === 0n) throw new Error("payda sıfır");
+    return [BigInt(m[1]), q];
+  }
+  function ggb(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { const t = a % b; a = b; b = t; } return a; }
+  // Yoğun ya da seyrek satırları ilkel tam sayı satırlarına çevirir (satır uzayı değişmez).
+  function tamSatirlar(A, nVer) {
+    const seyrek = A.length && !Array.isArray(A[0]) && A[0].c;
+    const n = nVer !== undefined ? nVer : (seyrek ? null : A[0].length);
+    if (!n) throw new Error("sütun sayısı bilinmiyor");
+    const satir = A.map((row) => {
+      let cs, ham;
+      if (seyrek) { cs = row.c.slice(); ham = row.v.map(oku); }
+      else { if (row.length !== n) throw new Error("A dikdörtgen değil"); cs = []; ham = []; row.forEach((x, j) => { const o = oku(x); if (o[0] !== 0n) { cs.push(j); ham.push(o); } }); }
+      let L = 1n; for (const [, q] of ham) L = (L / ggb(L, q)) * q;
+      const vs = ham.map(([a, q]) => a * (L / q));
+      let g = 0n; for (const v of vs) g = ggb(g, v);
+      if (g > 1n) for (let t = 0; t < vs.length; t++) vs[t] /= g;
+      const sira = cs.map((c, t) => [c, vs[t]]).sort((x, y) => x[0] - y[0]);
+      return { c: sira.map((x) => x[0]), v: sira.map((x) => x[1]), olcek: [L, g > 0n ? g : 1n] };   // bu satır = (L/g)·özgün satır
+    });
+    return { n, satir };
+  }
+
+  // ---------------------------------------------------------------- mod p seyrek eleme
+  function cikar(R, P, f, p) {                   // R − f·P (mod p), ikisi de sütuna göre sıralı seyrek
+    const c = [], v = []; let a = 0, b = 0; const la = R.c.length, lb = P.c.length;
+    while (a < la || b < lb) {
+      const ca = a < la ? R.c[a] : Infinity, cb = b < lb ? P.c[b] : Infinity;
+      if (ca < cb) { c.push(ca); v.push(R.v[a++]); }
+      else if (cb < ca) { const x = (p - ((f * P.v[b++]) % p)) % p; if (x) { c.push(cb); v.push(x); } }
+      else { const x = (R.v[a++] - ((f * P.v[b++]) % p) + p) % p; if (x) { c.push(ca); v.push(x); } }
+    }
+    return { c, v };
+  }
+  // Sütunları sırayla işler; pivot sütunları rasyonellerdeki kanonik küme olur (iyi asallarda).
+  function modEleme(S, p, kural, kayit) {   // kayit verilirse her indirgeme (j, pivot satırı, çarpan) yazılır
+    const n = S.n, P = BigInt(p);
+    const satir = S.satir.map((r) => { const c = [], v = []; r.c.forEach((j, t) => { const x = Number(modB(r.v[t], P)); if (x) { c.push(j); v.push(x); } }); return { c, v }; });
+    const kova = new Array(n); for (let j = 0; j < n; j++) kova[j] = [];
+    satir.forEach((r, i) => { if (r.c.length) kova[r.c[0]].push(i); });
+    const pivSut = [], pivSat = [], U = [], serbest = [];
+    for (let c = 0; c < n; c++) {
+      const B = kova[c]; kova[c] = null;
+      if (!B.length) { serbest.push(c); continue; }
+      let bi = 0;
+      if (kural !== "ilk") for (let t = 1; t < B.length; t++) { const a = satir[B[t]].c.length, b = satir[B[bi]].c.length; if (a < b || (a === b && B[t] < B[bi])) bi = t; }
+      else for (let t = 1; t < B.length; t++) if (B[t] < B[bi]) bi = t;
+      const pi = B[bi], PR = satir[pi], pinv = ters(PR.v[0], p);
+      pivSut.push(c); pivSat.push(pi); U.push(PR);
+      for (let t = 0; t < B.length; t++) {
+        if (t === bi) continue;
+        const j = B[t], f = (satir[j].v[0] * pinv) % p, y = cikar(satir[j], PR, f, p);
+        if (kayit) kayit.push(j, pi, f);
+        satir[j] = y; if (y.c.length) kova[y.c[0]].push(j);
+      }
+    }
+    let Dp = 1; for (const R of U) Dp = (Dp * R.v[0]) % p;
+    return { n, p, rank: pivSut.length, pivSut, pivSat, U, serbest, Dp };
+  }
+  // Serbest sütun başına bir kör uzay vektörü (x_f = 1, diğer serbestler 0), mod p; satır düzeni X[i*k + t].
+  function modCekirdek(E) {
+    const { n, p, U, serbest } = E, k = serbest.length, X = new Float64Array(n * k), tmp = new Float64Array(k);
+    serbest.forEach((f, t) => { X[f * k + t] = 1; });
+    for (let t = U.length - 1; t >= 0; t--) {
+      const R = U[t], ip = ters(R.v[0], p); tmp.fill(0);
+      for (let a = 1; a < R.c.length; a++) {
+        const o = R.c[a] * k, w = R.v[a];
+        for (let s = 0; s < k; s++) { const x = X[o + s]; if (x) tmp[s] = (tmp[s] + w * x) % p; }
+      }
+      const o0 = R.c[0] * k;
+      for (let s = 0; s < k; s++) { const y = tmp[s]; X[o0 + s] = y ? ((p - y) * ip) % p : 0; }
+    }
+    return X;
+  }
+  const desen = (E) => E.pivSut.join(",") + "|" + E.pivSat.join(",");
+
+  // ---------------------------------------------------------------- çok asallı rasyonel kurucu
+  // Kalanlar asal asal eklenir (simetrik basamaklarla); kur() ortak bir payda d ve paylar arar.
+  // Kurulan değerler ancak tam sayılarla yapılan doğrulamadan geçerse kullanılır.
+  function karekok(x) { if (x < 2n) return x; let y = 1n << BigInt((x.toString(2).length + 1) >> 1); for (;;) { const z = (y + x / y) >> 1n; if (z >= y) return y; y = z; } }   // ⌊√x⌋, Newton yukarıdan
+  function rasyonel(x, M, sinir) {                // x ≡ a/b (mod M), |a| ≤ sinir, 0 < b ≤ sinir
+    let r0 = M, r1 = x, t0 = 0n, t1 = 1n;
+    while (r1 > sinir) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [t0, t1] = [t1, t0 - q * t1]; }
+    if (t1 === 0n) return null;
+    let a = r1, b = t1; if (b < 0n) { a = -a; b = -b; }
+    if (b > sinir || ggb(a, b) !== 1n) return null;
+    return [a, b];
+  }
+  function Kurucu(adet) { this.adet = adet; this.acc = new Array(adet).fill(0n); this.M = 1n; this.say = 0; this.accD = 0n; this.onceki = null; }
+  // det(B) kalanı (Dp = pivotların çarpımı mod p) da eklenir: tam sayı kipi D·değer'i doğrudan kurar
+  Kurucu.prototype.ekleD = function (Dp, p) {
+    const Pb = BigInt(p), Minv = ters(Number(this.M % Pb), p);
+    let t = ((((Dp - Number(modB(this.accD, Pb))) % p) + p) % p) * Minv % p; if (t > p / 2) t -= p;
+    if (t) this.accD += this.M * BigInt(t);
+  };
+  Kurucu.prototype.ekle = function (kalan, p) {   // kalan(e) ∈ [0, p)
+    const Pb = BigInt(p), Minv = ters(Number(this.M % Pb), p), acc = this.acc, M = this.M;
+    for (let e = 0; e < this.adet; e++) {
+      const eski = acc[e], kal = eski === 0n ? 0 : Number(modB(eski, Pb));
+      let t = ((((kalan(e) - kal) % p) + p) % p) * Minv % p; if (t > p / 2) t -= p;
+      if (t) acc[e] = eski + M * BigInt(t);
+    }
+    this.M *= Pb; this.say++;
+  };
+  // Tam sayı kipi: D = det(B) (simetrik), D·değer mod M. Örnek girdiler bir önceki asaldan beri değişmediyse bütün girdiler kurulur.
+  Kurucu.prototype.tamsayi = function (ornek) {
+    const M = this.M, yarim = M / 2n, sim = (y) => (y > yarim ? y - M : y), D = this.accD;
+    if (D === 0n) { this.onceki = null; return null; }
+    const Dm = modB(D, M), imza = [D].concat(ornek.map((e) => sim(modB(Dm * this.acc[e], M)))).join(",");
+    const kararli = this.onceki === imza; this.onceki = imza;
+    if (!kararli) return null;
+    const pay = new Array(this.adet); for (let e = 0; e < this.adet; e++) pay[e] = this.acc[e] === 0n ? 0n : sim(modB(Dm * this.acc[e], M));
+    return { d: D < 0n ? -D : D, pay: D < 0n ? pay.map((x) => -x) : pay };
+  };
+  Kurucu.prototype.kur = function (ornek) {       // rasyonel kip; ornek: önce birkaç girdiyle hızlı deneme
+    const M = this.M, yarim = M / 2n, sinir = karekok(yarim), acc = this.acc, sim = (y) => (y > yarim ? y - M : y);
+    let d = 1n;
+    const dene = (e) => {
+      const y = sim(modB(d * acc[e], M));
+      if ((y < 0n ? -y : y) <= sinir) return true;
+      const rr = rasyonel(modB(y, M), M, sinir); if (!rr) return false;
+      d *= rr[1]; return d <= sinir;
+    };
+    if (ornek) for (const e of ornek) if (!dene(e)) return null;
+    for (let e = 0; e < this.adet; e++) if (acc[e] !== 0n && !dene(e)) return null;
+    const pay = new Array(this.adet); for (let e = 0; e < this.adet; e++) pay[e] = acc[e] === 0n ? 0n : sim(modB(d * acc[e], M));
+    return { d, pay };
+  };
+  const DENEME = new Set([2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 27, 33, 40, 48, 58, 70, 85, 100, 120, 145, 175, 210, 255, 310, 375, 450, 540, 600]);
+
+  // ---------------------------------------------------------------- ana hesap
+  function coz(ad, A, secenek = {}) {
+    const t0 = Date.now(), S = A.satir ? A : tamSatirlar(A, secenek.n);
+    const n = S.n, m = S.satir.length, PR = asallar(secenek.enCokAsal || 600);
+    // referans desen: ilk üç asaldan en yüksek ranklı ve en sık olan
+    const ilk = [0, 1, 2].map((i) => modEleme(S, PR[i]));
+    const sayac = new Map(); ilk.forEach((E) => sayac.set(desen(E), (sayac.get(desen(E)) || 0) + 1));
+    const ref = ilk.slice().sort((a, b) => b.rank - a.rank || sayac.get(desen(b)) - sayac.get(desen(a)))[0], refD = desen(ref);
+    const r = ref.rank, k = n - r, C = ref.pivSut, R = ref.pivSat, serbest = ref.serbest;
+    // Çin kalan teoremi + rasyonel kurma: K'nin pivot satırları (r × k), ortak payda D (en küçüğe yakın)
+    let kullanilan = 0, atlanan = 0, Xilk = null, pIlk = 0, dogrulandi = false, DK = null, D = 0n;
+    if (k === 0) { D = 1n; DK = Array.from({ length: n }, () => []); dogrulandi = true; }   // kör uzay yok: yalnız rank sertifikası
+    const kur = new Kurucu(r * k), ornek = [];
+    for (let ai = 0; ai < PR.length && !dogrulandi; ai++) {
+      const p = PR[ai], E = ai < 3 ? ilk[ai] : modEleme(S, p);
+      if (desen(E) !== refD) { atlanan++; continue; }
+      const X = modCekirdek(E);
+      if (!Xilk) { Xilk = X; pIlk = p; for (let e = 0; e < r * k && ornek.length < 24; e++) if (X[C[Math.floor(e / k)] * k + (e % k)]) ornek.push(e); }
+      kur.ekleD(E.Dp, p); kur.ekle((e) => X[C[Math.floor(e / k)] * k + (e % k)], p); kullanilan++;   // ekleD önce: ekle M'yi büyütür
+      // iki kip: tam sayı (D = det B, örnekler kararlıysa) ve rasyonel (ortak payda, seyrek denemeler); hangisi doğrulanırsa
+      const adaylar = [kur.tamsayi(ornek)]; if (DENEME.has(kullanilan)) adaylar.push(kur.kur(ornek));
+      for (const sonuc of adaylar) {
+        if (!sonuc || dogrulandi) continue;
+        const Dd = sonuc.d, DKd = new Array(n); serbest.forEach((f, t) => { const sat = new Array(k).fill(0n); sat[t] = Dd; DKd[f] = sat; });
+        for (let a = 0; a < r; a++) DKd[C[a]] = sonuc.pay.slice(a * k, a * k + k);
+        if (carpimSifir(S, DKd, k)) { D = Dd; DK = DKd; dogrulandi = true; }
+      }
+    }
+    if (!dogrulandi) throw new Error(`kesin taban ${kullanilan} asalla kurulamadı`);
+    const hucreler = new Array(n), ozet = { gorulen: 0, kismen: 0, hic: 0 }, kolon = new Uint8Array(n);
+    for (const row of S.satir) for (const c of row.c) kolon[c] = 1;
+    for (let i = 0; i < n; i++) {
+      const sinif = !kolon[i] ? "hic" : DK[i].every((x) => x === 0n) ? "gorulen" : "kismen";
+      hucreler[i] = sinif; ozet[sinif]++;
+    }
+    return { surum: SURUM, ad, n, m, rank: r, kor_boyut: k, serbest, D, DK, hucreler, ozet, S,
+      rank_sertifikasi: { asal: ref.p, satirlar: R, sutunlar: C },
+      hesap: { asal: kullanilan, atlanan, sure_ms: Date.now() - t0, Xilk, pIlk, desen: refD } };
+  }
+  function carpimSifir(S, DK, k) {               // A·(D·K) = 0, tam sayılarla
+    for (const row of S.satir) {
+      for (let t = 0; t < k; t++) { let s = 0n; for (let a = 0; a < row.c.length; a++) { const x = DK[row.c[a]][t]; if (x) s += row.v[a] * x; } if (s !== 0n) return false; }
+    }
+    return true;
+  }
+
+  // ---------------------------------------------------------------- tanık (istendiğinde): wᵀA = eᵢᵀ, tam kesir
+  // w, pivot satırlarında taşınan tek tanıktır (B = A[R,C] için B⁻¹'in satırı); v1'deki tanıkla aynıdır.
+  // Her asalda: eleme (işlem kaydıyla) → uᵀU = eᵢᵀ ileri yerine koyma → kayıt tersten oynatılır.
+  // D·w tam sayıdır (D = det B); Çin kalan teoremiyle kurulur ve (D·w)ᵀA = D·eᵢᵀ tam sayılarla doğrulanır.
+  function tanik(z, i, secenek = {}) {
+    if (z.hucreler[i] !== "gorulen") return null;
+    const S = z.S, m = S.satir.length, n = z.n, PR = asallar(secenek.enCokAsal || 60), refD = z.hesap.desen;
+    const C = z.rank_sertifikasi.sutunlar, R = z.rank_sertifikasi.satirlar, l = C.indexOf(i);
+    if (l < 0) throw new Error("görülen hücre pivot değil");
+    const r = C.length, kur = new Kurucu(r), bas = Date.now(), ornek = []; let kullanilan = 0;   // w yalnız pivot satırlarında (R) taşınır
+    for (let ai = 0; ai < PR.length; ai++) {
+      if (secenek.sureMs && Date.now() - bas > secenek.sureMs) break;   // süre bütçesi
+      const p = PR[ai], kayit = [], E = modEleme(S, p, undefined, kayit);
+      if (desen(E) !== refD) continue;
+      // ileri yerine koyma: uᵀU = eᵢᵀ (U'nun C sütunları üst üçgen)
+      const topl = new Float64Array(n), u = new Float64Array(r);
+      for (let t = l; t < r; t++) {
+        const U = E.U[t], hedef = t === l ? 1 : 0;
+        let val = (hedef - topl[U.c[0]]) % p; if (val < 0) val += p;
+        const ut = (val * ters(U.v[0], p)) % p; u[t] = ut;
+        if (ut) for (let a = 0; a < U.c.length; a++) topl[U.c[a]] = (topl[U.c[a]] + ut * U.v[a]) % p;
+      }
+      // eleme kaydı tersten: wᵀ = uᵀ·(işlemler) — w özgün satırlar üzerinde (S biçiminde)
+      const v = new Float64Array(m); for (let t = l; t < r; t++) if (u[t]) v[E.pivSat[t]] = u[t];
+      for (let q = kayit.length - 3; q >= 0; q -= 3) { const j = kayit[q], pi = kayit[q + 1], f = kayit[q + 2]; if (v[j]) { const d = v[pi] - (f * v[j]) % p; v[pi] = d < 0 ? d + p : d; } }
+      kur.ekleD(E.Dp, p); kur.ekle((e) => v[R[e]], p); kullanilan++;
+      if (!ornek.length) for (let e = 0; e < r && ornek.length < 24; e++) if (v[R[e]]) ornek.push(e);
+      const adaylar = [kur.tamsayi(ornek)]; if (DENEME.has(kullanilan)) adaylar.push(kur.kur(ornek));
+      let sonuc = null;
+      for (const ad of adaylar) {
+        if (!ad || sonuc) continue;
+        // doğrulama (tam sayılarla): Σ pay_e · S_{R_e} = d · eᵢ
+        const d = ad.d, toplam = new Map();
+        for (let e = 0; e < r; e++) { const we = ad.pay[e]; if (we === 0n) continue; const row = S.satir[R[e]]; for (let a = 0; a < row.c.length; a++) toplam.set(row.c[a], (toplam.get(row.c[a]) || 0n) + we * row.v[a]); }
+        let ok = toplam.get(i) === d; if (ok) for (const [c, x] of toplam) if (x !== (c === i ? d : 0n)) { ok = false; break; }
+        if (ok) sonuc = ad;
+      }
+      if (!sonuc) continue;
+      const d = sonuc.d;
+      // özgün satırlara dön: S_j = (L_j/g_j)·A_j  ⇒  A_j katsayısı = pay · L_j / (g_j · d)
+      const w = [];
+      for (let e = 0; e < r; e++) {
+        const we = sonuc.pay[e]; if (we === 0n) continue;
+        const j = R[e], [L, g] = S.satir[j].olcek || [1n, 1n];
+        let pay = we * L, payda = d * g; if (payda < 0n) { pay = -pay; payda = -payda; }
+        const ebob = ggb(pay, payda) || 1n; w.push([j, pay / ebob, payda / ebob]);
+      }
+      w.sort((a, b) => a[0] - b[0]);
+      return { i, w, asal: kullanilan };
+    }
+    return { i, buyuk: true, asal: kullanilan };   // bütçe içinde kurulamadı
+  }
+
+  // ---------------------------------------------------------------- plan: ilk adım kesin, tam plan sertifikalı
+  function plan(z, adaylar) {
+    const { n, DK, hesap } = z, k = z.kor_boyut;
+    if (k === 0) return { surum: "kor_nokta_plan_v2", ilk_kazanc: new Array(n).fill(0), adimlar: [], yeterlilik: { asal: z.rank_sertifikasi.asal, rank: n, tam: true } };
+    const p = hesap.pIlk, X = hesap.Xilk;
+    // Satırın orantı sınıfı: ilk sıfır olmayan girdiye bölünmüş satırın iki rastgele doğrusal özeti (mod p).
+    // Sabit tohumlu üreteç: aynı girdi her koşumda aynı planı verir.
+    let tohum = 0x9e3779b9 >>> 0;
+    const rast = () => { tohum ^= tohum << 13; tohum >>>= 0; tohum ^= tohum >>> 17; tohum ^= tohum << 5; tohum >>>= 0; return 1 + (tohum % (p - 1)); };
+    function anahtarlar(Y, kk) {
+      // r < 2^20: y·r < 2^46, 64 terim toplanıp bir kez mod alınır (< 2^53, kayıpsız)
+      const r1 = new Float64Array(kk), r2 = new Float64Array(kk); for (let s = 0; s < kk; s++) { r1[s] = rast() & 0xfffff || 1; r2[s] = rast() & 0xfffff || 1; }
+      const an = new Array(n), ikinci = new Map(), say = new Map(); let carpisma = false;
+      for (let i = 0; i < n; i++) {
+        const o = i * kk; let j0 = -1; for (let s = 0; s < kk; s++) if (Y[o + s]) { j0 = s; break; }
+        if (j0 < 0) { an[i] = null; continue; }
+        let h1 = 0, h2 = 0, c = 0;
+        for (let s = j0; s < kk; s++) { const y = Y[o + s]; if (y) { h1 += y * r1[s]; h2 += y * r2[s]; if (++c === 64) { h1 %= p; h2 %= p; c = 0; } } }
+        h1 %= p; h2 %= p;
+        const ip = ters(Y[o + j0], p), a = j0 * p + ((h1 * ip) % p), b = (h2 * ip) % p;
+        const eski = ikinci.get(a); if (eski === undefined) ikinci.set(a, b); else if (eski !== b) carpisma = true;
+        an[i] = a; say.set(a, (say.get(a) || 0) + 1);
+      }
+      if (!carpisma) return { an, say };
+      // birinci özet çakıştı (çok seyrek): iki özetin birlikte tuttuğu metin anahtarına dön
+      const an2 = new Array(n), say2 = new Map();
+      for (let i = 0; i < n; i++) {
+        if (an[i] === null) { an2[i] = null; continue; }
+        const o = i * kk; let j0 = 0; while (!Y[o + j0]) j0++;
+        let h2 = 0; for (let s = j0; s < kk; s++) h2 = (h2 + Y[o + s] * r2[s]) % p;
+        const a = an[i] + ":" + ((h2 * ters(Y[o + j0], p)) % p); an2[i] = a; say2.set(a, (say2.get(a) || 0) + 1);
+      }
+      return { an: an2, say: say2 };
+    }
+    // ilk adım: sınıflar mod p bulunur, sonra tam sayılarla doğrulanır (aynı sınıf ⇒ orantılı; farklı sınıf ⇒ mod p'de orantısız ⇒ orantısız)
+    const ilkA = anahtarlar(X, k), anah = ilkA.an;
+    for (let i = 0; i < n; i++) { const tamSifir = DK[i].every((x) => x === 0n); if ((anah[i] === null) !== tamSifir) throw new Error("plan anahtarı için bu asal uygun değil"); }
+    const grup = new Map(); anah.forEach((a, i) => { if (a !== null) { if (!grup.has(a)) grup.set(a, []); grup.get(a).push(i); } });
+    for (const uye of grup.values()) {          // aynı sınıftakiler gerçekten orantılı mı (2×2 minörler)
+      const i = uye[0], t0 = DK[i].findIndex((x) => x !== 0n);
+      for (const j of uye) for (let t = 0; t < k; t++) if (DK[j][t] * DK[i][t0] !== DK[j][t0] * DK[i][t]) throw new Error("orantı doğrulanamadı");
+    }
+    const ilk = anah.map((a) => (a === null ? 0 : grup.get(a).length));
+    // açgözlü plan mod p (eşitlikte en küçük sıra numarası)
+    const izin = adaylar ? new Set(adaylar) : null; let Y = Float64Array.from(X), kk = k, kesin = z.ozet.gorulen; const adimlar = [];
+    let ilkTur = true;
+    while (kk > 0) {
+      const { an, say } = ilkTur ? ilkA : anahtarlar(Y, kk); ilkTur = false;
+      let en = -1, eg = 0;
+      for (let i = 0; i < n; i++) if (an[i] !== null && (!izin || izin.has(i))) { const g = say.get(an[i]); if (g > eg) { eg = g; en = i; } }
+      if (en < 0) break;
+      kesin += eg; adimlar.push({ i: en, kazanc: eg, kesin });
+      const o = en * kk; let j0 = 0; while (!Y[o + j0]) j0++;
+      const ip = ters(Y[o + j0], p), oran = new Float64Array(kk); for (let s = 0; s < kk; s++) oran[s] = (Y[o + s] * ip) % p;
+      const Z = new Float64Array(n * (kk - 1));
+      for (let i = 0; i < n; i++) {
+        if (an[i] === null) continue;            // sıfır satır sıfır kalır
+        const a = i * kk, b = i * (kk - 1), y0 = Y[a + j0]; let w = 0;
+        for (let s = 0; s < kk; s++) { if (s === j0) continue; const d = Y[a + s] - (oran[s] * y0) % p; Z[b + w++] = d < 0 ? d + p : d; }
+      }
+      Y = Z; kk--;
+    }
+    // yeterlilik: plan hücreleri eklenince mod p rank = n ⇒ rasyonellerde de rank = n (kesin)
+    const birim = adimlar.map((a) => ({ c: [a.i], v: [1n] }));
+    const E = modEleme({ n, satir: z.S.satir.concat(birim) }, p);
+    return { surum: "kor_nokta_plan_v2", ilk_kazanc: ilk, adimlar, yeterlilik: { asal: p, rank: E.rank, tam: E.rank === n } };
+  }
+
+  // ---------------------------------------------------------------- kanıt dosyası (v2) ve doğrulayıcı
+  function makbuz(z, pl) {
+    const yaz = (x) => x.toString();
+    return { surum: SURUM, ad: z.ad, n: z.n, m: z.m, A: z.S.satir.map((r) => [r.c, r.v.map(yaz)]), rank: z.rank, kor_boyut: z.kor_boyut,
+      rank_sertifikasi: z.rank_sertifikasi, serbest: z.serbest, D: yaz(z.D),
+      DK_pivot: z.rank_sertifikasi.sutunlar.map((c) => z.DK[c].map(yaz)), hucreler: z.hucreler, ozet: z.ozet,
+      plan: pl ? { ilk_kazanc: pl.ilk_kazanc, adimlar: pl.adimlar.map((a) => a.i), yeterlilik_asali: pl.yeterlilik.asal } : null };
+  }
+  // tablo verilirse (kullanıcının kendi tablosu), makbuzdaki tablo onunla satır satır aynı olmalı.
+  function dogrula(mk, tablo) {
+    const k = [], ekle = (ad, ok) => { k.push({ ad, ok: !!ok }); return !!ok; };
+    try {
+      if (!ekle("biçim", mk && mk.surum === SURUM && Array.isArray(mk.A) && Array.isArray(mk.DK_pivot))) return { gecti: false, kontroller: k };
+      const n = mk.n, S = { n, satir: mk.A.map(([c, v]) => ({ c: c.slice(), v: v.map((x) => BigInt(x)) })) };
+      if (tablo) {
+        const T = tamSatirlar(tablo.satir || tablo, n), yazS = (r) => r.c.join(",") + "|" + r.v.map(String).join(",");
+        ekle("makbuzdaki tablo = kullanıcının tablosu", T.n === n && T.satir.length === S.satir.length && T.satir.every((r, i) => yazS(r) === yazS(S.satir[i])));
+      }
+      const r = mk.rank, kk = mk.kor_boyut, Rs = mk.rank_sertifikasi, C = Rs.sutunlar, F = mk.serbest;
+      const hepsi = new Set(C.concat(F));
+      ekle("sütunlar: pivot ∪ serbest = hepsi, ayrık", C.length === r && F.length === kk && r + kk === n && hepsi.size === n && [...hepsi].every((x) => Number.isInteger(x) && x >= 0 && x < n));
+      const D = BigInt(mk.D); ekle("D ≠ 0", D !== 0n);
+      const DK = new Array(n); F.forEach((f, t) => { const s = new Array(kk).fill(0n); s[t] = D; DK[f] = s; });
+      C.forEach((c, a) => { DK[c] = mk.DK_pivot[a].map((x) => BigInt(x)); });
+      ekle("D·K boyutları", DK.every((s) => s && s.length === kk));
+      ekle("A·(D·K) = 0 (tam sayılarla)", carpimSifir(S, DK, kk));
+      // rank ≥ r: seçili r satır ve r sütunun minörü mod p sıfırdan farklı (ayrı pivot kuralıyla yeniden hesap)
+      const p = Rs.asal, Rr = Rs.satirlar, ci = new Map(C.map((c, a) => [c, a]));
+      const alt = { n: r, satir: Rr.map((i) => { const row = S.satir[i], c = [], v = []; row.c.forEach((j, t) => { if (ci.has(j)) { c.push(ci.get(j)); v.push(row.v[t]); } }); const o = c.map((x, t) => [x, v[t]]).sort((a, b) => a[0] - b[0]); return { c: o.map((x) => x[0]), v: o.map((x) => x[1]) }; }) };
+      ekle("asal gerçekten asal", asalMi(p));
+      ekle("rank ≥ r: minör mod p ≠ 0", Rr.length === r && new Set(Rr).size === r && Rr.every((i) => i >= 0 && i < S.satir.length) && modEleme(alt, p, "ilk").rank === r);
+      // sınıflar
+      const kolon = new Uint8Array(n); for (const row of S.satir) for (const c of row.c) kolon[c] = 1;
+      const sinif = []; for (let i = 0; i < n; i++) sinif.push(!kolon[i] ? "hic" : DK[i].every((x) => x === 0n) ? "gorulen" : "kismen");
+      ekle("hücre sınıfları", sinif.every((s, i) => s === mk.hucreler[i]));
+      const oz = { gorulen: 0, kismen: 0, hic: 0 }; sinif.forEach((s) => oz[s]++);
+      ekle("özet sayıları", oz.gorulen === mk.ozet.gorulen && oz.kismen === mk.ozet.kismen && oz.hic === mk.ozet.hic);
+      if (mk.plan) {
+        // ilk adım kazancı: orantı sınıfının büyüklüğü (tam sayılarla)
+        const ilk = new Array(n).fill(0), temsil = [];
+        for (let i = 0; i < n; i++) {
+          if (DK[i].every((x) => x === 0n)) continue;
+          let bul = -1;
+          for (const j of temsil) { const t0 = DK[j].findIndex((x) => x !== 0n); let ok = true; for (let t = 0; t < kk && ok; t++) if (DK[i][t] * DK[j][t0] !== DK[i][t0] * DK[j][t]) ok = false; if (ok) { bul = j; break; } }
+          if (bul < 0) temsil.push(i), (ilk[i] = -1 - i); else ilk[i] = -1 - bul;
+        }
+        const boy = new Map(); ilk.forEach((g) => { if (g < 0) boy.set(g, (boy.get(g) || 0) + 1); });
+        const kaz = ilk.map((g) => (g < 0 ? boy.get(g) : 0));
+        ekle("plan: ilk adım kazançları", kaz.every((g, i) => g === mk.plan.ilk_kazanc[i]));
+        const birim = mk.plan.adimlar.map((i) => ({ c: [i], v: [1n] })), pp = mk.plan.yeterlilik_asali;
+        ekle("plan: uzunluk = kör boyut", mk.plan.adimlar.length === kk && new Set(mk.plan.adimlar).size === kk);
+        ekle("plan: uygulanınca rank = n (mod p, kesin alt sınır)", asalMi(pp) && modEleme({ n, satir: S.satir.concat(birim) }, pp, "ilk").rank === n);
+      }
+    } catch (e) { ekle("okuma: " + (e && e.message ? e.message : e), false); }
+    return { gecti: k.every((x) => x.ok), kontroller: k };
+  }
+  function asalMi(p) { if (!Number.isInteger(p) || p < 2 || p >= 67108864) return false; for (let d = 2; d * d <= p; d++) if (p % d === 0) return false; return true; }
+  function bozulmuslar(mk) {
+    const kop = () => JSON.parse(JSON.stringify(mk)), out = [];
+    const ilkSifirDisi = () => { for (let a = 0; a < mk.DK_pivot.length; a++) for (let t = 0; t < mk.DK_pivot[a].length; t++) return [a, t]; return null; };
+    let b = kop(); const yer = ilkSifirDisi(); if (yer) { b.DK_pivot[yer[0]][yer[1]] = (BigInt(b.DK_pivot[yer[0]][yer[1]]) + 1n).toString(); out.push(["D·K'da bir sayı değişti", b]); }
+    // D yalnız serbest sütunlarda görünür; bozulma ancak A'nın sıfır olmayan bir serbest sütunu varsa bir iddiayı değiştirir
+    const kolonVar = new Set(); for (const [c] of mk.A) for (const j of c) kolonVar.add(j);
+    if (mk.kor_boyut > 0 && mk.serbest.some((f) => kolonVar.has(f))) { b = kop(); b.D = (BigInt(b.D) * 2n).toString(); out.push(["D iki katına çıktı", b]); }
+    b = kop(); const h = b.hucreler.findIndex((s) => s !== "hic"); if (h >= 0) { b.hucreler[h] = b.hucreler[h] === "gorulen" ? "kismen" : "gorulen"; out.push(["bir hücrenin sınıfı değişti", b]); }
+    b = kop(); if (b.A.length) { const row = b.A[0]; if (row[1].length) { row[1][0] = (BigInt(row[1][0]) + 1n).toString(); out.push(["A'da bir sayı değişti", b]); } }
+    b = kop(); if (b.rank_sertifikasi.satirlar.length > 1) { b.rank_sertifikasi.satirlar[1] = b.rank_sertifikasi.satirlar[0]; out.push(["rank minöründe satır tekrarlandı", b]); }
+    b = kop(); b.rank_sertifikasi.asal = b.rank_sertifikasi.asal + 1; out.push(["sertifika asalı asal olmayan sayıya çevrildi", b]);
+    b = kop(); if (b.kor_boyut > 0) { b.rank += 1; b.kor_boyut -= 1; b.rank_sertifikasi.sutunlar.push(b.serbest.pop()); b.DK_pivot.push(new Array(b.kor_boyut + 1).fill("0")); b.DK_pivot = b.DK_pivot.map((s) => s.slice(0, b.kor_boyut)); out.push(["rank bir fazla, kör boyut bir eksik yazıldı", b]); }
+    if (mk.plan) {
+      b = kop(); const gi = b.plan.ilk_kazanc.findIndex((g) => g > 0); if (gi >= 0) { b.plan.ilk_kazanc[gi] += 1; out.push(["plan: bir kazanç bir fazla yazıldı", b]); }
+      b = kop(); if (b.plan.adimlar.length) { b.plan.adimlar.pop(); out.push(["plan: son adım silindi", b]); }
+    }
+    return out;
+  }
+  // ---------------------------------------------------------------- büyük levha ayrışımı (64 bit kayan noktalı, etiketli)
+  function ayristirKayan(z, x) {
+    const { n, k, DK } = z; if (!k) return { kor: new Float64Array(n), pay: 0, artik: 0 };
+    const Q = []; for (let t = 0; t < k; t++) {
+      let enb = 0; for (let i = 0; i < n; i++) { const b = DK[i][t]; if (b) { const L = (b < 0n ? -b : b).toString(16).length * 4; if (L > enb) enb = L; } }
+      const kay = BigInt(Math.max(0, enb - 60)), v = new Float64Array(n);
+      for (let i = 0; i < n; i++) v[i] = DK[i][t] ? Number(DK[i][t] >> kay) : 0;
+      for (const q of Q) { let d = 0; for (let i = 0; i < n; i++) d += q[i] * v[i]; for (let i = 0; i < n; i++) v[i] -= d * q[i]; }
+      for (const q of Q) { let d = 0; for (let i = 0; i < n; i++) d += q[i] * v[i]; for (let i = 0; i < n; i++) v[i] -= d * q[i]; }
+      let nr = 0; for (let i = 0; i < n; i++) nr += v[i] * v[i]; nr = Math.sqrt(nr); for (let i = 0; i < n; i++) v[i] /= nr; Q.push(v);
+    }
+    const kor = new Float64Array(n); for (const q of Q) { let d = 0; for (let i = 0; i < n; i++) d += q[i] * x[i]; for (let i = 0; i < n; i++) kor[i] += d * q[i]; }
+    let a = 0, b = 0; for (let i = 0; i < n; i++) { a += kor[i] * kor[i]; b += x[i] * x[i]; }
+    let artik = 0; for (const row of z.S.satir) { let s = 0; row.c.forEach((c, t) => { s += Number(row.v[t]) * kor[c]; }); artik = Math.max(artik, Math.abs(s)); }
+    return { kor, pay: b ? a / b : 0, artik };
+  }
+  // ---------------------------------------------------------------- üreteçler (v1 ile aynı düzenler)
+  function isiLevhasi(N, sensorler, fizik) {
+    const satir = [];
+    for (const s of [...new Set(sensorler)].sort((a, b) => a - b)) satir.push({ c: [s], v: [1n] });
+    if (fizik) for (let r = 1; r < N - 1; r++) for (let c = 1; c < N - 1; c++) { const i = r * N + c; satir.push({ c: [i - N, i - 1, i, i + 1, i + N], v: [-1n, -1n, 4n, -1n, -1n] }); }
+    return { n: N * N, satir, olcumSatir: new Set(sensorler).size };
+  }
+  return { SURUM, asallar, tamSatirlar, modEleme, modCekirdek, coz, tanik, plan, makbuz, dogrula, bozulmuslar, ayristirKayan, isiLevhasi };
+});
+</script>
+<script>
+/* kor_nokta_arayuz_v1_3.js — Kör Nokta Denetçisi sayfa arayüzü: sade katman, ölçüm planı ve büyük levha
+   (8×8 ve 144 hücreye kadar tablolar: kor_nokta_v1.js + kor_nokta_plan_v1.js; büyük levha ve büyük tablo: kor_nokta_v2.js) */
 var setLang, toggleLang;
 (function () {
   "use strict";
-  const KN = window.KorNokta, F = KN.kesir, PL = window.KorNoktaPlan;
+  const KN = window.KorNokta, F = KN.kesir, PL = window.KorNoktaPlan, V2 = window.KorNoktaV2;
   const $ = (s) => document.querySelector(s);
   const NS = "http://www.w3.org/2000/svg";
   const SPONSOR_URL = "https://github.com/sponsors/akifoltu-ui";
-  const N = 8;
+  let N = 8;                                   // ısı levhasının boyu (boy düğmeleri değiştirir)
+  const N_ISIN = 8, N_GIRIS = 8, TANIK_SN = 4;
   let dil = "en";
   function el(tag, at, ebeveyn) { const e = document.createElementNS(NS, tag); for (const k in at || {}) e.setAttribute(k, at[k]); if (ebeveyn) ebeveyn.appendChild(e); return e; }
   const kac = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1259,7 +1709,7 @@ var setLang, toggleLang;
       dene_tag: "// DENE", dene_baslik: "Bir ölçüm düzenini denetle",
       dene_giris: "Hazır düzenlerden birini seç ya da kendi tablonu gir. Hesap tamamen tarayıcında, yuvarlamasız tam kesirlerle yapılır.",
       sekme_isi: "Isı levhası", sekme_isin: "Işın toplamları", sekme_kendi: "Kendi tablon", sekme_makbuz: "Makbuz denetle", sekme_grup: "Denetçi bölümleri",
-      isi_ipucu: "8×8 noktalık bir levha. Termometreler bazı noktalardaki sıcaklığı ölçer. Isı denklemi açıkken her iç nokta dört komşusunun ortalamasına eşittir (kararlı durum). Bir noktaya tıklayınca ayrıntısı açılır; oradan termometre ekleyip kaldırabilirsin. Ölçüm planı, bir sonraki termometrenin en iyi yerini gösterir.",
+      isi_ipucu: "8×8'den 48×48'e kadar noktalık bir levha. Termometreler bazı noktalardaki sıcaklığı ölçer. Isı kutusu işaretliyken her iç nokta dört komşusunun ortalamasına eşittir (kararlı durum). Bir noktaya tıklayınca ayrıntısı açılır; oradan termometre ekleyip kaldırabilirsin. Ölçüm planı, bir sonraki termometrenin en iyi yerini gösterir.",
       hazir: "Hazır düzenler", h_ust2: "Üst iki sıra", h_kenar: "Bütün kenar", h_ustsol: "Üst ve sol kenar", h_dagin: "Dağınık altı nokta", h_bos: "Boş levha",
       fizik_kutu: "Isı denklemi (kararlı durum), her iç noktada",
       isin_ipucu: "8×8 hücrelik bir alan. Her ışın, geçtiği hücrelerin toplamını ölçer (alev, plazma ya da malzeme tomografisindeki gibi). Işınların hangi yönlerden geldiğini seç.",
@@ -1268,7 +1718,7 @@ var setLang, toggleLang;
       k_olcum: "Ölçüm satırları", k_olcum_ipucu: "Örnek: 1 1 0 0 satırı, bir ölçümün ilk iki hücreyi topladığını yazar.",
       k_kisit: "Denklem satırları (isteğe bağlı; her biri = 0)", k_x: "Yeniden kurulan alan x (isteğe bağlı)", k_y: "Ölçülen değerler y (isteğe bağlı)", k_boyut: "Haritalar için ızgara boyutu (isteğe bağlı)",
       calistir: "Denetle", k_ornek_dugme: "Örnek doldur",
-      makbuz_ipucu: "Denetçinin verdiği makbuzu yapıştır ya da dosyadan yükle. Denetleyici hesabı yeniden yapmaz; makbuzu yalnız çarpma ve toplamayla sınar.",
+      makbuz_ipucu: "Denetçinin verdiği makbuzu yapıştır ya da dosyadan yükle. Denetleyici çözümü yeniden kurmaz; makbuzu tam sayılı çarpmalarla ve (büyük levha biçiminde) bir asal modunda tek bir determinant hesabıyla sınar.",
       makbuz_etiket: "Makbuz (JSON)", dosya_dugme: "Dosyadan yükle", denetle: "Makbuzu denetle",
       s_gorulen: "Kesin görülen", s_kismen: "Kısmen bağlı", s_hic: "Hiç görülmeyen",
       karar_tam: "Ölçümler {n} hücrenin hepsini kesin belirliyor", karar_kor: "Ölçümler {n} hücreden {g} tanesini kesin belirliyor",
@@ -1323,14 +1773,23 @@ var setLang, toggleLang;
       hata_genel: "Hesap tamamlanamadı: {e}",
       guven_tag: "// NASIL ÇALIŞIR", guven_baslik: "Bu haritaya neden güvenebilirsin",
       g1_b: "Tam kesirler", g1_p: "Hesap yuvarlamasız yapılır; bütün sayılar tam kesir olarak kalır. Girdiğin tablo bilgisayarından çıkmaz.",
-      g2_b: "İki yönlü kanıt", g2_p: "Kesin görülen her hücre, değerini ölçümlerden hesaplayan bir ağırlık listesiyle; kalan her hücre, ölçümleri değiştirmeyen bir desenle gelir.",
-      g3_b: "Bağımsız denetim", g3_p: "Denetleyici hesabı yeniden yapmaz; makbuzu yalnız çarpma ve toplamayla sınar. Tek bir sayı değişirse denetim düşer.",
-      kapsam: "Makbuz iki şeyi kanıtlar: ölçümlerin hangi hücrelerin değerini kesin belirlediğini ve bir yeniden kurmanın hangi kısmının ölçümlerin görmediği yönlerde durduğunu. O kısım ancak yeni bir ölçümle sınanabilir; harita bu ölçümün nereye gerektiğini gösterir.",
+      g2_b: "İki yönlü kanıt", g2_p: "Kesin görülen her hücre, değerini ölçümlerden hesaplayan bir ağırlık listesiyle gelir (büyük levhada hücreye tıklayınca hesaplanır); kalan her hücre, ölçümleri değiştirmeyen bir desenle gelir.",
+      g3_b: "Bağımsız denetim", g3_p: "Denetleyici çözümü yeniden kurmaz: makbuzdaki tabanı tablonla tam sayılarla çarpar; büyük levha biçiminde ayrıca seçilen alt tablonun determinantını bir asal modunda hesaplar. Tek bir sayı değişirse denetim düşer.",
+      kapsam: "Makbuz, ölçümlerin hangi hücrelerin değerini kesin belirlediğini kanıtlar. 144 hücreye kadar olan tablolarda ayrıca bir yeniden kurmanın hangi kısmının ölçümlerin görmediği yönlerde durduğunu da kanıtlar. O kısım ancak yeni bir ölçümle sınanabilir; harita bu ölçümün nereye gerektiğini gösterir.",
       destek_tag: "// DESTEK", destek_baslik: "Bu denetçi ücretsiz",
       destek_p: "İşine yaradıysa destek olabilirsin. Kendi düzeneğin için bir ölçüm tasarımı ya da bir denetimle ilgili soru için de yazabilirsin.",
       destek_dugme: "Destek için yaz", destek_konu: "Kör Nokta Denetçisi",
       footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", iletisim_et: "İLETİŞİM",
-      surum: "Kör Nokta Denetçisi, sürüm 1.2 &middot; makbuz biçimi kor_nokta_makbuz_v1",
+      surum: "Kör Nokta Denetçisi, sürüm 1.3 &middot; makbuz biçimleri kor_nokta_makbuz_v1 (144 hücreye kadar) ve kor_nokta_sertifika_v2 (büyük levha ve büyük tablo)",
+      boy_ad: "Levha boyu", n_pay_buyuk: "144 hücreye kadar hesaplanır", csv_desen: "eklenen_desen",
+      h3_buyuk_acik: "Büyük levhada bu harita, örnekte gerçek haritaya bilerek eklenen deseni gösterir. Desen hiçbir ölçümü değiştirmez; ısı kuralına da tam uyar.",
+      plan_mod_notu: "Ara adımların kazancı bir asal modunda hesaplanır; ilk adımın kazancı ve planın tamlığı tam sayılarla doğrulanır.",
+      d_formul_bekle: "Formül hesaplanıyor…",
+      d_formul_uzun: "Bu değerin formülündeki kesirler çok uzun; {s} saniyelik hesap süresi doldu. Sınıfı kanıt dosyasıyla kanıtlı.",
+      d_kirilgan: "<b>Dikkat:</b> bu hücre kesin ama kırılgan. Ölçüm hatası burada {k} katına kadar büyüyebilir.",
+      d_kirilgan_isi: "<b>Dikkat:</b> bu nokta kesin ama kırılgan. Ölçüm hatası burada {k} katına kadar büyüyebilir.",
+      makbuz_acik_v2: "Bu sonucun kanıt dosyası (büyük levha biçimi): rank için bir asal modunda sıfırdan farklı bir minör, kör uzay için tam sayılı bir taban (A·(D·K) = 0), hücre sınıfları ve ölçüm planı. İndirip kendin denetleyebilirsin.",
+      hesap_suresi: "Hesap {s} saniye sürdü.",
     },
     en: {
       nav_record: "RECORD", nav_sekiller: "FIGURES", nav_code: "CODE", nav_test: "TEST", nav_destek: "SUPPORT",
@@ -1346,7 +1805,7 @@ var setLang, toggleLang;
       dene_tag: "// TRY IT", dene_baslik: "Audit a measurement layout",
       dene_giris: "Pick a ready layout or paste your own table. Everything is computed in your browser with exact fractions, without rounding.",
       sekme_isi: "Heat plate", sekme_isin: "Ray sums", sekme_kendi: "Your own table", sekme_makbuz: "Check a receipt", sekme_grup: "Auditor sections",
-      isi_ipucu: "A plate of 8×8 points. Thermometers read the temperature at some points. With the heat equation on, every interior point equals the average of its four neighbours (steady state). Click a point to open its details; you can add or remove a thermometer there. The measurement plan shows the best spot for the next thermometer.",
+      isi_ipucu: "A plate of 8×8 up to 48×48 points. Thermometers read the temperature at some points. With the heat box ticked, every interior point equals the average of its four neighbours (steady state). Click a point to open its details; you can add or remove a thermometer there. The measurement plan shows the best spot for the next thermometer.",
       hazir: "Ready layouts", h_ust2: "Top two rows", h_kenar: "Whole edge", h_ustsol: "Top and left edge", h_dagin: "Six scattered points", h_bos: "Empty plate",
       fizik_kutu: "Heat equation (steady state) at every interior point",
       isin_ipucu: "A field of 8×8 cells. Each ray measures the sum of the cells it crosses, as in flame, plasma or materials tomography. Choose the directions the rays come from.",
@@ -1355,7 +1814,7 @@ var setLang, toggleLang;
       k_olcum: "Measurement rows", k_olcum_ipucu: "Example: the row 1 1 0 0 says a measurement adds the first two cells.",
       k_kisit: "Equation rows (optional, each = 0)", k_x: "Reconstructed field x (optional)", k_y: "Measured values y (optional)", k_boyut: "Grid size for the maps (optional)",
       calistir: "Run the audit", k_ornek_dugme: "Fill an example",
-      makbuz_ipucu: "Paste a receipt from the auditor or load it from a file. The checker does not redo the computation; it tests the receipt with multiplications and additions only.",
+      makbuz_ipucu: "Paste a receipt from the auditor or load it from a file. The checker does not rebuild the solution; it tests the receipt with exact integer products and, in the large-plate format, one determinant modulo a prime.",
       makbuz_etiket: "Receipt (JSON)", dosya_dugme: "Load from file", denetle: "Check the receipt",
       s_gorulen: "Determined", s_kismen: "Partly constrained", s_hic: "Unmeasured",
       karar_tam: "The measurements fix all {n} cells", karar_kor: "The measurements fix {g} of {n} cells",
@@ -1410,18 +1869,36 @@ var setLang, toggleLang;
       hata_genel: "The computation did not finish: {e}",
       guven_tag: "// HOW IT WORKS", guven_baslik: "Why you can trust the map",
       g1_b: "Exact fractions", g1_p: "The computation never rounds; every number stays an exact fraction. The table you enter never leaves your computer.",
-      g2_b: "Proof in both directions", g2_p: "Each determined cell comes with weights that compute its value from the measurements; every other cell comes with a pattern that leaves the measurements unchanged.",
-      g3_b: "Independent check", g3_p: "The checker does not redo the computation; it tests the receipt with multiplications and additions only. Change a single number and the check fails.",
-      kapsam: "The receipt proves two things: which cells the measurements fix, and which part of a reconstruction lies along directions the measurements miss. That part can be tested only by a new measurement, and the map shows where one is needed.",
+      g2_b: "Proof in both directions", g2_p: "Each determined cell comes with weights that compute its value from the measurements (on large plates they are computed when you click the cell); every other cell comes with a pattern that leaves the measurements unchanged.",
+      g3_b: "Independent check", g3_p: "The checker does not rebuild the solution: it multiplies the basis in the receipt by your table in exact integers; in the large-plate format it also computes the determinant of a chosen sub-table modulo a prime. Change a single number and the check fails.",
+      kapsam: "The receipt proves which cells the measurements fix. For tables up to 144 cells it also proves which part of a reconstruction lies along directions the measurements miss. That part can be tested only by a new measurement, and the map shows where one is needed.",
       destek_tag: "// SUPPORT", destek_baslik: "This auditor is free",
       destek_p: "If it helps your work, you can support it. You can also write about a measurement design for your own setup or a question about an audit.",
       destek_dugme: "Write to support", destek_konu: "Blind-Spot Auditor",
       footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", iletisim_et: "GET IN TOUCH",
-      surum: "Blind-Spot Auditor, version 1.2 &middot; receipt format kor_nokta_makbuz_v1",
+      surum: "Blind-Spot Auditor, version 1.3 &middot; receipt formats kor_nokta_makbuz_v1 (up to 144 cells) and kor_nokta_sertifika_v2 (large plates and large tables)",
+      boy_ad: "Plate size", n_pay_buyuk: "computed up to 144 cells", csv_desen: "added_pattern",
+      h3_buyuk_acik: "On large plates this map shows the pattern deliberately added to the true map in the example. The pattern changes no measurement and follows the heat rule exactly.",
+      plan_mod_notu: "Gains of the later steps are computed modulo a prime; the first-step gain and the completeness of the plan are verified in exact integers.",
+      d_formul_bekle: "Computing the formula…",
+      d_formul_uzun: "The fractions in this value's formula are very long; the {s}-second time limit ran out. Its class is proved by the proof file.",
+      d_kirilgan: "<b>Note:</b> this cell is determined but fragile. A measurement error can grow up to {k} times here.",
+      d_kirilgan_isi: "<b>Note:</b> this point is determined but fragile. A measurement error can grow up to {k} times here.",
+      makbuz_acik_v2: "The proof file for this result (large-plate format): a minor that is nonzero modulo a prime for the rank, an integer basis for the blind space (A·(D·K) = 0), the cell classes and the measurement plan. Download it and check it yourself.",
+      hesap_suresi: "The computation took {s} seconds.",
     },
   };
   // Hesap modüllerinin Türkçe kontrol ve bozulma adlarının İngilizcesi
   const EN_ADLAR = {
+    "biçim": "format", "sütunlar: pivot ∪ serbest = hepsi, ayrık": "columns: pivot ∪ free = all, disjoint", "D ≠ 0": "D ≠ 0",
+    "D·K boyutları": "D·K dimensions", "A·(D·K) = 0 (tam sayılarla)": "A·(D·K) = 0 (exact integers)", "asal gerçekten asal": "the prime is a prime",
+    "rank ≥ r: minör mod p ≠ 0": "rank ≥ r: minor mod p ≠ 0", "hücre sınıfları": "cell classes", "plan: ilk adım kazançları": "plan: first-step gains",
+    "plan: uzunluk = kör boyut": "plan: length = blind dimension", "plan: uygulanınca rank = n (mod p, kesin alt sınır)": "plan: rank = n once applied (mod p, exact lower bound)",
+    "makbuzdaki tablo = kullanıcının tablosu": "table in the receipt = your table",
+    "D·K'da bir sayı değişti": "a number in D·K changed", "D iki katına çıktı": "D was doubled", "bir hücrenin sınıfı değişti": "a cell's class changed",
+    "A'da bir sayı değişti": "a number in A changed", "rank minöründe satır tekrarlandı": "a row repeated in the rank minor",
+    "sertifika asalı asal olmayan sayıya çevrildi": "the certificate prime replaced by a non-prime", "rank bir fazla, kör boyut bir eksik yazıldı": "rank written one higher, blind dimension one lower",
+    "plan: bir kazanç bir fazla yazıldı": "plan: a gain raised by one", "plan: son adım silindi": "plan: last step deleted",
     "biçim kor_nokta_makbuz_v1": "format kor_nokta_makbuz_v1",
     "boyutlar (n, m, ölçüm satırı)": "sizes (n, m, measurement rows)",
     "her hücre için tek kayıt, sırayla": "one record per cell, in order",
@@ -1477,6 +1954,12 @@ var setLang, toggleLang;
     if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
     if (s === "-0") s = "0";
     return dil === "tr" ? s.replace(".", ",") : s;
+  }
+  // 10⁶ ve üstü: üslü yazım (3,67·10¹¹); altı: sayiYaz
+  function buyukYaz(q, b = 3) {
+    const x = Math.abs(F.sayi(q)); if (!(x >= 1e6)) return sayiYaz(q, b);
+    const e = Math.floor(Math.log10(x)), m = (F.sayi(q) / Math.pow(10, e)).toFixed(2), ust = String(e).split("").map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]).join("");
+    return (dil === "tr" ? m.replace(".", ",") : m) + "·10" + ust;
   }
   function yuzde(q) { const s = sayiYaz(F.crp(q, F.K(100n, 1n)), 1); return dil === "tr" ? "%" + s : s + "%"; }
   const kucukQ = (a, b) => a.p * b.q < b.p * a.q;
@@ -1561,7 +2044,7 @@ var setLang, toggleLang;
     ust2: () => Array.from({ length: N }, (_, c) => [c, N + c]).flat(),
     kenar: () => { const s = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (r === 0 || c === 0 || r === N - 1 || c === N - 1) s.push(r * N + c); return s; },
     ustsol: () => { const s = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (r === 0 || c === 0) s.push(r * N + c); return s; },
-    dagin: () => [0, 7, 27, 36, 56, 63],
+    dagin: () => { const m = N >> 1; return [0, N - 1, (m - 1) * N + (m - 1), m * N + m, (N - 1) * N, N * N - 1]; },
     bos: () => [],
   };
   const durum = { mod: "isi", sensor: new Set(HAZIR.ust2()), fizik: true, yonler: ["yatay", "dikey"], secili: null, desen: false, sonuc: null, kendi: null, bozukSira: 0, makbuzAcik: false, teknikAcik: false };
@@ -1579,9 +2062,10 @@ var setLang, toggleLang;
 
   /* ============================================================ hesap */
   function demoHesapla() {
-    let d, dogru, ad, boy;
-    if (durum.mod === "isi") { d = KN.isiLevhasi(N, [...durum.sensor], durum.fizik); dogru = KN.isiAlani(N); ad = "isi_levhasi_8x8"; boy = "8"; }
-    else { d = KN.isinTomografi(N, durum.yonler); dogru = KN.tumsekAlani(N); ad = "isin_toplamlari_8x8"; boy = "3"; }
+    if (durum.mod === "isi" && N > 8) return demoHesaplaV2();
+    let d, dogru, ad, boy; const NN = durum.mod === "isi" ? N : N_ISIN;
+    if (durum.mod === "isi") { d = KN.isiLevhasi(NN, [...durum.sensor], durum.fizik); dogru = KN.isiAlani(NN); ad = "isi_levhasi_8x8"; boy = "8"; }
+    else { d = KN.isinTomografi(NN, durum.yonler); dogru = KN.tumsekAlani(NN); ad = "isin_toplamlari_8x8"; boy = "3"; }
     if (!d.A.length) return { bos: true };
     const mk = KN.uret(ad, d.A, { olcumSatir: d.olcumSatir });
     const h = KN.korDesen(mk.pcat, boy);
@@ -1589,8 +2073,39 @@ var setLang, toggleLang;
     const A = F.tablo(mk.pcat.A, "A");
     const y = F.matVek(A.slice(0, d.olcumSatir), dogru);
     KN.ciktiEkle(mk, x, y);
-    return { mk, R: N, C: N, etiket: d.etiket, desen: h, demo: true };
+    return { mk, R: NN, C: NN, etiket: d.etiket, desen: h, demo: true };
   }
+  // Büyük levha: sınıflar, kör uzay ve plan kor_nokta_v2.js'ten; harita ve desen tam kesir; tanıklar tıklayınca.
+  function demoHesaplaV2() {
+    const t0 = performance.now(), sens = [...durum.sensor].sort((a, b) => a - b);
+    const d = V2.isiLevhasi(N, sens, durum.fizik);
+    if (!d.satir.length) return { bos: true };
+    const ad = `isi_levhasi_${N}x${N}`, z = V2.coz(ad, d), plan = V2.plan(z);
+    const etiket = sens.map((i) => ({ tur: "sensor", r: Math.floor(i / N), c: i % N }));
+    if (durum.fizik) for (let r = 1; r < N - 1; r++) for (let c = 1; c < N - 1; c++) etiket.push({ tur: "laplace", r, c });
+    const dogru = KN.isiAlani(N), h = desenV2(z, 8n), x = dogru.map((a, i) => F.top(a, h[i])), olcum = d.olcumSatir;
+    const y = d.satir.slice(0, olcum).map((row) => satirCarp(row, dogru));
+    const artik = d.satir.map((row, j) => { const ax = satirCarp(row, x); return j < olcum ? F.fark(ax, y[j]) : ax; });
+    const mk = v2Ozet(z, ad, olcum, { x: x.map(F.yaz), y: y.map(F.yaz), artik: artik.map(F.yaz) });
+    return { mk, z, d, plan, R: N, C: N, etiket, desen: h, demo: true, v2: true, sure: performance.now() - t0 };
+  }
+  // v2 sonucunu arayüzün okuduğu biçime çevirir (tanıklar boş: tıklayınca kurulur)
+  function v2Ozet(z, ad, olcum, cikti) {
+    const hucreler = z.hucreler.map((s, i) => ({ i, sinif: s, tanik: s === "kismen" ? { k_sutun: z.DK[i].findIndex((q) => q !== 0n) } : null }));
+    return { surum: V2.SURUM, ad, n: z.n, m: z.m, olcum_satir: olcum, ozet: z.ozet, hucreler, pcat: { rank: z.rank, kor_boyut: z.kor_boyut }, cikti };
+  }
+  function satirCarp(row, x) { let s = F.K(0n, 1n); for (let a = 0; a < row.c.length; a++) s = F.top(s, F.crp(F.K(row.v[a], 1n), x[row.c[a]])); return s; }
+  // v1 korDesen ile aynı tanım: K'nin ilk üç sütununun 1, −2/3, 1/2 katsayılı toplamı; en büyük mutlak değeri boy
+  function desenV2(z, boy) {
+    const n = z.n, k = z.kor_boyut; if (!k) return Array.from({ length: n }, () => F.K(0n, 1n));
+    const kat = [F.K(1n, 1n), F.K(-2n, 3n), F.K(1n, 2n)];
+    const h = Array.from({ length: n }, (_, i) => { let s = F.K(0n, 1n); for (let t = 0; t < Math.min(3, k); t++) if (z.DK[i][t] !== 0n) s = F.top(s, F.crp(kat[t], F.K(z.DK[i][t], z.D))); return s; });
+    let enb = F.K(0n, 1n); h.forEach((a) => { const b = F.mutlak(a); if (b.p * enb.q > enb.p * b.q) enb = b; });
+    if (enb.p === 0n) return h;
+    const olcek = F.bol(F.K(boy, 1n), enb);
+    return h.map((a) => F.crp(a, olcek));
+  }
+  function v2Makbuz(S) { if (!S.mk2) S.mk2 = V2.makbuz(S.z, S.plan); return S.mk2; }
 
   function hesaplaVeGoster() {
     const kutu = $("#sonuc");
@@ -1623,14 +2138,15 @@ var setLang, toggleLang;
     let html = `<div class="karar">${k === 0 ? IKON.iyi : IKON.uyari}<div><h3>${k === 0 ? tm("karar_tam", { n }) : tm("karar_kor", { g: oz.gorulen, n })}</h3>`
       + `<p>${k === 0 ? t("karar_alt_tam") : t("karar_alt_kor", { k })}</p></div><div class="serit"><div class="serit-iz">${serit}</div></div></div>`;
     html += `<div class="sayilar"><div><span>${t("s_gorulen")}</span><b>${oz.gorulen}</b></div><div><span>${t("s_kismen")}</span><b>${oz.kismen}</b></div>`
-      + `<div><span>${t("s_hic")}</span><b>${oz.hic}</b></div><div><span>${t("n_pay")}</span><b>${c ? yuzde(F.oku(c.kor_pay)) : "—"}</b><span>${c ? t("n_pay_alt") : t("n_pay_yok")}</span></div></div>`;
+      + `<div><span>${t("s_hic")}</span><b>${oz.hic}</b></div><div><span>${t("n_pay")}</span><b>${c && !S.v2 ? yuzde(F.oku(c.kor_pay)) : "—"}</b><span>${S.v2 ? t("n_pay_buyuk") : c ? t("n_pay_alt") : t("n_pay_yok")}</span></div></div>`;
     html += `<ul class="renk-anlam">${["gorulen", "kismen", "hic"].map((s, j) => `<li><i style="background:${SINIF_RENK[s]}"></i><span>${tm("renk_" + "gkh"[j])}</span></li>`).join("")}</ul>`;
     html += planPaneli(S, n);
     const lejant1 = ["gorulen", "kismen", "hic"].map((s) => `<span><i style="background:${SINIF_RENK[s]}"></i>${t("s_" + s)}</span>`).join("");
     html += `<div class="haritalar"><figure class="harita"><h4>${t("h1_baslik")}</h4><p class="aciklama">${tm("h1_acik")}</p><svg id="h-sinif" role="img" aria-label="${kac(t("h1_baslik"))}"></svg><div class="lejant">${lejant1}</div></figure>`;
     if (c) {
       html += `<figure class="harita"><h4>${t("h2_baslik")}</h4><p class="aciklama">${S.demo ? t("h2_acik_demo") : t("h2_acik_kendi")}</p><svg id="h-cikti" role="img" aria-label="${kac(t("h2_baslik"))}"></svg><div class="lejant" id="l-cikti"></div></figure>`;
-      html += `<figure class="harita"><h4 id="h3-baslik">${durum.desen && S.demo ? t("h3_desen_baslik") : t("h3_baslik")}</h4><p class="aciklama" id="h3-acik">${durum.desen && S.demo ? t("h3_desen_acik") : t("h3_acik")}</p><svg id="h-kor" role="img" aria-label="${kac(t("h3_baslik"))}"></svg><div class="lejant" id="l-kor"></div>`
+      if (S.v2 && S.demo) html += `<figure class="harita"><h4 id="h3-baslik">${t("h3_desen_baslik")}</h4><p class="aciklama" id="h3-acik">${t("h3_buyuk_acik")}</p><svg id="h-kor" role="img" aria-label="${kac(t("h3_desen_baslik"))}"></svg><div class="lejant" id="l-kor"></div></figure>`;
+      else if (!S.v2) html += `<figure class="harita"><h4 id="h3-baslik">${durum.desen && S.demo ? t("h3_desen_baslik") : t("h3_baslik")}</h4><p class="aciklama" id="h3-acik">${durum.desen && S.demo ? t("h3_desen_acik") : t("h3_acik")}</p><svg id="h-kor" role="img" aria-label="${kac(t("h3_baslik"))}"></svg><div class="lejant" id="l-kor"></div>`
         + (S.demo ? `<label class="kutu kontrol-alt"><input type="checkbox" id="desen-kutu"${durum.desen ? " checked" : ""}> <span>${t("desen_kutu")}</span></label>` : "") + `</figure>`;
     }
     html += `</div>`;
@@ -1648,19 +2164,19 @@ var setLang, toggleLang;
     }
     if (notlar.length) html += `<ul class="denetim" style="padding:18px 0;border-bottom:1px solid var(--line)">${notlar.map((x) => `<li>${x}</li>`).join("")}</ul>`;
     html += `<div class="detay" id="detay"></div>`;
-    html += `<details class="makbuz-alani teknik" id="teknik-makbuz"${durum.makbuzAcik ? " open" : ""}><summary>${t("makbuz_ozet")}</summary><p>${t("makbuz_acik")}</p>`
+    html += `<details class="makbuz-alani teknik" id="teknik-makbuz"${durum.makbuzAcik ? " open" : ""}><summary>${t("makbuz_ozet")}</summary><p>${S.v2 ? t("makbuz_acik_v2") : t("makbuz_acik")}</p>${S.v2 && S.sure !== undefined ? `<p class="durum">${t("hesap_suresi", { s: sayiYaz(F.okuGenis((S.sure / 1000).toFixed(2)), 2) })}</p>` : ""}`
       + `<div class="dugmeler" style="margin-top:12px"><button type="button" class="btn btn-secondary btn-kucuk" id="m-indir">${t("indir")}</button>`
       + `<button type="button" class="btn btn-secondary btn-kucuk" id="m-kendi">${t("m_denetle")}</button><button type="button" class="btn btn-secondary btn-kucuk" id="m-boz">${t("m_bozuk")}</button></div><div id="m-sonuc"></div></details>`;
     kutu.innerHTML = html;
     $("#teknik-makbuz").addEventListener("toggle", (e) => { durum.makbuzAcik = e.target.open; });
     haritalariCiz();
     detayCiz();
-    $("#m-indir").addEventListener("click", () => indir(`kor_nokta_makbuz_${mk.ad}.json`, JSON.stringify(mk, null, 1), "application/json"));
-    $("#m-kendi").addEventListener("click", () => denetimGoster($("#m-sonuc"), mk, null));
+    $("#m-indir").addEventListener("click", () => (S.v2 ? indir(`kor_nokta_sertifika_${mk.ad}.json`, JSON.stringify(v2Makbuz(S)), "application/json") : indir(`kor_nokta_makbuz_${mk.ad}.json`, JSON.stringify(mk, null, 1), "application/json")));
+    $("#m-kendi").addEventListener("click", () => (S.v2 ? denetimGoster($("#m-sonuc"), v2Makbuz(S), null, S.d) : denetimGoster($("#m-sonuc"), mk, null)));
     $("#m-boz").addEventListener("click", () => {
-      const liste = KN.bozulmuslar(mk); if (!liste.length) return;
+      const liste = S.v2 ? V2.bozulmuslar(v2Makbuz(S)) : KN.bozulmuslar(mk); if (!liste.length) return;
       const [ad, b] = liste[durum.bozukSira % liste.length]; durum.bozukSira++;
-      denetimGoster($("#m-sonuc"), b, ad);
+      denetimGoster($("#m-sonuc"), b, ad, S.v2 ? S.d : undefined);
     });
     const pk = $("#plan-koy"); if (pk) pk.addEventListener("click", () => planUygula([S.plan.adimlar[0].i]));
     const ph = $("#plan-hepsi"); if (ph) ph.addEventListener("click", () => planUygula(S.plan.adimlar.map((a) => a.i)));
@@ -1680,6 +2196,7 @@ var setLang, toggleLang;
     h += `<p>${tm("plan_sonraki", { r, c, g: a[0].kazanc })}</p><p>${tm("plan_hepsi", { k: a.length, n })}</p>`;
     const sec = a.length > 6 ? a.slice(0, 4).concat([null], a.slice(-1)) : a;
     h += `<p class="egri">${tm("plan_egri")} ${sec.map((x) => (x ? `+${a.indexOf(x) + 1} → ${x.kesin}` : "…")).join(" · ")}</p>`;
+    if (S.v2 && a.length > 1) h += `<p class="egri">${t("plan_mod_notu")}</p>`;
     h += `<div class="dugmeler">` + (isi ? `<button type="button" class="btn btn-primary btn-kucuk" id="plan-koy">${t("plan_koy")}</button><button type="button" class="btn btn-secondary btn-kucuk" id="plan-hepsi">${t("plan_hepsini_koy")}</button>` : "") + `${csv}</div>`;
     return h + `</div>`;
   }
@@ -1699,9 +2216,10 @@ var setLang, toggleLang;
   function csvIndir() {
     const S = durum.sonuc, mk = S.mk, C = S.C, c = mk.cikti, P = S.plan;
     const ad = dil === "tr" ? { gorulen: "kesin", kismen: "belirsiz", hic: "tahmin" } : { gorulen: "fixed", kismen: "open", hic: "guess" };
-    const bas = dil === "tr" ? "satir,sutun,sinif,plan_sirasi,ilk_kazanc,harita_degeri,tahmin_kismi" : "row,col,class,plan_order,first_gain,map_value,guessed_part";
+    let bas = dil === "tr" ? "satir,sutun,sinif,plan_sirasi,ilk_kazanc,harita_degeri,tahmin_kismi" : "row,col,class,plan_order,first_gain,map_value,guessed_part";
+    if (S.v2) bas = bas.replace(dil === "tr" ? "tahmin_kismi" : "guessed_part", S.demo ? t("csv_desen") : "").replace(/,$/, "");
     const sira = new Map(P.adimlar.map((x, j) => [x.i, j + 1])), sayi = (s) => String(Number(F.sayi(F.oku(s)).toPrecision(12)));
-    const sat = mk.hucreler.map((h) => [Math.floor(h.i / C) + 1, (h.i % C) + 1, ad[h.sinif], sira.get(h.i) || "", P.ilk_kazanc[h.i], c ? sayi(c.x[h.i]) : "", c ? sayi(c.kor[h.i]) : ""].join(","));
+    const sat = mk.hucreler.map((h) => [Math.floor(h.i / C) + 1, (h.i % C) + 1, ad[h.sinif], sira.get(h.i) || "", P.ilk_kazanc[h.i], c ? sayi(c.x[h.i]) : ""].concat(S.v2 ? (S.demo ? [sayi(F.yaz(S.desen[h.i]))] : []) : [c ? sayi(c.kor[h.i]) : ""]).join(","));
     indir(`kor_nokta_${mk.ad}.csv`, [bas].concat(sat).join("\n") + "\n", "text/csv");
   }
 
@@ -1718,7 +2236,8 @@ var setLang, toggleLang;
     izgara($("#h-cikti"), R, C, (i) => sirali((xs[i] - mn) / aralik), { secili: durum.secili, baslik: (i) => sayiYaz(x[i], 2) });
     const [mnQ, mxQ] = aralikQ(x);
     $("#l-cikti").innerHTML = olcekLejant(sirali(0), sirali(1), sirali(0.5), sayiYaz(mnQ, 2), sayiYaz(mxQ, 2));
-    const v = (durum.desen && S.demo ? S.desen : c.kor.map(F.oku)), vs = v.map(F.sayi), m = Math.max(...vs.map(Math.abs)) || 1;
+    if (!$("#h-kor")) return;
+    const v = (S.v2 || (durum.desen && S.demo) ? S.desen : c.kor.map(F.oku)), vs = v.map(F.sayi), m = Math.max(...vs.map(Math.abs)) || 1;
     izgara($("#h-kor"), R, C, (i) => ayrisan(vs[i] / m), { secili: durum.secili, baslik: (i) => sayiYaz(v[i], 3) });
     const mt = sayiYaz(absMaxQ(v), 3);
     $("#l-kor").innerHTML = olcekLejant(ayrisan(-1), ayrisan(1), ayrisan(0), "−" + mt, "+" + mt);
@@ -1733,6 +2252,26 @@ var setLang, toggleLang;
     const baslik = (durum.mod === "isi" && S.demo ? t("detay_nokta") : t("detay_hucre")).replace("{r}", r).replace("{c}", cc);
     let sol = `<h4>${baslik}<span class="etiket-sinif" style="color:${SINIF_RENK[hc.sinif]}">${t("s_" + hc.sinif)}</span></h4>`, sag = "";
     const olcum = mk.olcum_satir;
+    if (hc.sinif === "gorulen" && S.v2 && !hc.tanik) {
+      // tanık istendiğinde kurulur (kor_nokta_v2.tanik: çok asallı, tam sayılarla doğrulanır)
+      sol += `<p>${tm("d_gorulen_sade")}</p>`;
+      if (mk.cikti && mk.cikti.x) sol += `<p>${t("d_cikti", { v: sayiYaz(F.oku(mk.cikti.x[i]), 3) })}</p>`;
+      if (hc.tanikYok) { sol += teknikKutu(`<p>${t("d_formul_uzun", { s: TANIK_SN })}</p>`); kutu.innerHTML = `<div>${sol}${sensorDugme(i)}</div><div></div>`; teknikBagla(); sensorDugmeBagla(i); return; }
+      sol += `<p class="durum" id="tanik-bekle">${t("d_formul_bekle")}</p>`;
+      kutu.innerHTML = `<div>${sol}${sensorDugme(i)}</div><div></div>`; sensorDugmeBagla(i);
+      const istek = durum.sonuc;
+      setTimeout(() => {
+        let tw = null; try { tw = V2.tanik(S.z, i, { sureMs: TANIK_SN * 1000 }); } catch (e) { tw = null; }
+        if (!tw || tw.buyuk) hc.tanikYok = true;
+        else {
+          const w = Array.from({ length: mk.m }, () => "0"); let kz = F.K(0n, 1n);
+          for (const [j, a, b] of tw.w) { const q = F.K(a, b); w[j] = F.yaz(q); if (j < mk.olcum_satir) kz = F.top(kz, F.mutlak(q)); }
+          hc.tanik = { w }; hc.kazanc = F.yaz(kz);
+        }
+        if (durum.sonuc === istek && durum.secili === i) detayCiz();
+      }, 20);
+      return;
+    }
     if (hc.sinif === "gorulen") {
       const w = hc.tanik.w.map(F.oku);
       const terimler = [];
@@ -1750,8 +2289,9 @@ var setLang, toggleLang;
         let deger = F.K(0n, 1n); for (let j = 0; j < olcum; j++) if (w[j].p !== 0n) deger = F.top(deger, F.crp(w[j], y[j]));
         sol += `<p>${t("d_deger", { v: sayiYaz(deger, 3) })} · ${t("d_cikti", { v: sayiYaz(F.oku(mk.cikti.x[i]), 3) })}</p>`;
       }
-      let tek = `<p>${t("d_formul")}</p><div class="formul">x = ${goster || "0"}${daha}</div><p>${tm("d_kazanc", { k: sayiYaz(F.oku(hc.kazanc), 3) })}</p>`;
+      let tek = `<p>${t("d_formul")}</p><div class="formul">x = ${goster || "0"}${daha}</div><p>${tm("d_kazanc", { k: buyukYaz(F.oku(hc.kazanc), 3) })}</p>`;
       if (w.slice(olcum).some((q) => q.p !== 0n)) tek += `<p>${t("d_denklem")}</p>`;
+      if (F.sayi(F.oku(hc.kazanc)) >= 1000) sol += `<p>${tm("d_kirilgan", { k: buyukYaz(F.oku(hc.kazanc), 2) })}</p>`;
       sol += teknikKutu(tek);
       if (S.demo && durum.mod === "isi") {
         const agirlik = Array.from({ length: mk.n }, () => 0);
@@ -1764,7 +2304,7 @@ var setLang, toggleLang;
         return;
       }
     } else if (hc.sinif === "kismen") {
-      const Kmat = mk.pcat.cekirdek, ts = hc.tanik.k_sutun, desen = Kmat.map((row) => F.oku(row[ts]));
+      const ts = hc.tanik.k_sutun, desen = S.v2 ? S.z.DK.map((row) => F.K(row[ts], S.z.D)) : mk.pcat.cekirdek.map((row) => F.oku(row[ts]));
       sol += `<p>${tm("d_kismen")}</p>` + teknikKutu(`<p>${tm("d_kismen_deger", { v: sayiYaz(desen[i], 3) })}</p>`);
       const ds = desen.map(F.sayi), m = Math.max(...ds.map(Math.abs)) || 1;
       sag = `<h4>${t("d_desen_baslik")}</h4><div class="mini"><svg id="mini" role="img" aria-label="${kac(t("d_desen_baslik"))}"></svg></div>`;
@@ -1797,8 +2337,12 @@ var setLang, toggleLang;
   }
 
   /* ============================================================ makbuz denetimi */
-  function denetimGoster(kutu, mk, bozukAd) {
-    const r = KN.dogrula(mk), say = r.kontroller.length, dus = r.kontroller.filter((x) => x.sonuc !== "GEÇTİ").length;
+  function v2Denetim(mk, tablo) {
+    const r = V2.dogrula(mk, tablo);
+    return { gecti: r.gecti, kontroller: r.kontroller.map((x) => ({ ad: x.ad, sonuc: x.ok ? "GEÇTİ" : "DÜŞTÜ", ayrinti: "" })) };
+  }
+  function denetimGoster(kutu, mk, bozukAd, tablo) {
+    const r = mk && mk.surum === V2.SURUM ? v2Denetim(mk, tablo) : KN.dogrula(mk), say = r.kontroller.length, dus = r.kontroller.filter((x) => x.sonuc !== "GEÇTİ").length;
     let html = bozukAd ? `<p>${t("m_bozuk_ad", { ad: kac(cevir(bozukAd)) })}</p>` : "";
     html += `<ul class="denetim">`;
     html += `<li>${kucukIkon(r.gecti ? "iyi" : "kotu")}<span><b style="font-weight:500">${r.gecti ? t("m_gecti", { s: say }) : t("m_dustu", { s: say, d: dus })}</b></span></li>`;
@@ -1813,7 +2357,7 @@ var setLang, toggleLang;
     try { mk = JSON.parse($("#m-metin").value); } catch (e) { kutu.innerHTML = uyariKutu(t("hata_json")); return; }
     let ozet = "";
     try {
-      if (mk && mk.ozet && mk.pcat) ozet = `<p class="durum" style="margin-bottom:12px">${t("m_ozet", { n: mk.n, r: mk.pcat.rank, k: mk.pcat.kor_boyut, g: mk.ozet.gorulen, q: mk.ozet.kismen, h: mk.ozet.hic })}</p>`;
+      if (mk && mk.ozet && (mk.pcat || mk.surum === V2.SURUM)) ozet = `<p class="durum" style="margin-bottom:12px">${t("m_ozet", { n: mk.n, r: mk.pcat ? mk.pcat.rank : mk.rank, k: mk.pcat ? mk.pcat.kor_boyut : mk.kor_boyut, g: mk.ozet.gorulen, q: mk.ozet.kismen, h: mk.ozet.hic })}</p>`;
     } catch (e) { ozet = ""; }
     kutu.innerHTML = `${ozet}<div id="m-sonuc2"></div>`;
     denetimGoster($("#m-sonuc2"), mk, null);
@@ -1827,7 +2371,7 @@ var setLang, toggleLang;
     return satirlar.map((s, i) => s.split(/[\s,;]+/).filter(Boolean).map((x, j) => sayiOku(x, ad, i + 1, j + 1)));
   }
   function vektorOku(metin, ad) { return metin.split(/[\s,;]+/).filter(Boolean).map((x, j) => sayiOku(x, ad, 1, j + 1)); }
-  const SINIR_N = 144, SINIR_M = 200;
+  const SINIR_N = 144, SINIR_M = 200, SINIR_N2 = 2304, SINIR_M2 = 4800;
   function kendiCalistir() {
     try {
       const olc = satirlarOku($("#k-olcum").value, t("k_olcum")), kis = satirlarOku($("#k-kisit").value, t("k_kisit"));
@@ -1836,7 +2380,8 @@ var setLang, toggleLang;
       const n = tum[0].length;
       olc.forEach((r, i) => { if (r.length !== n) throw new GirdiHatasi(t("hata_uzunluk", { ad: t("k_olcum"), i: i + 1, a: r.length, b: n })); });
       kis.forEach((r, i) => { if (r.length !== n) throw new GirdiHatasi(t("hata_uzunluk", { ad: t("k_kisit"), i: i + 1, a: r.length, b: n })); });
-      if (n > SINIR_N || tum.length > SINIR_M) throw new GirdiHatasi(t("hata_buyuk", { n: SINIR_N, m: SINIR_M }));
+      if (n > SINIR_N2 || tum.length > SINIR_M2) throw new GirdiHatasi(t("hata_buyuk", { n: SINIR_N2, m: SINIR_M2 }));
+      const kucuk = n <= SINIR_N && tum.length <= SINIR_M;
       const xMetin = $("#k-x").value.trim(), yMetin = $("#k-y").value.trim();
       const x = xMetin ? vektorOku(xMetin, "x") : null, y = yMetin ? vektorOku(yMetin, "y") : null;
       if (x && x.length !== n) throw new GirdiHatasi(t("hata_x", { a: x.length, b: n }));
@@ -1848,9 +2393,21 @@ var setLang, toggleLang;
         if (!m || Number(m[1]) * Number(m[2]) !== n) throw new GirdiHatasi(t("hata_boyut", { a: kac(bm), b: n }));
         R = Number(m[1]); C = Number(m[2]);
       } else { const s = Math.round(Math.sqrt(n)); if (s * s === n) { R = s; C = s; } }
-      const mk = KN.uret("kendi_tablo", tum, { olcumSatir: olc.length });
-      if (x) KN.ciktiEkle(mk, x, y);
-      durum.kendi = { mk, R, C, etiket: null, demo: false };
+      if (kucuk) {
+        const mk = KN.uret("kendi_tablo", tum, { olcumSatir: olc.length });
+        if (x) KN.ciktiEkle(mk, x, y);
+        durum.kendi = { mk, R, C, etiket: null, demo: false };
+      } else {
+        const t0 = performance.now(), d = V2.tamSatirlar(tum, n), z = V2.coz("kendi_tablo", d), plan = V2.plan(z);
+        let cikti = null;
+        if (x) {
+          const xq = x.map(F.oku), yq = y ? y.map(F.oku) : null;
+          const ax = tum.map((row) => { let s = F.K(0n, 1n); row.forEach((a, c) => { if (a !== "0") s = F.top(s, F.crp(F.oku(a), xq[c])); }); return s; });
+          cikti = { x };
+          if (yq) { cikti.y = y; cikti.artik = ax.map((a, j) => F.yaz(j < olc.length ? F.fark(a, yq[j]) : a)); }
+        }
+        durum.kendi = { mk: v2Ozet(z, "kendi_tablo", olc.length, cikti), z, d, plan, R, C, etiket: null, demo: false, v2: true, sure: performance.now() - t0 };
+      }
     } catch (e) {
       durum.kendi = { hata: e instanceof GirdiHatasi ? e.message : t("hata_genel", { e: kac(e && e.message ? e.message : e) }) };
     }
@@ -1877,11 +2434,12 @@ var setLang, toggleLang;
   let girisSay = null;
   function girisCiz() {
     if (!girisSay) {
-      const d = KN.isiLevhasi(N, HAZIR.ust2(), true), mk = KN.uret("giris", d.A, { olcumSatir: d.olcumSatir });
+      const ust = Array.from({ length: N_GIRIS }, (_, c) => [c, N_GIRIS + c]).flat();
+      const d = KN.isiLevhasi(N_GIRIS, ust, true), mk = KN.uret("giris", d.A, { olcumSatir: d.olcumSatir });
       girisSay = { mk, s: d.olcumSatir };
     }
     const mk = girisSay.mk;
-    izgara($("#giris-harita"), N, N, (i) => SINIF_RENK[mk.hucreler[i].sinif], { ust: (svg) => sensorCiz(svg, HAZIR.ust2(), N) });
+    izgara($("#giris-harita"), N_GIRIS, N_GIRIS, (i) => SINIF_RENK[mk.hucreler[i].sinif], { ust: (svg) => sensorCiz(svg, Array.from({ length: N_GIRIS }, (_, c) => [c, N_GIRIS + c]).flat(), N_GIRIS) });
     $("#giris-yazi").textContent = t("giris_yazi", { s: girisSay.s, g: mk.ozet.gorulen, k: mk.ozet.kismen, h: mk.ozet.hic });
   }
 
@@ -1904,6 +2462,13 @@ var setLang, toggleLang;
   });
   document.querySelectorAll("#isi-hazir button").forEach((b) => b.addEventListener("click", () => { durum.sensor = new Set(HAZIR[b.dataset.hazir]()); hazirIsaretle(); hesaplaVeGoster(); }));
   $("#fizik").addEventListener("change", () => { durum.fizik = $("#fizik").checked; hesaplaVeGoster(); });
+  function boyIsaretle() { document.querySelectorAll("#isi-boy button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.boy) === N))); }
+  document.querySelectorAll("#isi-boy button").forEach((b) => b.addEventListener("click", () => {
+    const yeni = Number(b.dataset.boy); if (yeni === N) return;
+    const aktif = [...document.querySelectorAll("#isi-hazir button")].find((x) => x.getAttribute("aria-pressed") === "true");
+    N = yeni; durum.sensor = new Set(HAZIR[aktif ? aktif.dataset.hazir : "ust2"]()); durum.secili = null;
+    boyIsaretle(); hazirIsaretle(); hesaplaVeGoster();
+  }));
   document.querySelectorAll("#isin-yon button").forEach((b) => b.addEventListener("click", () => {
     const y = b.dataset.yon; durum.yonler = durum.yonler.includes(y) ? durum.yonler.filter((q) => q !== y) : durum.yonler.concat([y]);
     yonIsaretle(); hesaplaVeGoster();
@@ -1944,7 +2509,7 @@ var setLang, toggleLang;
   let baslangic = "en";
   try { const x = localStorage.getItem("mao-lang"); if (x === "tr" || x === "en") baslangic = x; } catch (e) {}
   if (baslangic === "en") { try { if ((navigator.language || "").toLowerCase().indexOf("tr") === 0) baslangic = "tr"; } catch (e) {} }
-  hazirIsaretle(); yonIsaretle();
+  hazirIsaretle(); yonIsaretle(); boyIsaretle();
   setLang(baslangic);
   sekme("isi");
 })();
