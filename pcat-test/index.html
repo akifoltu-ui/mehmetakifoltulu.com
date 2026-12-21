@@ -393,6 +393,15 @@ details.tablo pre{font-family:var(--mono);font-size:.76rem;color:var(--tx2);over
 
 <div class="divider"></div>
 
+<section aria-labelledby="kornokta-baslik">
+  <span class="section-tag" data-i18n="kornokta_tag">// NEW MODULE</span>
+  <h2 class="section-title" id="kornokta-baslik" data-i18n="kornokta_baslik">Blind-Spot Auditor</h2>
+  <p class="section-sub" data-i18n="kornokta_p"></p>
+  <a class="btn btn-primary" href="/pcat-test/kor-nokta/" data-i18n="kornokta_dugme">Open the auditor</a>
+</section>
+
+<div class="divider"></div>
+
 <section id="destek" aria-labelledby="destek-baslik">
   <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
   <div class="destek">
@@ -984,6 +993,8 @@ var setLang, toggleLang;
       demo_yan: "Denetçinin işini görmek için aynı makbuzun doğru ve bozulmuş hâlini dene:",
       dogru: "Doğru hâli", bozuk: "Bozulmuş hâli", bozuk_not: "Her tıklayışta makbuzda başka bir sayı değişir.",
       guven_tag: "// NEDEN GÜVENİLİR", guven_baslik: "Bu cevaba neden güvenebilirsin",
+      kornokta_tag: "// YENİ MODÜL", kornokta_baslik: "Kör Nokta Denetçisi", kornokta_dugme: "Denetçiyi aç",
+      kornokta_p: "Aynı kesin makbuz, bu kez sensör ve ışın düzenleri için: yapay zekânın seyrek ölçümlerden kurduğu bir alanın hangi kısmı ölçüme dayanıyor, hangi kısmı ölçümlerin görmediği yönlerde duruyor? Hücre hücre, iki yönlü kanıtla.",
       g1_b: "Hesap senin tarayıcında", g1_p: "Tablon bilgisayarında kalır. Bütün aritmetik bu sayfada, kesin kesirlerle yapılır; yuvarlama yoktur.",
       g2_b: "Makbuzu herkes denetler", g2_p: "Denetçi makbuzdaki birkaç çarpımı kontrol eder; rank'ı baştan hesaplamaya gerek kalmaz. Makbuzdaki iddia yanlışsa denetim düşer.",
       g3_b: "Kuralın kendisi kanıtlı", g3_p: "Denetlenen şartlar, doğrusal cebirin rank–sıfırlık teoreminden gelir: şartlar tutuyorsa görülen boyut ve kör boyut kesin olarak doğrudur. Aynı kural Lean 4'te <code>rank_eq_of_certificates</code> adıyla formel olarak da kanıtlandı.",
@@ -1080,6 +1091,8 @@ var setLang, toggleLang;
       demo_yan: "To see the checker at work, try the same receipt intact and tampered:",
       dogru: "Intact", bozuk: "Tampered", bozuk_not: "Each click changes a different number in the receipt.",
       guven_tag: "// WHY TRUST IT", guven_baslik: "Why you can trust the answer",
+      kornokta_tag: "// NEW MODULE", kornokta_baslik: "Blind-Spot Auditor", kornokta_dugme: "Open the auditor",
+      kornokta_p: "The same exact receipt, now for sensor and ray layouts: which part of a field an AI builds from sparse measurements rests on the measurements, and which part lies along directions they miss. Cell by cell, with proof in both directions.",
       g1_b: "Computed in your browser", g1_p: "Your table stays on your computer. All arithmetic is done on this page with exact fractions; nothing is rounded.",
       g2_b: "Anyone can check the receipt", g2_p: "The checker verifies a few multiplications in the receipt; it does not need to recompute the rank. If the receipt's claim is wrong, the check fails.",
       g3_b: "The rule itself is proven", g3_p: "The checked conditions come from the rank–nullity theorem of linear algebra: when they hold, the visible and blind dimensions are exact. The same rule is also proven formally in Lean 4 as <code>rank_eq_of_certificates</code>.",

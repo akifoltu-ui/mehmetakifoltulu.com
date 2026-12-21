@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blind-Spot Auditor: which part of an AI-drawn map rests on real measurements? | Mehmet Akif Oltulu</title>
+<meta name="description" content="Place thermometers or rays and see, point by point, which part of an AI-drawn map rests on the measurements and which part is a guess. Exact fractions and a proof file anyone can check in the browser.">
+<meta name="theme-color" content="#010409">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/pcat-test/kor-nokta/">
+<meta property="og:title" content="Blind-Spot Auditor: which part of an AI-drawn map rests on real measurements?">
+<meta property="og:description" content="Point by point: which part of an AI-drawn map your measurements fix, and which part is a guess. Computed in your browser with exact fractions.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/pcat-test/kor-nokta/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.mehmetakifoltulu.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blind-Spot Auditor: which part of an AI-drawn map rests on real measurements?">
+<meta name="twitter:description" content="Point by point: which part of an AI-drawn map your measurements fix, and which part is a guess.">
+<meta name="twitter:image" content="https://www.mehmetakifoltulu.com/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Blind-Spot Auditor","url":"https://www.mehmetakifoltulu.com/pcat-test/kor-nokta/","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in the browser)","isAccessibleForFree":true,"inLanguage":["en","tr"],"author":{"@type":"Person","name":"Mehmet Akif Oltulu","url":"https://www.mehmetakifoltulu.com/","sameAs":["https://orcid.org/0009-0003-0928-0854"]}}
+</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#04060a; --d2:#070b12; --d3:#0a0f18;
+  --nc:#bcd6f0; --np:#8ba7c6; --ng:#a2c9b7; --ny:#d9caa9;
+  --tx:#c4d0de; --dim:#5d7894; --bas:#e8f0fa; --tx2:#8ea6be; --tx3:#7f97b0;
+  --line:rgba(162,196,226,.13); --line2:rgba(162,196,226,.26);
+  --a1:#2a5a8f; --a2:#3f7fc4; --a3:#78b0ee;
+  --e1:#875612; --e2:#b07a2a; --e3:#e3ab57;
+  --sifir:#121822;
+  --iyi:#0aac23; --uyari:#fbb315; --kritik:#dc3c3d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(188,214,240,.22);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button{font:inherit;color:inherit}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 70% 0%,rgba(188,214,240,.06),transparent 60%)}
+
+/* ── site kabuğu: ana sayfa ve PCAT testiyle aynı ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(4,6,10,.62);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#e8f0fa;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover,.nav-link[aria-current="page"]{color:#e8f0fa}
+.lang-switcher{position:relative}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#e8f0fa;border-color:var(--line2)}
+.lang-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:148px;background:rgba(7,11,18,.96);backdrop-filter:blur(14px);border:1px solid var(--line);display:none}
+.lang-dropdown.open{display:block}
+.lang-dropdown a{display:block;padding:11px 15px;font-size:.78rem;color:var(--tx);text-decoration:none;cursor:pointer;transition:background .3s}
+.lang-dropdown a:hover,.lang-dropdown a.active{background:rgba(162,196,226,.07)}
+section{position:relative;z-index:3;max-width:1140px;margin:0 auto;padding:clamp(64px,10vh,110px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.2;letter-spacing:.01em;color:#eef4fc;margin-bottom:14px}
+.section-sub{font-size:clamp(.88rem,2vw,1rem);color:#8296ac;max-width:70ch;margin-bottom:clamp(28px,4vh,44px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1140px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;padding:14px 26px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1)}
+.btn-primary{color:#05080d;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:#fff;border-color:#fff}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(162,196,226,.02)}
+.btn-secondary:hover{color:#fff;border-color:rgba(190,220,250,.55);background:rgba(162,196,226,.07)}
+.btn-kucuk{padding:10px 16px;letter-spacing:.22em}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#dce7f3;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem;border-bottom:1px solid transparent;transition:border-color .35s,color .35s}
+.iletisim a:hover{color:#fff;border-bottom-color:var(--nc)}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:480px){nav .nav-link:not([aria-current]){display:none}}
+@media (max-width:559px){nav .nav-link.nav-destek{display:none}}
+
+/* ── giriş ── */
+.giris{position:relative;z-index:3;max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(108px,15vh,150px) clamp(18px,5vw,40px) clamp(40px,6vh,70px)}
+@media (max-width:860px){.giris{grid-template-columns:1fr}}
+h1.baslik{font-weight:300;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;letter-spacing:-.012em;color:#eef4fc;margin:0 0 .5em}
+.on{font-size:1.04rem;max-width:36em;margin:0 0 1.4em}
+.adimlar{list-style:none;margin:0 0 2em;padding:0;counter-reset:a;display:grid;gap:.8em}
+.adimlar li{counter-increment:a;display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;color:var(--tx2)}
+.adimlar li::before{content:counter(a);font-family:var(--mono);color:var(--nc);border:1px solid var(--line2);width:1.65em;height:1.65em;display:inline-grid;place-items:center;font-size:.78rem}
+.adimlar b{font-weight:500;color:var(--tx)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+.sahne{margin:0}
+.sahne svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.sahne figcaption{color:var(--tx2);font-size:.95rem;margin-top:14px;max-width:34em}
+.tek-sahne{margin:22px 0 0;padding:14px 16px;border-left:2px solid var(--line2);color:var(--tx2);font-size:.95rem;max-width:38em}
+
+/* ── araç ── */
+.sekmeler{display:flex;flex-wrap:wrap;gap:6px 28px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.sekmeler button{background:transparent;border:0;color:var(--dim);font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;padding:.9em 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sekmeler button[aria-selected="true"]{color:#e8f0fa;border-bottom-color:var(--nc)}
+.kontrol{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:10px}
+.kontrol .grup-ad{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.secenek{display:flex;flex-wrap:wrap;gap:8px}
+.secenek button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;padding:.55em .9em;cursor:pointer}
+.secenek button[aria-pressed="true"]{border-color:var(--nc);color:#e8f0fa;background:rgba(162,196,226,.07)}
+.kutu{display:inline-flex;align-items:center;gap:8px;color:var(--tx2);font-size:.92rem;cursor:pointer}
+.kutu input{width:16px;height:16px;accent-color:var(--nc)}
+.ipucu-yazi{color:var(--tx3);font-size:.88rem;margin:0 0 18px;max-width:72ch}
+label.etiket{display:block;color:var(--tx);margin:14px 0 6px}
+textarea{width:100%;min-height:120px;resize:vertical;background:rgba(7,11,18,.8);color:var(--tx);border:1px solid var(--line2);border-radius:0;padding:12px 14px;font:300 .86rem/1.55 var(--mono)}
+textarea:focus,input[type=text]:focus{border-color:var(--nc);outline:none}
+input[type=text]{background:rgba(7,11,18,.8);color:var(--tx);border:1px solid var(--line2);padding:8px 10px;font:300 .86rem var(--mono);width:9em}
+.alan-ipucu{margin:6px 0 0;color:var(--tx3);font-size:.84rem;line-height:1.5}
+.iki-sutun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media (max-width:760px){.iki-sutun{grid-template-columns:1fr}}
+.dosya-dugme:focus-within{outline:2px solid var(--nc);outline-offset:3px}
+
+/* ── sonuç ── */
+#sonuc{margin-top:28px}
+.durum{color:var(--tx2);font-size:.95rem;min-height:1.6em}
+.karar{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.karar svg.ikon{width:40px;height:40px;display:block}
+.karar h3{margin:0;font-weight:300;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;color:var(--bas)}
+.karar p{margin:2px 0 0;color:var(--tx2)}
+.serit{grid-column:1/-1;margin-top:12px}
+.serit-iz{display:flex;gap:2px;height:10px}
+.serit-iz i{border-radius:2px}
+.sayilar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.sayilar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sayilar div{padding:12px 16px 14px 0}
+.sayilar div+div{padding-left:16px;border-left:1px solid var(--line)}
+@media (max-width:760px){.sayilar div:nth-child(3){border-left:0;padding-left:0}}
+.sayilar span{display:block;color:var(--tx3);font-size:.84rem}
+.sayilar b{display:block;font-weight:400;font-size:1.6rem;line-height:1.25;color:var(--bas);font-variant-numeric:tabular-nums}
+.haritalar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px);padding:26px 0;border-bottom:1px solid var(--line)}
+@media (max-width:980px){.haritalar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.haritalar{grid-template-columns:1fr}}
+.harita h4{margin:0 0 .2em;font-weight:500;font-size:1rem;color:var(--bas)}
+.harita p.aciklama{margin:0 0 12px;color:var(--tx2);font-size:.88rem;min-height:3.2em}
+.harita svg{display:block;width:100%;max-width:340px;height:auto}
+.harita svg rect.hucre{cursor:pointer}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.82rem;color:var(--tx3);align-items:center}
+.lejant i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.lejant .olcek{display:inline-flex;align-items:center;gap:6px}
+.lejant .olcek b{display:inline-block;width:90px;height:10px;border-radius:2px}
+.kontrol-alt{margin-top:10px}
+.detay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.detay{grid-template-columns:1fr}}
+.detay h4{margin:0 0 .3em;font-weight:500;font-size:1rem;color:var(--bas)}
+.detay p{color:var(--tx2);font-size:.93rem;margin:0 0 10px;max-width:46em}
+.formul{font-family:var(--mono);font-size:.82rem;color:var(--bas);word-break:break-word;background:rgba(7,11,18,.8);border:1px solid var(--line);padding:10px 12px;margin:6px 0 10px}
+.mini svg{display:block;width:100%;max-width:220px;height:auto}
+.etiket-sinif{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.denetim{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.denetim li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.9rem}
+.denetim li svg{width:18px;height:18px;margin-top:3px}
+.denetim li small{display:block;color:var(--tx3);font-size:.8rem;word-break:break-word}
+.makbuz-alani{padding:26px 0}
+.makbuz-alani p{color:var(--tx3);font-size:.86rem;margin:10px 0 0;max-width:70ch}
+details.teknik>summary{cursor:pointer;color:var(--tx3);font-size:.86rem;margin:4px 0 8px;width:fit-content}
+details.teknik>summary:hover{color:var(--bas)}
+details.makbuz-alani>summary{font-weight:500;color:var(--bas);font-size:1rem;margin:0}
+.renk-anlam{list-style:none;margin:0;padding:16px 0;display:grid;gap:7px;border-bottom:1px solid var(--line)}
+.renk-anlam li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;color:var(--tx2);font-size:.93rem}
+.renk-anlam li i{display:block;width:13px;height:13px;border-radius:2px;margin-top:5px}
+.renk-anlam b{font-weight:500;color:var(--bas)}
+.plan{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.plan h4{margin:0;font-weight:500;font-size:1rem;color:var(--bas)}
+.plan p{margin:0;color:var(--tx2);font-size:.93rem;max-width:70ch}
+.plan b{font-weight:500;color:var(--bas)}
+.plan .egri{font-family:var(--mono);font-size:.8rem;color:var(--tx3);word-break:break-word}
+.plan .dugmeler{margin-top:4px}
+.dosya-alan{margin:6px 0 12px}
+.uyari-kutu{border:1px solid var(--line2);padding:14px 16px;color:var(--tx);font-size:.95rem;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.uyari-kutu svg{flex:none;margin-top:4px}
+
+/* ── güven, kapsam ve destek ── */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc div{border-top:1px solid var(--line2);padding-top:14px}
+.uc h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.uc p{margin:0;color:var(--tx2);font-size:.95rem}
+.kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:70ch;font-size:.95rem}
+.destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(10,15,24,.46);padding:clamp(22px,3vw,34px)}
+@media (max-width:760px){.destek{grid-template-columns:1fr}}
+.destek p{color:var(--tx2);max-width:52ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="/#record" class="nav-link" data-i18n="nav_record">RECORD</a>
+    <a href="/#sekiller" class="nav-link" data-i18n="nav_sekiller">FIGURES</a>
+    <a href="/#code" class="nav-link" data-i18n="nav_code">CODE</a>
+    <a href="/pcat-test/" class="nav-link" aria-current="page" data-i18n="nav_test">TEST</a>
+    <a href="#destek" class="nav-link nav-destek" data-i18n="nav_destek">SUPPORT</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn" type="button">&#127760; EN</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <a onclick="setLang('en')">&#127482;&#127480; English</a>
+        <a onclick="setLang('tr')">&#127481;&#127479; T&uuml;rk&ccedil;e</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="giris">
+  <div>
+    <span class="section-tag" data-i18n="etiket">// BLIND-SPOT AUDITOR</span>
+    <h1 class="baslik" data-i18n="baslik">Which part of an AI-drawn map rests on real measurements?</h1>
+    <p class="on" data-i18n="on"></p>
+    <ol class="adimlar">
+      <li><span data-i18n="adim1"></span></li>
+      <li><span data-i18n="adim2"></span></li>
+      <li><span data-i18n="adim3"></span></li>
+    </ol>
+    <div class="dugmeler">
+      <a class="btn btn-primary" href="#dene" data-i18n="cta">Try the auditor</a>
+      <a class="btn btn-secondary" href="/pcat-test/" data-i18n="cta_pcat">PCAT free test</a>
+    </div>
+  </div>
+  <figure class="sahne">
+    <svg id="giris-harita" viewBox="0 0 344 344" role="img" aria-labelledby="giris-baslik"><title id="giris-baslik" data-i18n="giris_svg"></title></svg>
+    <figcaption id="giris-yazi"></figcaption>
+  </figure>
+</div>
+
+<div class="divider"></div>
+
+<section id="dene" aria-labelledby="dene-baslik">
+  <span class="section-tag" data-i18n="dene_tag">// TRY IT</span>
+  <h2 class="section-title" id="dene-baslik" data-i18n="dene_baslik">Audit a measurement layout</h2>
+  <p class="section-sub" data-i18n="dene_giris"></p>
+  <div class="sekmeler" role="tablist" id="sekmeler">
+    <button type="button" role="tab" id="t-isi" aria-controls="p-isi" aria-selected="true" data-i18n="sekme_isi">Heat plate</button>
+    <button type="button" role="tab" id="t-isin" aria-controls="p-isin" aria-selected="false" tabindex="-1" data-i18n="sekme_isin">Ray sums</button>
+    <button type="button" role="tab" id="t-kendi" aria-controls="p-kendi" aria-selected="false" tabindex="-1" data-i18n="sekme_kendi">Your own table</button>
+    <button type="button" role="tab" id="t-makbuz" aria-controls="p-makbuz" aria-selected="false" tabindex="-1" data-i18n="sekme_makbuz">Check a receipt</button>
+  </div>
+
+  <div id="p-isi" role="tabpanel" aria-labelledby="t-isi">
+    <p class="ipucu-yazi" data-i18n="isi_ipucu"></p>
+    <div class="kontrol">
+      <span class="grup-ad" data-i18n="hazir">Ready layouts</span>
+      <div class="secenek" id="isi-hazir">
+        <button type="button" data-hazir="ust2" data-i18n="h_ust2">Top two rows</button>
+        <button type="button" data-hazir="kenar" data-i18n="h_kenar">Whole edge</button>
+        <button type="button" data-hazir="ustsol" data-i18n="h_ustsol">Top and left edge</button>
+        <button type="button" data-hazir="dagin" data-i18n="h_dagin">Six scattered</button>
+        <button type="button" data-hazir="bos" data-i18n="h_bos">Empty plate</button>
+      </div>
+    </div>
+    <div class="kontrol"><label class="kutu"><input type="checkbox" id="fizik" checked> <span data-i18n="fizik_kutu">Heat equation (steady state) at every interior point</span></label></div>
+  </div>
+
+  <div id="p-isin" role="tabpanel" aria-labelledby="t-isin" hidden>
+    <p class="ipucu-yazi" data-i18n="isin_ipucu"></p>
+    <div class="kontrol">
+      <span class="grup-ad" data-i18n="yonler">Directions</span>
+      <div class="secenek" id="isin-yon">
+        <button type="button" data-yon="yatay" data-i18n="y_yatay">Rows</button>
+        <button type="button" data-yon="dikey" data-i18n="y_dikey">Columns</button>
+        <button type="button" data-yon="kosegen" data-i18n="y_kosegen">Diagonals ↘</button>
+        <button type="button" data-yon="ters" data-i18n="y_ters">Diagonals ↙</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-kendi" role="tabpanel" aria-labelledby="t-kendi" hidden>
+    <p class="ipucu-yazi" data-i18n="kendi_ipucu"></p>
+    <div class="iki-sutun">
+      <div>
+        <label class="etiket" for="k-olcum" data-i18n="k_olcum">Measurement rows</label>
+        <textarea id="k-olcum" spellcheck="false" aria-describedby="k-olcum-ipucu"></textarea>
+        <label class="btn btn-secondary btn-kucuk dosya-dugme dosya-alan"><span data-i18n="dosya_dugme">Load from file</span><input type="file" class="gizli" data-hedef="k-olcum" accept=".csv,.tsv,.txt,text/plain"></label>
+        <p class="alan-ipucu" id="k-olcum-ipucu" data-i18n="k_olcum_ipucu"></p>
+        <label class="etiket" for="k-kisit" data-i18n="k_kisit">Equation rows (optional, each = 0)</label>
+        <textarea id="k-kisit" spellcheck="false" style="min-height:80px"></textarea>
+        <label class="btn btn-secondary btn-kucuk dosya-dugme dosya-alan"><span data-i18n="dosya_dugme">Load from file</span><input type="file" class="gizli" data-hedef="k-kisit" accept=".csv,.tsv,.txt,text/plain"></label>
+      </div>
+      <div>
+        <label class="etiket" for="k-x" data-i18n="k_x">Reconstruction x (optional)</label>
+        <textarea id="k-x" spellcheck="false" style="min-height:80px"></textarea>
+        <label class="btn btn-secondary btn-kucuk dosya-dugme dosya-alan"><span data-i18n="dosya_dugme">Load from file</span><input type="file" class="gizli" data-hedef="k-x" accept=".csv,.tsv,.txt,text/plain"></label>
+        <label class="etiket" for="k-y" data-i18n="k_y">Measured values y (optional)</label>
+        <textarea id="k-y" spellcheck="false" style="min-height:60px"></textarea>
+        <label class="btn btn-secondary btn-kucuk dosya-dugme dosya-alan"><span data-i18n="dosya_dugme">Load from file</span><input type="file" class="gizli" data-hedef="k-y" accept=".csv,.tsv,.txt,text/plain"></label>
+        <label class="etiket" for="k-boyut" data-i18n="k_boyut">Grid size for the maps (optional)</label>
+        <input type="text" id="k-boyut" placeholder="3x3" autocomplete="off">
+      </div>
+    </div>
+    <div class="dugmeler" style="margin-top:16px">
+      <button type="button" class="btn btn-primary" id="k-calistir" data-i18n="calistir">Run the audit</button>
+      <button type="button" class="btn btn-secondary btn-kucuk" id="k-ornek" data-i18n="k_ornek_dugme">Fill an example</button>
+    </div>
+  </div>
+
+  <div id="p-makbuz" role="tabpanel" aria-labelledby="t-makbuz" hidden>
+    <p class="ipucu-yazi" data-i18n="makbuz_ipucu"></p>
+    <label class="etiket" for="m-metin" data-i18n="makbuz_etiket">Receipt (JSON)</label>
+    <textarea id="m-metin" spellcheck="false"></textarea>
+    <div class="dugmeler" style="margin-top:10px;align-items:center">
+      <label class="btn btn-secondary btn-kucuk dosya-dugme"><span data-i18n="dosya_dugme">Load from file</span><input type="file" id="m-dosya" class="gizli" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-primary" id="m-denetle" data-i18n="denetle">Check the receipt</button>
+    </div>
+  </div>
+
+  <div id="sonuc" aria-live="polite"></div>
+</section>
+
+<div class="divider"></div>
+
+<section aria-labelledby="guven-baslik">
+  <span class="section-tag" data-i18n="guven_tag">// HOW IT WORKS</span>
+  <h2 class="section-title" id="guven-baslik" data-i18n="guven_baslik">Why you can trust the map</h2>
+  <div class="uc">
+    <div><h3 data-i18n="g1_b"></h3><p data-i18n="g1_p"></p></div>
+    <div><h3 data-i18n="g2_b"></h3><p data-i18n="g2_p"></p></div>
+    <div><h3 data-i18n="g3_b"></h3><p data-i18n="g3_p"></p></div>
+  </div>
+  <p class="kapsam" data-i18n="kapsam"></p>
+</section>
+
+<div class="divider"></div>
+
+<section id="destek" aria-labelledby="destek-baslik">
+  <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
+  <div class="destek">
+    <div>
+      <h2 class="section-title" id="destek-baslik" data-i18n="destek_baslik">This auditor is free</h2>
+      <p data-i18n="destek_p"></p>
+    </div>
+    <div class="dugmeler">
+      <a class="btn btn-primary" id="destek-eposta" href="#" rel="nofollow" data-i18n="destek_dugme">Write to support</a>
+      <a class="btn btn-secondary" id="destek-sponsor" href="#" hidden>GitHub Sponsors</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
+  <p class="surum" data-i18n="surum">Blind-Spot Auditor, version 1 &middot; receipt format kor_nokta_makbuz_v1</p>
+</footer>
+
+<p class="gizli" id="duyuru" aria-live="polite"></p>
+
+<script>
+/* pcat_makbuz_v1.js — PCAT ücretsiz test: makbuz (sertifika) ÜRETİCİ + DENETLEYİCİ, tek dosya.
+ *
+ * Üretici  : PCATMakbuz.uret(ad, A) → makbuz (Python pcat_sertifika_v1.py ile aynı biçim ve aynı sayılar).
+ * Denetleyici (üreticiden bağımsız yol, yalnız çarpım):
+ *
+ * Tarayıcıda ve Node'da bağımlılıksız çalışır; yalnız BigInt kesirleriyle çarpım yapar, rank HESAPLAMAZ.
+ * Denetlenen şartlar, Lean'de kanıtlı `PCATFreeTest.rank_eq_of_certificates` teoreminin varsayımlarıdır:
+ *   (1) L · A[satırlar, sütunlar] = I_r        → rank ≥ r
+ *   (2) A · K = 0                              → K'nin sütunları kör yön
+ *   (3) K[kör_satırlar] = I_k                  → bu k kör yön bağımsız → kör boyut ≥ k
+ *   (4) r + k = n                              → rank = r ve kör boyut = k, ikisi de TAM
+ *   (5, fizik) satır ölçekleri w ile her satır rank-1 izdüşümcü (E² = E, ayarda ΣE = I, dik),
+ *       Gp·(AphysᵀAphys) = I, N·MSE_HS = (S/d)·tr(Gp·Gμ), c ≥ maxᵢ Σⱼ |(Gp·Aphysᵀ)ᵢⱼ|
+ * Tarayıcı:  PCATKontrol.dogrula(sertifika, kullaniciTablosu?) → { gecti, kontroller }
+ * Node:      node pcat_kontrol_v1.js sertifika.json [--negatif]
+ */
+(function (kok) {
+  "use strict";
+  const SURUM = "pcat_makbuz_v1";
+
+  // ---------- BigInt kesir ----------
+  function ebob(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { [a, b] = [b, a % b]; } return a; }
+  function K(p, q) {
+    if (q === 0n) throw new Error("payda sıfır");
+    if (q < 0n) { p = -p; q = -q; }
+    const g = ebob(p, q) || 1n;
+    return { p: p / g, q: q / g };
+  }
+  const SIFIR = K(0n, 1n), BIR = K(1n, 1n);
+  function oku(x) {
+    if (typeof x === "number") {
+      if (!Number.isInteger(x)) throw new Error("ondalıklı sayı kabul edilmez: " + x);
+      return K(BigInt(x), 1n);
+    }
+    const s = String(x).trim();
+    const m = /^(-?\d+)(?:\/(\d+))?$/.exec(s);
+    if (!m) throw new Error("kesir değil: " + s);
+    return K(BigInt(m[1]), m[2] ? BigInt(m[2]) : 1n);
+  }
+  const top = (a, b) => K(a.p * b.q + b.p * a.q, a.q * b.q);
+  const crp = (a, b) => K(a.p * b.p, a.q * b.q);
+  const esit = (a, b) => a.p === b.p && a.q === b.q;
+  const mutlak = (a) => K(a.p < 0n ? -a.p : a.p, a.q);
+  const kucukEsit = (a, b) => a.p * b.q <= b.p * a.q;
+  const yaz = (a) => (a.q === 1n ? a.p.toString() : a.p + "/" + a.q);
+
+  function tablo(M, ad) {
+    if (!Array.isArray(M)) throw new Error(ad + " tablo değil");
+    return M.map((r) => { if (!Array.isArray(r)) throw new Error(ad + " satırı dizi değil"); return r.map(oku); });
+  }
+  function carp(A, B, iSay, jSay, kSay) {
+    const C = [];
+    for (let i = 0; i < iSay; i++) {
+      const r = [];
+      for (let j = 0; j < jSay; j++) {
+        let s = SIFIR;
+        for (let k = 0; k < kSay; k++) s = top(s, crp(A[i][k], B[k][j]));
+        r.push(s);
+      }
+      C.push(r);
+    }
+    return C;
+  }
+  function birimMi(M, n) {
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!esit(M[i][j], i === j ? BIR : SIFIR)) return [i, j];
+    return null;
+  }
+
+
+  // ---------- karmaşık kesir (Gauss rasyoneli) ve genelleştirilmiş Gell-Mann tabanı ----------
+  const bol = (a, b) => K(a.p * b.q, a.q * b.p);
+  const cS = (re, im) => ({ re, im: im || SIFIR });
+  const cTopS = (x, y) => cS(top(x.re, y.re), top(x.im, y.im));
+  const cCrpS = (x, y) => cS(top(crp(x.re, y.re), crp(K(-1n, 1n), crp(x.im, y.im))), top(crp(x.re, y.im), crp(x.im, y.re)));
+  const cEsitS = (x, y) => esit(x.re, y.re) && esit(x.im, y.im);
+  const cKosegen = (d, q) => Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => cS(i === j ? q : SIFIR)));
+  const cTop = (X, Y) => X.map((r, i) => r.map((x, j) => cTopS(x, Y[i][j])));
+  const cCarp = (X, Y) => X.map((r, i) => Y[0].map((_, j) => r.reduce((s, x, k) => cTopS(s, cCrpS(x, Y[k][j])), cS(SIFIR))));
+  const cOlcek = (X, q) => X.map((r) => r.map((x) => cS(crp(x.re, q), crp(x.im, q))));
+  const cEsit = (X, Y) => X.every((r, i) => r.every((x, j) => cEsitS(x, Y[i][j])));
+  const cIz = (X) => X.reduce((s, r, i) => cTopS(s, r[i]), cS(SIFIR));
+  function ggm(d) {
+    const out = [];
+    for (let j = 0; j < d; j++) for (let k = j + 1; k < d; k++) {
+      const Sm = cKosegen(d, SIFIR), Am = cKosegen(d, SIFIR);
+      Sm[j][k] = cS(BIR); Sm[k][j] = cS(BIR);
+      Am[j][k] = cS(SIFIR, K(-1n, 1n)); Am[k][j] = cS(SIFIR, BIR);
+      out.push(Sm, Am);
+    }
+    for (let t = 1; t < d; t++) {
+      const D = cKosegen(d, SIFIR);
+      for (let i = 0; i < t; i++) D[i][i] = cS(BIR);
+      D[t][t] = cS(K(BigInt(-t), 1n));
+      out.push(D);
+    }
+    return out;
+  }
+
+  // ---------- küçük SHA-256 (kanonik tablo özeti için, eşzamanlı) ----------
+  function sha256(str) {
+    const b = new TextEncoder().encode(str);
+    const Kc = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const l = b.length, nb = Math.ceil((l + 9) / 64) * 64, m = new Uint8Array(nb);
+    m.set(b); m[l] = 0x80;
+    const bits = l * 8; for (let i = 0; i < 8; i++) m[nb - 1 - i] = Math.floor(bits / 2 ** (8 * i)) & 0xff;
+    const W = new Uint32Array(64), ro = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let o = 0; o < nb; o += 64) {
+      for (let i = 0; i < 16; i++) W[i] = (m[o + 4 * i] << 24) | (m[o + 4 * i + 1] << 16) | (m[o + 4 * i + 2] << 8) | m[o + 4 * i + 3];
+      for (let i = 16; i < 64; i++) {
+        const s0 = ro(W[i - 15], 7) ^ ro(W[i - 15], 18) ^ (W[i - 15] >>> 3), s1 = ro(W[i - 2], 17) ^ ro(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, bb, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (ro(e, 6) ^ ro(e, 11) ^ ro(e, 25)) + ((e & f) ^ (~e & g)) + Kc[i] + W[i]) >>> 0;
+        const t2 = ((ro(a, 2) ^ ro(a, 13) ^ ro(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = bb; bb = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] += a; H[1] += bb; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
+  }
+  const kanonik = (A) => A.map((r) => r.map(yaz).join(",")).join(";");
+
+
+  // ---------- ÜRETİCİ (kesin kesirli eleme; denetleyici bu kodu kullanmaz) ----------
+  const fark = (a, b) => K(a.p * b.q - b.p * a.q, a.q * b.q);
+  function rref(M) {
+    const R = M.map((r) => r.slice()), m = R.length, n = m ? R[0].length : 0, piv = [];
+    let sat = 0;
+    for (let c = 0; c < n && sat < m; c++) {
+      let p = -1; for (let i = sat; i < m; i++) if (R[i][c].p !== 0n) { p = i; break; }
+      if (p < 0) continue;
+      [R[sat], R[p]] = [R[p], R[sat]];
+      const b = R[sat][c]; R[sat] = R[sat].map((x) => bol(x, b));
+      for (let i = 0; i < m; i++) if (i !== sat && R[i][c].p !== 0n) { const f = R[i][c]; R[i] = R[i].map((x, j) => fark(x, crp(f, R[sat][j]))); }
+      piv.push(c); sat++;
+    }
+    return { R, piv };
+  }
+  function tersi(B) {
+    const k = B.length, M = B.map((r, i) => r.concat(Array.from({ length: k }, (_, j) => (i === j ? BIR : SIFIR))));
+    const { R, piv } = rref(M);
+    for (let i = 0; i < k; i++) if (piv[i] !== i) throw new Error("minör tekil");
+    return R.slice(0, k).map((r) => r.slice(k));
+  }
+  const devrik = (M) => M[0].map((_, j) => M.map((r) => r[j]));
+  function karekok(q) {  // kesin rasyonel karekök ya da null
+    const kk = (x) => { if (x < 0n) return null; if (x < 2n) return x; let y = x, z = (y + 1n) / 2n; while (z < y) { y = z; z = (y + x / y) / 2n; } return y * y === x ? y : null; };
+    const a = kk(q.p), b = kk(q.q); return a === null || b === null ? null : K(a, b);
+  }
+  function uret(ad, Aham) {
+    const A = tablo(Aham, "A"), m = A.length, n = A[0].length;
+    if (!n || A.some((r) => r.length !== n)) throw new Error("A dikdörtgen değil");
+    const { R, piv } = rref(A), r = piv.length, k = n - r;
+    let satirlar = [], L = [];
+    if (r) {
+      const Ap = A.map((row) => piv.map((c) => row[c]));
+      satirlar = rref(devrik(Ap)).piv.slice(0, r);
+      L = tersi(satirlar.map((i) => piv.map((c) => A[i][c])));
+    }
+    const serbest = []; for (let c = 0; c < n; c++) if (!piv.includes(c)) serbest.push(c);
+    const Kc = Array.from({ length: n }, () => Array.from({ length: k }, () => SIFIR));
+    serbest.forEach((f, t) => { Kc[f][t] = BIR; piv.forEach((p, i) => { Kc[p][t] = K(-R[i][f].p, R[i][f].q); }); });
+    const s = {
+      surum: "pcat_sertifika_v1", ad, m, n, rank: r, kor_boyut: k, karar: k === 0 ? "COMPLETE" : "INSUFFICIENT",
+      A_sha256: sha256(kanonik(A)), A: A.map((row) => row.map(yaz)), satirlar, sutunlar: piv,
+      L: L.map((row) => row.map(yaz)), cekirdek: Kc.map((row) => row.map(yaz)), cekirdek_satirlar: serbest,
+    };
+    if (k === 0) s.fizik = fizikKur(A, n);
+    return s;
+  }
+  function fizikKur(A, n) {
+    const m = A.length, d = Math.round(Math.sqrt(n + 1));
+    if (d * d !== n + 1) return { uygulanamaz: `n = ${n}, d² − 1 biçiminde değil` };
+    if (m % d) return { uygulanamaz: `satır sayısı ${m}, ayar başına ${d} sonuçla bölünmüyor` };
+    const mu = ggm(d), t = mu.map((M) => cIz(cCarp(M, M)).re), w = [], E = [];
+    for (const row of A) {
+      let s2 = SIFIR; row.forEach((x, j) => { s2 = top(s2, bol(crp(x, x), t[j])); });
+      s2 = crp(s2, K(BigInt(d), BigInt(d - 1)));
+      const sk = karekok(s2);
+      if (!sk || sk.p === 0n) return { uygulanamaz: "satır ölçeği rasyonel değil — izdüşümcü varsayımı tutmuyor" };
+      w.push(K(sk.q, sk.p));
+      let X = cKosegen(d, K(1n, BigInt(d)));
+      row.forEach((x, j) => { if (x.p !== 0n) X = cTop(X, cOlcek(mu[j], bol(bol(x, sk), t[j]))); });
+      E.push(X);
+    }
+    const S = m / d, ayar = Array.from({ length: S }, (_, a) => Array.from({ length: d }, (_, i) => a * d + i));
+    const kontrol = {
+      E2_E: E.every((X) => cEsit(cCarp(X, X), X)),
+      toplam_I: ayar.every((a) => cEsit(a.reduce((T, i) => cTop(T, E[i]), cKosegen(d, SIFIR)), cKosegen(d, BIR))),
+      dik: ayar.every((a) => a.every((i) => a.every((j) => i === j || cEsit(cCarp(E[i], E[j]), cKosegen(d, SIFIR))))),
+    };
+    if (!kontrol.E2_E || !kontrol.toplam_I || !kontrol.dik) return { uygulanamaz: "izdüşümcü denetimi düştü", kontrol };
+    const Ap = A.map((row, i) => row.map((x) => crp(x, w[i]))), At = devrik(Ap);
+    const AtA = carp(At, Ap, n, n, m), Gp = tersi(AtA), P = carp(Gp, At, n, m, n);
+    let izG = SIFIR; for (let j = 0; j < n; j++) izG = top(izG, crp(Gp[j][j], t[j]));
+    const nmse = crp(K(BigInt(S), BigInt(d)), izG);
+    let c = SIFIR; for (const row of P) { let tt = SIFIR; for (const x of row) tt = top(tt, mutlak(x)); if (kucukEsit(c, tt)) c = tt; }
+    let dolanik = null;
+    if (d === 4) dolanik = ayar.map((a) => a.filter((i) => {
+      const X = E[i], rA = [0, 1].map((p) => [0, 1].map((q) => cTopS(X[2 * p][2 * q], X[2 * p + 1][2 * q + 1])));
+      return !esit(cIz(cCarp(rA, rA)).re, BIR);
+    }).length);
+    const olcAyar = ayar.map((a) => { const v = a.map((i) => yaz(K(w[i].q, w[i].p))); return v.every((x) => x === v[0]) ? v[0] : v; });
+    const mud = []; for (let j = 0; j < d; j++) for (let kk = j + 1; kk < d; kk++) mud.push(`S${j}${kk}`, `A${j}${kk}`);
+    for (let tt = 1; tt < d; tt++) mud.push(`D${tt}`);
+    return {
+      Aphys: Ap.map((row) => row.map(yaz)), AtA: AtA.map((row) => row.map(yaz)), P: P.map((row) => row.map(yaz)),
+      izdusumcu_re: E.map((X) => X.map((row) => row.map((x) => yaz(x.re)))), izdusumcu_im: E.map((X) => X.map((row) => row.map((x) => yaz(x.im)))),
+      taban: `genellestirilmis Gell-Mann (d=${d}): ` + mud.join(", "), d, ayar_sayisi: S, kontrol,
+      ayar_olcekleri: olcAyar, dolanik_izdusumcu_sayisi_ayar_basina: dolanik, w: w.map(yaz),
+      Gmu_kosegen: t.map(yaz), Gp: Gp.map((row) => row.map(yaz)), nmse: yaz(nmse), c: yaz(c),
+      aciklama: "Aphys = diag(w)·A satırları olasılık türevleridir (her satır bir rank-1 izdüşümcüden, her ayarda toplam I). nmse = N·E‖ρ̂−ρ‖²_HS: en karışık durumda, toplam N ölçüm ayarlara eşit bölünmüş, Cramér–Rao sınırı = (S/d)·tr(Gp·Gμ). c: her olasılık hatası |e_k| ≤ ε ise her koordinat hatası ≤ c·ε.",
+    };
+  }
+
+
+  // ---------- Lean 4 dosyası üretimi (Python lean_uret ile bayt bayt aynı) ----------
+  function leanSayi(x) { const q = oku(x); return q.q === 1n ? `(${q.p} : ℚ)` : `(${q.p} / ${q.q} : ℚ)`; }
+  function leanTablo(M, sat, sut) {
+    if (sat === 0 || sut === 0) return "0";
+    return "!![\n    " + M.map((row) => row.map(leanSayi).join(", ")).join(";\n    ") + "\n  ]";
+  }
+  const leanVektor = (v) => "![" + v.join(", ") + "]";
+  function leanModulAdi(ad) {
+    const parca = Array.from(ad).map((ch) => (/[\p{L}\p{N}]/u.test(ch) ? ch : " ")).join("").split(/\s+/).filter(Boolean);
+    let s = parca.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
+    if (!s || !/\p{L}/u.test(s.charAt(0))) s = "M" + s;
+    return s;
+  }
+  function leanUret(s, adAlani = "PCATFreeTest", t = "decide +kernel") {
+    const mod = leanModulAdi(s.ad), { m, n, rank: r, kor_boyut: k } = s, o = [];
+    o.push(`import ${adAlani}.General\n`);
+    o.push(`/-!\n# ${s.ad} — üretilmiş sertifika (pcat_sertifika_v1)\n`);
+    o.push(`A: ${m} × ${n}, rank ${r}, kör boyut ${k}, karar ${s.karar}.`);
+    o.push(`A'nın kanonik SHA-256'sı: ${s.A_sha256}\n-/\n`);
+    o.push("open scoped Matrix\n");
+    o.push(`namespace ${adAlani}.${mod}\n`);
+    o.push(`/-- Ölçüm tablosu (${m} × ${n}). -/`);
+    o.push(`def A : Matrix (Fin ${m}) (Fin ${n}) ℚ := ${leanTablo(s.A, m, n)}\n`);
+    o.push(`def rows : Fin ${r} → Fin ${m} := ${leanVektor(s.satirlar)}`);
+    o.push(`def cols : Fin ${r} → Fin ${n} := ${leanVektor(s.sutunlar)}`);
+    o.push(`/-- ${r} × ${r} minörün kesin tersi. -/`);
+    o.push(`def L : Matrix (Fin ${r}) (Fin ${r}) ℚ := ${leanTablo(s.L, r, r)}\n`);
+    o.push(`/-- Kör yönlerin tabanı (${n} × ${k}); her sütun bir kör yön. -/`);
+    o.push(`def Kb : Matrix (Fin ${n}) (Fin ${k}) ℚ := ${leanTablo(s.cekirdek, n, k)}`);
+    o.push(`def krows : Fin ${k} → Fin ${n} := ${leanVektor(s.cekirdek_satirlar)}\n`);
+    o.push(`theorem minor_cert : L * A.submatrix rows cols = 1 := by ${t}`);
+    o.push(`theorem kernel_zero : A * Kb = 0 := by ${t}`);
+    o.push(`theorem kernel_cert : (1 : Matrix (Fin ${k}) (Fin ${k}) ℚ) * Kb.submatrix krows id = 1 := by ${t}\n`);
+    o.push(`/-- Kesin rank ve kesin kör boyut. -/`);
+    o.push(`theorem rank_exact : A.rank = ${r} ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = ${k} :=`);
+    o.push(`  rank_eq_of_certificates A (by norm_num) rows cols L minor_cert Kb krows 1 kernel_zero kernel_cert\n`);
+    o.push(`/-- Kör yönler tam olarak \`Kb\`'nin sütunlarının gerdiği alt uzay. -/`);
+    o.push(`theorem blind_eq : LinearMap.ker A.mulVecLin = LinearMap.range Kb.mulVecLin :=`);
+    o.push(`  ker_eq_range_of_certificates A (by norm_num) rows cols L minor_cert Kb krows 1 kernel_zero kernel_cert\n`);
+    o.push(`/-- Aynı sonuç reel sayılarda (fiziksel koordinatlar). -/`);
+    o.push(`theorem rank_exact_real : (A.map (Rat.castHom ℝ)).rank = ${r} ∧`);
+    o.push(`    Module.finrank ℝ (LinearMap.ker (A.map (Rat.castHom ℝ)).mulVecLin) = ${k} :=`);
+    o.push(`  rank_eq_of_certificates_map (Rat.castHom ℝ) A (by norm_num) rows cols L minor_cert Kb krows 1`);
+    o.push(`    kernel_zero kernel_cert\n`);
+    o.push(`theorem blind_eq_real : LinearMap.ker (A.map (Rat.castHom ℝ)).mulVecLin =`);
+    o.push(`    LinearMap.range (Kb.map (Rat.castHom ℝ)).mulVecLin :=`);
+    o.push(`  ker_eq_range_of_certificates_map (Rat.castHom ℝ) A (by norm_num) rows cols L minor_cert Kb krows 1`);
+    o.push(`    kernel_zero kernel_cert\n`);
+    if (k === 0) {
+      o.push("theorem injective : Function.Injective A.mulVecLin :=");
+      o.push("  (rank_eq_width_iff_injective A).mp rank_exact.1\n");
+      o.push("theorem injective_real : Function.Injective (A.map (Rat.castHom ℝ)).mulVecLin :=");
+      o.push("  (rank_eq_width_iff_injective _).mp rank_exact_real.1\n");
+    } else {
+      o.push("theorem not_injective : ¬ Function.Injective A.mulVecLin := fun h => by");
+      o.push("  have := (rank_eq_width_iff_injective A).mpr h");
+      o.push("  have := rank_exact.1");
+      o.push("  omega\n");
+      o.push("theorem not_injective_real : ¬ Function.Injective (A.map (Rat.castHom ℝ)).mulVecLin := fun h => by");
+      o.push("  have := (rank_eq_width_iff_injective _).mpr h");
+      o.push("  have := rank_exact_real.1");
+      o.push("  omega\n");
+    }
+    const fz = s.fizik || {};
+    if (fz.nmse !== undefined) {
+      const d = fz.d, S = fz.ayar_sayisi;
+      o.push("/-! ## Fiziksel birim: satırlar olasılık türevi (her satır bir rank-1 izdüşümcüden) -/\n");
+      o.push("/-- Satır ölçekleri: Aphys = diag(w) · A. -/");
+      o.push(`def w : Fin ${m} → ℚ := ![` + fz.w.map(leanSayi).join(", ") + "]");
+      o.push(`def Aphys : Matrix (Fin ${m}) (Fin ${n}) ℚ := ${leanTablo(fz.Aphys, m, n)}\n`);
+      o.push(`theorem Aphys_eq : Aphys = Matrix.diagonal w * A := by ${t}\n`);
+      o.push(`def AtA : Matrix (Fin ${n}) (Fin ${n}) ℚ := ${leanTablo(fz.AtA, n, n)}\n`);
+      o.push(`theorem AtA_eq : Aphysᵀ * Aphys = AtA := by ${t}\n`);
+      o.push("/-- En küçük kareler: Gp = (AphysᵀAphys)⁻¹. -/");
+      o.push(`def Gp : Matrix (Fin ${n}) (Fin ${n}) ℚ := ${leanTablo(fz.Gp, n, n)}\n`);
+      o.push(`theorem gram_cert' : Gp * AtA = 1 := by ${t}\n`);
+      o.push("theorem gram_cert : Gp * (Aphysᵀ * Aphys) = 1 := by rw [AtA_eq]; exact gram_cert'\n");
+      o.push(`def Pm : Matrix (Fin ${n}) (Fin ${m}) ℚ := ${leanTablo(fz.P, n, m)}\n`);
+      o.push(`theorem Pm_eq : Gp * Aphysᵀ = Pm := by ${t}\n`);
+      o.push("/-- Gell-Mann tabanının Gram köşegeni tr(μ_j²). -/");
+      o.push(`def Gmu : Matrix (Fin ${n}) (Fin ${n}) ℚ := Matrix.diagonal ![` + fz.Gmu_kosegen.map(leanSayi).join(", ") + "]\n");
+      o.push(`/-- N · E‖ρ̂ − ρ‖²_HS: en karışık durumda, ${S} ayara eşit bölünmüş N ölçüm (Cramér–Rao). -/`);
+      o.push(`def nmse : ℚ := ${leanSayi(fz.nmse)}\n`);
+      o.push(`theorem nmse_cert : (${S} / ${d} : ℚ) * Matrix.trace (Gp * Gmu) = nmse := by ${t}\n`);
+      o.push("/-- En kötü durum gürültü sabiti (olasılık biriminde). -/");
+      o.push(`def c : ℚ := ${leanSayi(fz.c)}\n`);
+      o.push(`theorem amp_cert : ∀ i, ∑ j, |(Gp * Aphysᵀ) i j| ≤ c := by rw [Pm_eq]; ${t}\n`);
+      o.push("/-- Her olasılık hatası en fazla ε ise her koordinat hatası en fazla c·ε (reel sayılarda). -/");
+      o.push(`theorem noise_bound (x : Fin ${n} → ℝ) (e : Fin ${m} → ℝ) {ε : ℝ} (hε : 0 ≤ ε)`);
+      o.push(`    (he : ∀ j, |e j| ≤ ε) (i : Fin ${n}) :`);
+      o.push("    |(((Gp * Aphysᵀ).map (Rat.castHom ℝ)) *ᵥ ((Aphys.map (Rat.castHom ℝ)) *ᵥ x + e)) i - x i|");
+      o.push("      ≤ (c : ℝ) * ε :=");
+      o.push("  noise_bound_real Aphys Gp gram_cert c amp_cert x e hε he i\n");
+      const mu = ggm(d), mat = (M) => "!![" + M.map((row) => row.map(leanSayi).join(", ")).join("; ") + "]";
+      const vek = (Ms) => "![\n    " + Ms.map(mat).join(",\n    ") + "\n  ]";
+      o.push("/-! ## Fiziksel bağlantı: her satır bir rank-1 izdüşümcünün Gell-Mann koordinatıdır -/\n");
+      o.push(`/-- Genelleştirilmiş Gell-Mann tabanı μ_j = muRe j + i · muIm j (d = ${d}). -/`);
+      o.push(`def muRe : Fin ${n} → Matrix (Fin ${d}) (Fin ${d}) ℚ := ` + vek(mu.map((M) => M.map((row) => row.map((x) => yaz(x.re))))));
+      o.push(`def muIm : Fin ${n} → Matrix (Fin ${d}) (Fin ${d}) ℚ := ` + vek(mu.map((M) => M.map((row) => row.map((x) => yaz(x.im))))) + "\n");
+      o.push("/-- İzdüşümcüler E_k = ERe k + i · EIm k (satır başına bir tane). -/");
+      o.push(`def ERe : Fin ${m} → Matrix (Fin ${d}) (Fin ${d}) ℚ := ` + vek(fz.izdusumcu_re));
+      o.push(`def EIm : Fin ${m} → Matrix (Fin ${d}) (Fin ${d}) ℚ := ` + vek(fz.izdusumcu_im) + "\n");
+      o.push("/-- Her E_k Hermitsel. -/");
+      o.push(`theorem E_hermitian : ∀ k, (ERe k)ᵀ = ERe k ∧ (EIm k)ᵀ = -EIm k := by ${t}\n`);
+      o.push("/-- Her E_k izdüşümcü: E_k² = E_k (gerçel ve sanal kısım). -/");
+      o.push("theorem E_idempotent : ∀ k, ERe k * ERe k - EIm k * EIm k = ERe k ∧");
+      o.push(`    ERe k * EIm k + EIm k * ERe k = EIm k := by ${t}\n`);
+      o.push("/-- tr E_k = 1: her izdüşümcü rank-1. -/");
+      o.push(`theorem E_trace : ∀ k, Matrix.trace (ERe k) = 1 := by ${t}\n`);
+      const ayarIfade = [];
+      for (let a = 0; a < S; a++) {
+        const ks = Array.from({ length: d }, (_, i) => a * d + i);
+        ayarIfade.push("(" + ks.map((k) => `ERe ${k}`).join(" + ") + " = 1 ∧ " + ks.map((k) => `EIm ${k}`).join(" + ") + " = 0)");
+      }
+      o.push(`/-- Her ayarda izdüşümcüler toplamı birim: ${S} tam izdüşümsel ölçüm. -/`);
+      o.push("theorem E_complete :\n    " + ayarIfade.join(" ∧\n    ") + ` := by ${t}\n`);
+      o.push("/-- Fiziksel satırlar tam olarak Re tr(E_k μ_j): p_k(x) = tr(E_k ρ(x)) = 1/d + Σ_j x_j · Aphys k j, ρ(x) = I/d + Σ_j x_j μ_j. -/");
+      o.push(`theorem rows_eq : Aphys = Matrix.of (fun k j => Matrix.trace (ERe k * muRe j) - Matrix.trace (EIm k * muIm j)) := by ${t}\n`);
+      o.push("theorem rows_eq_apply (k : Fin " + m + ") (j : Fin " + n + ") :");
+      o.push("    Aphys k j = Matrix.trace (ERe k * muRe j) - Matrix.trace (EIm k * muIm j) := by rw [rows_eq]; rfl\n");
+    }
+    o.push(`end ${adAlani}.${mod}\n`);
+    return { mod, kod: o.join("\n") };
+  }
+
+  // ---------- denetim ----------
+  function dogrula(s, kullaniciTablosu) {
+    const kontroller = [];
+    const ekle = (ad, ok, ayrinti) => kontroller.push({ ad, sonuc: ok ? "GEÇTİ" : "DÜŞTÜ", ayrinti: ayrinti || "" });
+    try {
+      const A = tablo(s.A, "A"), m = A.length, n = m ? A[0].length : 0;
+      const r = s.rank, k = s.kor_boyut;
+      const sekilOk = m === s.m && n === s.n && n > 0 && A.every((x) => x.length === n) &&
+        Number.isInteger(r) && Number.isInteger(k) && r >= 0 && k >= 0 && r + k === n &&
+        (s.karar === (k === 0 ? "COMPLETE" : "INSUFFICIENT"));
+      ekle("şekil ve r + k = n", sekilOk, `m=${m} n=${n} r=${r} k=${k} karar=${s.karar}`);
+      if (!sekilOk) return { gecti: false, kontroller };
+      if (kullaniciTablosu) {
+        const U = tablo(kullaniciTablosu, "kullanıcı tablosu");
+        const ayni = U.length === m && U.every((row, i) => row.length === n && row.every((x, j) => esit(x, A[i][j])));
+        ekle("sertifika, girilen tabloya ait", ayni);
+      }
+      ekle("kanonik SHA-256", sha256(kanonik(A)) === s.A_sha256, s.A_sha256);
+      const sat = s.satirlar, sut = s.sutunlar, kr = s.cekirdek_satirlar;
+      const dizinOk = (v, say, ust) => Array.isArray(v) && v.length === say && v.every((x) => Number.isInteger(x) && x >= 0 && x < ust) && new Set(v).size === say;
+      const L = tablo(s.L, "L"), Kmat = tablo(s.cekirdek, "çekirdek");
+      const dz = dizinOk(sat, r, m) && dizinOk(sut, r, n) && dizinOk(kr, k, n) &&
+        L.length === r && L.every((x) => x.length === r) && Kmat.length === n && Kmat.every((x) => x.length === k);
+      ekle("dizinler ve boyutlar", dz);
+      if (!dz) return { gecti: false, kontroller };
+      const B = sat.map((i) => sut.map((j) => A[i][j]));
+      const LB = carp(L, B, r, r, r), h1 = birimMi(LB, r);
+      ekle("L · A[satırlar, sütunlar] = I  (rank ≥ r)", h1 === null, h1 ? `ilk fark (${h1})` : "");
+      const AK = carp(A, Kmat, m, k, n);
+      let h2 = null; for (let i = 0; i < m && !h2; i++) for (let j = 0; j < k; j++) if (!esit(AK[i][j], SIFIR)) { h2 = [i, j]; break; }
+      ekle("A · K = 0  (kör yönler)", h2 === null, h2 ? `ilk sıfır olmayan (${h2})` : "");
+      const Ks = kr.map((i) => Kmat[i]), h3 = birimMi(Ks, k);
+      ekle("K[kör_satırlar] = I  (kör yönler bağımsız)", h3 === null, h3 ? `ilk fark (${h3})` : "");
+      if (s.fizik && s.fizik.nmse !== undefined) {
+        const f = s.fizik, d = f.d, S = f.ayar_sayisi;
+        const sk = Number.isInteger(d) && d >= 2 && d * d - 1 === n && Number.isInteger(S) && S * d === m && k === 0;
+        ekle("fizik: n = d² − 1, m = S·d, tam rank", sk, `d=${d} S=${S}`);
+        if (sk) {
+          const w = f.w.map(oku), Ap = A.map((row, i) => row.map((x) => crp(x, w[i])));
+          // (a) her satır bir rank-1 izdüşümcü, her ayarda toplam I ve dik (genelleştirilmiş Gell-Mann tabanı)
+          const mu = ggm(d), t = mu.map((M) => cIz(cCarp(M, M)).re);
+          const E = Ap.map((g) => {
+            let X = cKosegen(d, K(1n, BigInt(d)));
+            g.forEach((x, j) => { if (x.p !== 0n) X = cTop(X, cOlcek(mu[j], bol(x, t[j]))); });
+            return X;
+          });
+          let izdOk = E.every((X) => cEsit(cCarp(X, X), X)), topOk = true, dikOk = true;
+          for (let a = 0; a < S; a++) {
+            let T = cKosegen(d, SIFIR);
+            for (let i = a * d; i < (a + 1) * d; i++) T = cTop(T, E[i]);
+            if (!cEsit(T, cKosegen(d, BIR))) topOk = false;
+            for (let i = a * d; i < (a + 1) * d; i++) for (let j = a * d; j < (a + 1) * d; j++)
+              if (i !== j && !cEsit(cCarp(E[i], E[j]), cKosegen(d, SIFIR))) dikOk = false;
+          }
+          ekle("fizik: her satır rank-1 izdüşümcü (E² = E)", izdOk);
+          if (f.izdusumcu_re) {
+            const ayni = f.izdusumcu_re.length === m && E.every((X, i) => X.every((row, a) => row.every((x, b) =>
+              esit(x.re, oku(f.izdusumcu_re[i][a][b])) && esit(x.im, oku(f.izdusumcu_im[i][a][b])))));
+            ekle("fizik: makbuzdaki izdüşümcüler satırlardan yeniden kurulanla aynı", ayni);
+          }
+          ekle("fizik: her ayarda ΣE = I ve E_k·E_l = 0", topOk && dikOk);
+          // (b) Gram tersi, gürültü ölçüsü ve en kötü durum sabiti
+          const At = Ap[0].map((_, j) => Ap.map((row) => row[j]));
+          const Gp = tablo(f.Gp, "Gp");
+          ekle("fizik: Gp · (AphysᵀAphys) = I", birimMi(carp(Gp, carp(At, Ap, n, n, m), n, n, n), n) === null);
+          const Gmu = f.Gmu_kosegen.map(oku);
+          let izt = SIFIR; for (let j = 0; j < n; j++) izt = top(izt, crp(Gp[j][j], Gmu[j]));
+          const nm = crp(K(BigInt(S), BigInt(d)), izt);
+          ekle("fizik: N·MSE_HS = (S/d)·tr(Gp·Gμ)", esit(nm, oku(f.nmse)), `hesaplanan ${yaz(nm)}, beyan ${f.nmse}`);
+          const tmu = t; let gmuOk = Gmu.length === n && Gmu.every((x, j) => esit(x, tmu[j]));
+          ekle("fizik: Gμ köşegeni = tr(μ_j²)", gmuOk);
+          const P = carp(Gp, At, n, m, n), c = oku(f.c);
+          let enb = SIFIR;
+          for (const row of P) { let tt = SIFIR; for (const x of row) tt = top(tt, mutlak(x)); if (kucukEsit(enb, tt)) enb = tt; }
+          ekle("fizik: c ≥ maxᵢ Σⱼ |(Gp·Aphysᵀ)ᵢⱼ|", kucukEsit(enb, c), `gerçek ${yaz(enb)}, beyan ${yaz(c)}`);
+        }
+      }
+    } catch (e) {
+      ekle("okuma", false, String(e && e.message ? e.message : e));
+    }
+    return { gecti: kontroller.every((x) => x.sonuc === "GEÇTİ"), kontroller };
+  }
+
+  // ---------- negatif kontrol: bilerek bozulmuş makbuzlar ----------
+  function bozulmuslar(s) {
+    const kopya = () => JSON.parse(JSON.stringify(s));
+    const ilkSifirOlmayan = (M) => { for (let i = 0; i < M.length; i++) for (let j = 0; j < M[i].length; j++) if (oku(M[i][j]).p !== 0n) return [i, j]; return null; };
+    const out = [];
+    let c = kopya(); if (c.L.length) { const [i, j] = ilkSifirOlmayan(c.L) || [0, 0]; c.L[i][j] = yaz(top(oku(c.L[i][j]), K(1n, 7n))); out.push(["L'de tek sayı değişti", c]); }
+    c = kopya(); { const [i, j] = ilkSifirOlmayan(c.A); c.A[i][j] = yaz(top(oku(c.A[i][j]), BIR)); out.push(["A'da tek sayı değişti", c]); }
+    c = kopya(); c.rank += 1; c.kor_boyut -= 1; out.push(["rank bir fazla beyan edildi", c]);
+    c = kopya(); if (c.satirlar.length > 1) { c.satirlar = c.satirlar.slice(); [c.satirlar[0], c.satirlar[1]] = [c.satirlar[1], c.satirlar[0]]; out.push(["iki satır dizini yer değiştirdi", c]); }
+    c = kopya(); if (c.kor_boyut > 0) { for (const row of c.cekirdek) row[0] = "0"; out.push(["bir kör yön sıfırlandı", c]); }
+    c = kopya(); if (c.kor_boyut === 0 && c.n > 1) { c.karar = "INSUFFICIENT"; out.push(["karar ters yazıldı", c]); }
+    c = kopya(); if (c.fizik && c.fizik.nmse !== undefined) { c.fizik.nmse = yaz(crp(oku(c.fizik.nmse), K(99n, 100n))); out.push(["N·MSE %1 küçük beyan edildi", c]); }
+    c = kopya(); if (c.fizik && c.fizik.nmse !== undefined) { c.fizik.w[0] = yaz(crp(oku(c.fizik.w[0]), K(2n, 1n))); out.push(["bir satır ölçeği iki katına çıktı", c]); }
+    c = kopya(); if (c.fizik && c.fizik.nmse !== undefined) { c.fizik.c = yaz(crp(oku(c.fizik.c), K(99n, 100n))); out.push(["gürültü sabiti %1 küçük beyan edildi", c]); }
+    c = kopya(); if (c.fizik && c.fizik.izdusumcu_re) { c.fizik.izdusumcu_re[0][0][0] = yaz(top(oku(c.fizik.izdusumcu_re[0][0][0]), K(1n, 3n))); out.push(["bir izdüşümcünün tek girişi değişti", c]); }
+    return out;
+  }
+
+  const api = { SURUM, uret, leanUret, dogrula, bozulmuslar, sha256, kanonik: (A) => kanonik(tablo(A, "A")) };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else kok.PCATMakbuz = api;
+
+  // ---------- Node komut satırı ----------
+  if (typeof require !== "undefined" && typeof module !== "undefined" && require.main === module) {
+    const fs = require("fs"), path = require("path");
+    const kendi = fs.readFileSync(__filename);
+    console.log(`${SURUM} | dosya ${path.basename(__filename)} | md5 ${require("crypto").createHash("md5").update(kendi).digest("hex")}`);
+    const args = process.argv.slice(2), neg = args.includes("--negatif"), dosyalar = args.filter((a) => !a.startsWith("--"));
+    let hepsi = true;
+    for (const d of dosyalar) {
+      const s = JSON.parse(fs.readFileSync(d, "utf8"));
+      const r = dogrula(s);
+      console.log(`${r.gecti ? "GEÇTİ" : "DÜŞTÜ"}  doğru makbuz: ${path.basename(d)}  (${s.karar}, rank ${s.rank}, kör ${s.kor_boyut})`);
+      if (!r.gecti) { hepsi = false; r.kontroller.filter((x) => x.sonuc !== "GEÇTİ").forEach((x) => console.log("    ✗ " + x.ad + " " + x.ayrinti)); }
+      if (neg) for (const [ad, b] of bozulmuslar(s)) {
+        const rb = dogrula(b);
+        const yakalandi = !rb.gecti;
+        const neden = rb.kontroller.filter((x) => x.sonuc !== "GEÇTİ").map((x) => x.ad).join("; ");
+        console.log(`${yakalandi ? "DÜŞTÜ" : "GEÇTİ (YAKALANAMADI!)"}  bozuk makbuz: ${ad}  → ${neden}`);
+        if (!yakalandi) hepsi = false;
+      }
+    }
+    process.exit(hepsi ? 0 : 1);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+<script>
+/* kor_nokta_v1.js — Kör Nokta Denetçisi: hücre hücre, iki yönlü, tam kesirli makbuz.
+ *
+ * Soru: Bir ölçüm tablosu A (satır = ölçüm ya da fizik kısıtı, sütun = hücre) verildiğinde
+ *       her hücrenin değeri ölçümlerden kesin belirlenir mi?
+ *
+ *   gorulen : eᵢ, A'nın satır uzayında.  Tanık w:  wᵀA = eᵢᵀ  →  xᵢ = wᵀ(Ax), her x için.
+ *   kismen  : A'nın bir sıfır vektörü k için kᵢ ≠ 0 ve A'nın i. sütunu sıfır değil.
+ *             x ile x + k aynı ölçümleri verir ama i. hücrede ayrılır.
+ *   hic     : A'nın i. sütunu tamamen sıfır; hiçbir ölçüm bu hücreye değmez.
+ *
+ * Genel kör uzay PCAT makbuzundan gelir (pcat_makbuz_v1.js, değiştirilmeden kullanılır):
+ *   A·K = 0, K[kör_satırlar] = I, r + k = n  →  K'nin sütunları kör uzayın tamamını gerer.
+ * Bir yapay zekâ çıktısı x için:  x = veri + kor,  A·kor = 0,  Kᵀ·veri = 0  (dik ayrışım, tek).
+ *
+ * Denetleyici (dogrula) üreticiyi çağırmaz; yalnız toplama ve çarpma yapar.
+ */
+(function (kok) {
+  "use strict";
+  const SURUM = "kor_nokta_makbuz_v1";
+  const P = (typeof module !== "undefined" && module.exports) ? require("./pcat_makbuz_v1.js") : kok.PCATMakbuz;
+
+  // ---------- BigInt kesir ----------
+  function ebob(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { [a, b] = [b, a % b]; } return a; }
+  function K(p, q) {
+    if (q === 0n) throw new Error("payda sıfır");
+    if (q < 0n) { p = -p; q = -q; }
+    const g = ebob(p, q) || 1n;
+    return { p: p / g, q: q / g };
+  }
+  const SIFIR = K(0n, 1n), BIR = K(1n, 1n);
+  function oku(x) {  // makbuz biçimi: tamsayı ya da p/q (PCAT ile aynı)
+    if (typeof x === "number") {
+      if (!Number.isInteger(x)) throw new Error("ondalıklı sayı kabul edilmez: " + x);
+      return K(BigInt(x), 1n);
+    }
+    const s = String(x).trim();
+    const m = /^(-?\d+)(?:\/(\d+))?$/.exec(s);
+    if (!m) throw new Error("kesir değil: " + s);
+    return K(BigInt(m[1]), m[2] ? BigInt(m[2]) : 1n);
+  }
+  function okuGenis(x) {  // kullanıcı girdisi: tamsayı, p/q, ondalık, üslü ondalık → tam kesir
+    const s = String(x).trim().replace(",", ".");
+    let m = /^([+-]?\d+)\/(\d+)$/.exec(s);
+    if (m) { if (/^0+$/.test(m[2])) throw new Error("payda sıfır: " + s); return K(BigInt(m[1]), BigInt(m[2])); }
+    m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(s);
+    if (!m || (m[2] === "" && (m[3] === undefined || m[3] === ""))) throw new Error("sayı değil: " + s);
+    const isaret = m[1] === "-" ? -1n : 1n, tam = m[2] || "0", kes = m[3] || "", us = m[4] ? parseInt(m[4], 10) : 0;
+    if (Math.abs(us) > 300) throw new Error("üs çok büyük: " + s);
+    let p = BigInt(tam + kes) * isaret, q = 10n ** BigInt(kes.length);
+    if (us > 0) p *= 10n ** BigInt(us); else if (us < 0) q *= 10n ** BigInt(-us);
+    return K(p, q);
+  }
+  const top = (a, b) => K(a.p * b.q + b.p * a.q, a.q * b.q);
+  const fark = (a, b) => K(a.p * b.q - b.p * a.q, a.q * b.q);
+  const crp = (a, b) => K(a.p * b.p, a.q * b.q);
+  const bol = (a, b) => { if (b.p === 0n) throw new Error("sıfıra bölme"); return K(a.p * b.q, a.q * b.p); };
+  const esit = (a, b) => a.p === b.p && a.q === b.q;
+  const mutlak = (a) => K(a.p < 0n ? -a.p : a.p, a.q);
+  const yaz = (a) => (a.q === 1n ? a.p.toString() : a.p + "/" + a.q);
+  const sifirMi = (a) => a.p === 0n;
+  function ondalik(a, basamak = 3) {  // tam yuvarlama (yarıyı sıfırdan uzağa), bilimsel gösterim yok
+    const isaret = a.p < 0n ? "-" : "", p = a.p < 0n ? -a.p : a.p, olcek = 10n ** BigInt(basamak);
+    let n = (p * olcek * 2n + a.q) / (2n * a.q);
+    const tam = n / olcek, kes = (n % olcek).toString().padStart(basamak, "0");
+    const s = basamak ? tam + "." + kes : tam.toString();
+    return (isaret && n !== 0n ? "-" : "") + s;
+  }
+  const sayi = (a) => Number(a.p) / Number(a.q);  // yalnız renk ve çizim için
+
+  function tablo(M, ad) {
+    if (!Array.isArray(M)) throw new Error(ad + " tablo değil");
+    return M.map((r) => { if (!Array.isArray(r)) throw new Error(ad + " satırı dizi değil"); return r.map(oku); });
+  }
+  function vektor(v, ad) { if (!Array.isArray(v)) throw new Error(ad + " dizi değil"); return v.map(oku); }
+  function matVek(A, x) { return A.map((r) => r.reduce((s, a, j) => (sifirMi(a) ? s : top(s, crp(a, x[j]))), SIFIR)); }
+  function devrikVek(A, y, n) {  // Aᵀ·y
+    const s = Array.from({ length: n }, () => SIFIR);
+    A.forEach((r, i) => { if (sifirMi(y[i])) return; r.forEach((a, j) => { if (!sifirMi(a)) s[j] = top(s[j], crp(a, y[i])); }); });
+    return s;
+  }
+  const ic = (u, v) => u.reduce((s, a, i) => (sifirMi(a) || sifirMi(v[i]) ? s : top(s, crp(a, v[i]))), SIFIR);
+  function coz(M, b) {  // kare, tekil olmayan M için M·z = b (kesin Gauss–Jordan)
+    const k = M.length, R = M.map((r, i) => r.concat([b[i]]));
+    for (let c = 0; c < k; c++) {
+      let p = -1; for (let i = c; i < k; i++) if (!sifirMi(R[i][c])) { p = i; break; }
+      if (p < 0) throw new Error("tekil sistem");
+      [R[c], R[p]] = [R[p], R[c]];
+      const piv = R[c][c]; R[c] = R[c].map((x) => bol(x, piv));
+      for (let i = 0; i < k; i++) if (i !== c && !sifirMi(R[i][c])) { const f = R[i][c]; R[i] = R[i].map((x, j) => fark(x, crp(f, R[c][j]))); }
+    }
+    return R.map((r) => r[k]);
+  }
+
+  // ---------- çıktı ayrışımı: iki bağımsız formül (testte ikisi kıyaslanır) ----------
+  function ayristirCekirdek(Kmat, x) {  // kor = K (KᵀK)⁻¹ Kᵀ x
+    const n = x.length, k = Kmat.length ? Kmat[0].length : 0;
+    if (k === 0) return { veri: x.slice(), kor: x.map(() => SIFIR) };
+    const sut = Array.from({ length: k }, (_, t) => Kmat.map((r) => r[t]));
+    const G = sut.map((u) => sut.map((v) => ic(u, v))), b = sut.map((u) => ic(u, x));
+    const z = coz(G, b);
+    const kor = Array.from({ length: n }, (_, i) => z.reduce((s, zt, t) => (sifirMi(zt) || sifirMi(Kmat[i][t]) ? s : top(s, crp(Kmat[i][t], zt))), SIFIR));
+    return { veri: x.map((a, i) => fark(a, kor[i])), kor };
+  }
+  function ayristirSatir(A, satirlar, x) {  // veri = Bᵀ (BBᵀ)⁻¹ B x,  B = A[satırlar, :]
+    const n = x.length;
+    if (!satirlar.length) return { veri: x.map(() => SIFIR), kor: x.slice() };
+    const B = satirlar.map((i) => A[i]);
+    const H = B.map((u) => B.map((v) => ic(u, v))), c = matVek(B, x);
+    const u = coz(H, c);
+    const veri = devrikVek(B, u, n);
+    return { veri, kor: x.map((a, i) => fark(a, veri[i])) };
+  }
+
+  // ---------- ÜRETİCİ ----------
+  function uret(ad, Aham, secenek = {}) {
+    const s = P.uret(ad, Aham);
+    delete s.fizik;  // PCAT'ın kuantum fizik bölümü bu modülde kullanılmaz
+    const A = tablo(s.A, "A"), m = A.length, n = s.n, r = s.rank, k = s.kor_boyut;
+    const Kmat = tablo(s.cekirdek, "çekirdek"), L = tablo(s.L, "L");
+    const olcum = secenek.olcumSatir === undefined ? m : secenek.olcumSatir;
+    if (!Number.isInteger(olcum) || olcum < 0 || olcum > m) throw new Error("ölçüm satırı sayısı geçersiz");
+    const hucreler = [], ozet = { gorulen: 0, kismen: 0, hic: 0 };
+    for (let i = 0; i < n; i++) {
+      const kolonSifir = A.every((row) => sifirMi(row[i]));
+      const kSatir = Kmat[i] || [];
+      if (kolonSifir) {
+        hucreler.push({ i, sinif: "hic", tanik: { sifir_sutun: true } }); ozet.hic++;
+      } else if (kSatir.every(sifirMi)) {
+        const l = s.sutunlar.indexOf(i);
+        if (l < 0) throw new Error("iç tutarsızlık: görülen hücre pivot değil (" + i + ")");
+        const w = Array.from({ length: m }, () => SIFIR);
+        s.satirlar.forEach((satir, j) => { w[satir] = L[l][j]; });
+        const wA = devrikVek(A, w, n);
+        if (!wA.every((a, j) => esit(a, j === i ? BIR : SIFIR))) throw new Error("iç tutarsızlık: tanık wᵀA ≠ eᵢᵀ (" + i + ")");
+        let kazanc = SIFIR; for (let j = 0; j < olcum; j++) kazanc = top(kazanc, mutlak(w[j]));
+        hucreler.push({ i, sinif: "gorulen", tanik: { w: w.map(yaz) }, kazanc: yaz(kazanc) }); ozet.gorulen++;
+      } else {
+        const t = kSatir.findIndex((z) => !sifirMi(z));
+        hucreler.push({ i, sinif: "kismen", tanik: { k_sutun: t } }); ozet.kismen++;
+      }
+    }
+    const mk = { surum: SURUM, ad, n, m, olcum_satir: olcum, pcat: s, hucreler, ozet };
+    if (secenek.x) ciktiEkle(mk, secenek.x, secenek.y);
+    return mk;
+  }
+  // Bir makbuza yapay zekâ çıktısının ayrışımını ekler (uret'i yeniden çağırmaz).
+  function ciktiEkle(mk, xHam, yHam) {
+    const s = mk.pcat, A = tablo(s.A, "A"), n = s.n, r = s.rank, k = s.kor_boyut, olcum = mk.olcum_satir;
+    const Kmat = tablo(s.cekirdek, "çekirdek");
+    const x = xHam.map((v) => (typeof v === "object" ? v : okuGenis(v)));
+    if (x.length !== n) throw new Error("çıktının uzunluğu sütun sayısıyla aynı değil");
+    const ay = k <= r ? ayristirCekirdek(Kmat, x) : ayristirSatir(A, s.satirlar, x);
+    const xx = ic(x, x), kk = ic(ay.kor, ay.kor);
+    const cikti = { x: x.map(yaz), veri: ay.veri.map(yaz), kor: ay.kor.map(yaz), kor_pay: yaz(sifirMi(xx) ? SIFIR : bol(kk, xx)) };
+    if (yHam) {
+      const y = yHam.map((v) => (typeof v === "object" ? v : okuGenis(v)));
+      if (y.length !== olcum) throw new Error("veri uzunluğu ölçüm satırı sayısıyla aynı değil");
+      const Ax = matVek(A, x);
+      cikti.y = y.map(yaz);
+      cikti.artik = Ax.map((a, j) => yaz(j < olcum ? fark(a, y[j]) : a));
+    }
+    mk.cikti = cikti;
+    return mk;
+  }
+
+  // ---------- DENETLEYİCİ (üreticiyi çağırmaz) ----------
+  function dogrula(mk, kullaniciTablosu) {
+    const kontroller = [];
+    const ekle = (ad, ok, ayrinti) => kontroller.push({ ad, sonuc: ok ? "GEÇTİ" : "DÜŞTÜ", ayrinti: ayrinti || "" });
+    try {
+      ekle("biçim " + SURUM, mk && mk.surum === SURUM, mk && mk.surum);
+      const g = P.dogrula(mk.pcat, kullaniciTablosu);
+      g.kontroller.forEach((x) => kontroller.push({ ad: "genel makbuz: " + x.ad, sonuc: x.sonuc, ayrinti: x.ayrinti }));
+      if (!g.gecti) return { gecti: false, kontroller };
+      const A = tablo(mk.pcat.A, "A"), m = A.length, n = mk.pcat.n, k = mk.pcat.kor_boyut;
+      const Kmat = tablo(mk.pcat.cekirdek, "çekirdek"), olcum = mk.olcum_satir;
+      ekle("boyutlar (n, m, ölçüm satırı)", mk.n === n && mk.m === m && Number.isInteger(olcum) && olcum >= 0 && olcum <= m, `n=${mk.n} m=${mk.m} ölçüm=${olcum}`);
+      const H = mk.hucreler;
+      const dizinOk = Array.isArray(H) && H.length === n && H.every((h, j) => h && h.i === j);
+      ekle("her hücre için tek kayıt, sırayla", dizinOk);
+      if (!dizinOk) return { gecti: false, kontroller };
+      const say = { gorulen: 0, kismen: 0, hic: 0 };
+      let gorulenOk = true, kismenOk = true, hicOk = true, kazancOk = true, ilkHata = "";
+      for (const h of H) {
+        const i = h.i, kolonSifir = A.every((row) => sifirMi(row[i]));
+        if (h.sinif === "gorulen") {
+          say.gorulen++;
+          const w = h.tanik && Array.isArray(h.tanik.w) && h.tanik.w.length === m ? vektor(h.tanik.w, "w") : null;
+          const wA = w ? devrikVek(A, w, n) : null;
+          const ok = !!wA && wA.every((a, j) => esit(a, j === i ? BIR : SIFIR));
+          if (!ok) { gorulenOk = false; ilkHata = ilkHata || `hücre ${i}: wᵀA ≠ eᵢᵀ`; }
+          if (ok && h.kazanc !== undefined) {
+            let kz = SIFIR; for (let j = 0; j < olcum; j++) kz = top(kz, mutlak(w[j]));
+            if (!esit(kz, oku(h.kazanc))) { kazancOk = false; ilkHata = ilkHata || `hücre ${i}: kazanç`; }
+          }
+        } else if (h.sinif === "kismen") {
+          say.kismen++;
+          const t = h.tanik && h.tanik.k_sutun;
+          const ok = !kolonSifir && Number.isInteger(t) && t >= 0 && t < k && !sifirMi(Kmat[i][t]);
+          if (!ok) { kismenOk = false; ilkHata = ilkHata || `hücre ${i}: kör tanığı`; }
+        } else if (h.sinif === "hic") {
+          say.hic++;
+          if (!kolonSifir) { hicOk = false; ilkHata = ilkHata || `hücre ${i}: sütun sıfır değil`; }
+        } else { gorulenOk = false; ilkHata = ilkHata || `hücre ${i}: sınıf tanınmıyor`; }
+      }
+      ekle("görülen hücreler: wᵀA = eᵢᵀ", gorulenOk, gorulenOk ? `${say.gorulen} hücre` : ilkHata);
+      ekle("görülen hücreler: gürültü kazancı = Σ|wⱼ| (ölçüm satırları)", kazancOk);
+      ekle("kısmen görülen hücreler: A·k = 0 ve kᵢ ≠ 0", kismenOk, kismenOk ? `${say.kismen} hücre` : ilkHata);
+      ekle("hiç görülmeyen hücreler: sütun sıfır", hicOk, hicOk ? `${say.hic} hücre` : ilkHata);
+      const oz = mk.ozet || {};
+      ekle("özet sayıları", oz.gorulen === say.gorulen && oz.kismen === say.kismen && oz.hic === say.hic, `${say.gorulen} + ${say.kismen} + ${say.hic} = ${n}`);
+      if (mk.cikti) {
+        const c = mk.cikti, x = vektor(c.x, "x"), veri = vektor(c.veri, "veri"), kor = vektor(c.kor, "kor");
+        const uzOk = x.length === n && veri.length === n && kor.length === n;
+        ekle("çıktı: uzunluklar", uzOk);
+        if (uzOk) {
+          ekle("çıktı: veri + kör = x", x.every((a, i) => esit(a, top(veri[i], kor[i]))));
+          ekle("çıktı: A·kör = 0 (kör kısım hiçbir ölçümü değiştirmez)", matVek(A, kor).every(sifirMi));
+          const Kt = Array.from({ length: k }, (_, t) => Kmat.map((r) => r[t]));
+          ekle("çıktı: Kᵀ·veri = 0 (ayrışım dik, dolayısıyla tek)", Kt.every((u) => sifirMi(ic(u, veri))));
+          const xx = ic(x, x), pay = sifirMi(xx) ? SIFIR : bol(ic(kor, kor), xx);
+          ekle("çıktı: kör pay = ‖kör‖² / ‖x‖²", esit(pay, oku(c.kor_pay)), `beyan ${c.kor_pay}`);
+          if (c.y || c.artik) {
+            const y = vektor(c.y || [], "y"), art = vektor(c.artik || [], "artık"), Ax = matVek(A, x);
+            const ok = y.length === olcum && art.length === m && Ax.every((a, j) => esit(art[j], j < olcum ? fark(a, y[j]) : a));
+            ekle("çıktı: artık = A·x − (veri, 0)", ok);
+          }
+        }
+      }
+    } catch (e) {
+      ekle("okuma", false, String(e && e.message ? e.message : e));
+    }
+    return { gecti: kontroller.every((x) => x.sonuc === "GEÇTİ"), kontroller };
+  }
+
+  // ---------- negatif kontrol: bilerek bozulmuş makbuzlar ----------
+  function bozulmuslar(mk) {
+    const kopya = () => JSON.parse(JSON.stringify(mk)), out = [];
+    const ilk = (sinif) => mk.hucreler.find((h) => h.sinif === sinif);
+    let c, h;
+    if ((h = ilk("gorulen"))) {
+      c = kopya(); const w = c.hucreler[h.i].tanik.w; const j = w.findIndex((x) => x !== "0");
+      w[j] = yaz(top(oku(w[j]), K(1n, 7n))); out.push(["görülen bir hücrenin tanığında tek sayı değişti", c]);
+      c = kopya(); c.hucreler[h.i].kazanc = yaz(top(oku(c.hucreler[h.i].kazanc), BIR)); out.push(["bir gürültü kazancı büyütüldü", c]);
+    }
+    if ((h = ilk("kismen"))) {
+      c = kopya(); const g = ilk("gorulen");
+      c.hucreler[h.i] = { i: h.i, sinif: "gorulen", tanik: { w: g ? g.tanik.w.slice() : Array(mk.m).fill("0") }, kazanc: g ? g.kazanc : "0" };
+      c.ozet.kismen--; c.ozet.gorulen++; out.push(["kısmen görülen bir hücre 'görülen' diye yazıldı", c]);
+      c = kopya(); const Km = mk.pcat.cekirdek, t0 = h.tanik.k_sutun;
+      let t = -1; for (let s = 0; s < mk.pcat.kor_boyut; s++) if (s !== t0 && Km[h.i][s] === "0") { t = s; break; }
+      c.hucreler[h.i].tanik.k_sutun = t >= 0 ? t : mk.pcat.kor_boyut; out.push(["kör tanığı yanlış sütunu gösteriyor", c]);
+    }
+    if ((h = ilk("hic"))) {
+      c = kopya(); c.hucreler[h.i] = { i: h.i, sinif: "kismen", tanik: { k_sutun: 0 } }; c.ozet.hic--; c.ozet.kismen++;
+      out.push(["hiç görülmeyen bir hücre 'kısmen görülen' diye yazıldı", c]);
+    }
+    if ((h = mk.hucreler.find((x) => x.sinif !== "hic"))) {
+      c = kopya(); c.hucreler[h.i] = { i: h.i, sinif: "hic", tanik: { sifir_sutun: true } }; c.ozet[h.sinif]--; c.ozet.hic++;
+      out.push(["ölçülen bir hücre 'hiç görülmeyen' diye yazıldı", c]);
+    }
+    c = kopya(); c.ozet.gorulen++; out.push(["özet sayısı bir fazla yazıldı", c]);
+    c = kopya(); {
+      const A = c.pcat.A; let yer = null;
+      for (let i = 0; i < A.length && !yer; i++) for (let j = 0; j < A[i].length; j++) if (A[i][j] !== "0") { yer = [i, j]; break; }
+      const [i, j] = yer || [0, 0];  // tablo tamamen sıfırsa ilk giriş değişir
+      A[i][j] = yaz(top(oku(A[i][j]), BIR));
+    } out.push(["ölçüm tablosunda tek sayı değişti", c]);
+    if (mk.cikti) {
+      const j = mk.cikti.kor.findIndex((x) => x !== "0");
+      if (j >= 0) {
+        c = kopya(); c.cikti.kor[j] = yaz(top(oku(c.cikti.kor[j]), K(1n, 3n))); c.cikti.veri[j] = yaz(fark(oku(c.cikti.veri[j]), K(1n, 3n)));
+        out.push(["kör kısımla veri kısmı arasında pay kaydırıldı", c]);
+      }
+      c = kopya(); c.cikti.kor_pay = yaz(top(oku(c.cikti.kor_pay), K(1n, 100n))); out.push(["kör pay 1/100 fazla yazıldı", c]);
+      if (mk.cikti.artik) { c = kopya(); c.cikti.artik[0] = yaz(top(oku(c.cikti.artik[0]), BIR)); out.push(["artık değiştirildi", c]); }
+    }
+    return out;
+  }
+
+  // ---------- örnek düzenler (sayfa ve sınav aynı kodu kullanır) ----------
+  // Hücre dizini: i = r·N + c (r satır, c sütun). Satır etiketleri yapı olarak döner.
+  function isiLevhasi(N, sensorler, fizik) {
+    const n = N * N, A = [], etiket = [];
+    const birim = (i) => { const r = Array(n).fill("0"); r[i] = "1"; return r; };
+    [...sensorler].sort((a, b) => a - b).forEach((i) => { A.push(birim(i)); etiket.push({ tur: "sensor", r: Math.floor(i / N), c: i % N }); });
+    const olcumSatir = A.length;
+    if (fizik) for (let r = 1; r < N - 1; r++) for (let c = 1; c < N - 1; c++) {
+      const row = Array(n).fill("0"); row[r * N + c] = "4";
+      [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([a, b]) => { row[a * N + b] = "-1"; });
+      A.push(row); etiket.push({ tur: "laplace", r, c });
+    }
+    return { A, olcumSatir, etiket, N };
+  }
+  const YONLER = { yatay: [0, 1], dikey: [1, 0], kosegen: [1, 1], ters: [1, -1] };
+  function isinTomografi(N, yonler) {
+    const n = N * N, A = [], etiket = [];
+    for (const ad of ["yatay", "dikey", "kosegen", "ters"]) {
+      if (!yonler.includes(ad)) continue;
+      const anahtar = { yatay: (r, c) => r, dikey: (r, c) => c, kosegen: (r, c) => r - c, ters: (r, c) => r + c }[ad];
+      const gruplar = new Map();
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const a = anahtar(r, c); if (!gruplar.has(a)) gruplar.set(a, []); gruplar.get(a).push(r * N + c); }
+      [...gruplar.keys()].sort((a, b) => a - b).forEach((a) => {
+        const row = Array(n).fill("0"); gruplar.get(a).forEach((i) => { row[i] = "1"; });
+        A.push(row); etiket.push({ tur: ad, deger: a });
+      });
+    }
+    return { A, olcumSatir: A.length, etiket, N };
+  }
+  // Ayrık harmonik alan (5 noktalı Laplace'ı tam sağlar): 50 + 3c − 2r + (c² − r²)/2 + rc/4
+  function isiAlani(N) {
+    const x = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) x.push(top(K(BigInt(200 + 12 * c - 8 * r + r * c), 4n), K(BigInt(c * c - r * r), 2n)));
+    return x;
+  }
+  // Yumuşak tümsek (her hücrede pozitif): 15 − ((r − (N−1)/2)² + (c − (N−1)/2)²)/2
+  function tumsekAlani(N) {
+    const x = [], m2 = BigInt(N - 1);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const dr = 2n * BigInt(r) - m2, dc = 2n * BigInt(c) - m2;  // 2·(r − orta)
+      x.push(fark(K(15n, 1n), K(dr * dr + dc * dc, 8n)));
+    }
+    return x;
+  }
+  // Kör uzayda bir desen: çekirdek tabanının ilk birkaç sütununun sabit katsayılı toplamı,
+  // en büyük mutlak değeri `boy` olacak biçimde ölçeklenir. A·h = 0 tam olarak sağlanır.
+  function korDesen(s, boy, kac = 3) {
+    const Kmat = tablo(s.cekirdek, "çekirdek"), k = s.kor_boyut, n = s.n;
+    if (!k) return Array.from({ length: n }, () => SIFIR);
+    const katsayi = [K(1n, 1n), K(-2n, 3n), K(1n, 2n), K(1n, 3n)];
+    let h = Array.from({ length: n }, () => SIFIR);
+    for (let t = 0; t < Math.min(kac, k); t++) h = h.map((a, i) => top(a, crp(katsayi[t % 4], Kmat[i][t])));
+    let enb = SIFIR; h.forEach((a) => { const b = mutlak(a); if (b.p * enb.q > enb.p * b.q) enb = b; });
+    if (sifirMi(enb)) return h;
+    const olcek = bol(oku(boy), enb);
+    return h.map((a) => crp(a, olcek));
+  }
+
+  const api = {
+    SURUM, uret, ciktiEkle, dogrula, bozulmuslar, ayristirCekirdek, ayristirSatir,
+    isiLevhasi, isinTomografi, isiAlani, tumsekAlani, korDesen, YONLER,
+    kesir: { K, oku, okuGenis, top, fark, crp, bol, esit, mutlak, yaz, ondalik, sayi, ic, matVek, tablo, vektor },
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else kok.KorNokta = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>
+/* kor_nokta_plan_v1.js — Kör Nokta Denetçisi için ölçüm planı: bir sonraki doğrudan ölçümün kesin kazancı
+   ve bütün alanı kesinleştiren en küçük ölçüm dizisi. Girdi: denetçi makbuzundaki kör uzay tabanı K (n × k).
+   Kural: i hücresi doğrudan ölçülünce kesinleşen hücreler, K satırı K[i,:] ile orantılı olan (sıfır olmayan) hücrelerdir.
+   (Yeni çekirdek {c : K[i,:]·c = 0}; j hücresi kesinleşir ⇔ K[j,:] bu uzayın yok edicisinde ⇔ K[j,:] ∈ span(K[i,:]).) */
+(function (kok, fabrika) {
+  if (typeof module === "object" && module.exports) module.exports = fabrika(require("./kor_nokta_v1.js"));
+  else kok.KorNoktaPlan = fabrika(kok.KorNokta);
+})(typeof self !== "undefined" ? self : this, function (KN) {
+  "use strict";
+  const F = KN.kesir, SURUM = "kor_nokta_plan_v1";
+  const sifir = (q) => q.p === 0n;
+  function anahtar(satir) {                       // satırın orantı sınıfı: ilk sıfır olmayan girdiye bölünmüş hâli
+    const j0 = satir.findIndex((q) => !sifir(q));
+    if (j0 < 0) return null;
+    const b = satir[j0];
+    return j0 + ":" + satir.map((q) => F.yaz(F.bol(q, b))).join(",");
+  }
+  function kazanclar(K) {                         // her hücre için: oraya doğrudan ölçüm konunca kaç hücre kesinleşir
+    const a = K.map(anahtar), say = new Map();
+    for (const x of a) if (x !== null) say.set(x, (say.get(x) || 0) + 1);
+    return a.map((x) => (x === null ? 0 : say.get(x)));
+  }
+  function daralt(K, i) {                         // çekirdeği {c : K[i,:]·c = 0} uzayına indirir: n × (k−1)
+    const j0 = K[i].findIndex((q) => !sifir(q)), piv = K[i][j0], k = K[i].length;
+    const oran = K[i].map((q) => F.bol(q, piv));
+    return K.map((s) => { const y = []; for (let c = 0; c < k; c++) if (c !== j0) y.push(F.fark(s[c], F.crp(oran[c], s[j0]))); return y; });
+  }
+  function plan(mk, adaylar) {
+    const n = mk.n, izin = adaylar ? new Set(adaylar) : null;
+    let K = (mk.pcat.cekirdek || []).map((r) => r.map(F.oku));
+    if (K.length !== n) K = Array.from({ length: n }, () => []);
+    const ilk = kazanclar(K);
+    let kesin = mk.ozet.gorulen; const adimlar = [];
+    while (K[0] && K[0].length > 0) {
+      const g = kazanclar(K); let en = -1;
+      for (let i = 0; i < n; i++) if (g[i] > 0 && (!izin || izin.has(i)) && (en < 0 || g[i] > g[en])) en = i;
+      if (en < 0) break;
+      kesin += g[en]; adimlar.push({ i: en, kazanc: g[en], kesin }); K = daralt(K, en);
+    }
+    return { surum: SURUM, n, kor: mk.pcat.kor_boyut, ilk_kazanc: ilk, adimlar };
+  }
+  return { SURUM, anahtar, kazanclar, daralt, plan };
+});
+</script>
+<script>
+/* kor_nokta_arayuz_v1_2.js — Kör Nokta Denetçisi sayfa arayüzü: sade katman ve ölçüm planı (hesap kor_nokta_v1.js, plan kor_nokta_plan_v1.js) */
+var setLang, toggleLang;
+(function () {
+  "use strict";
+  const KN = window.KorNokta, F = KN.kesir, PL = window.KorNoktaPlan;
+  const $ = (s) => document.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  const SPONSOR_URL = "https://github.com/sponsors/akifoltu-ui";
+  const N = 8;
+  let dil = "en";
+  function el(tag, at, ebeveyn) { const e = document.createElementNS(NS, tag); for (const k in at || {}) e.setAttribute(k, at[k]); if (ebeveyn) ebeveyn.appendChild(e); return e; }
+  const kac = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ============================================================ dil */
+  const METIN = {
+    tr: {
+      nav_record: "KAYIT", nav_sekiller: "ŞEKİLLER", nav_code: "KOD", nav_test: "TEST", nav_destek: "DESTEK",
+      etiket: "// KÖR NOKTA DENETÇİSİ",
+      baslik: "Yapay zekânın çizdiği haritanın hangi kısmı ölçüme dayanıyor?",
+      on: "Bir odanın tek duvarına termometre dizdiğini düşün. Yapay zekâ odanın tam ısı haritasını çiziyor. Termometrelerin yeri ve hemen önü ölçüme dayanıyor; karşı duvardaki desen ise yapay zekânın kendi tahmini. Denetçi bu ayrımı nokta nokta gösterir ve her cevabın kanıtını verir; kanıtı herkes kendi tarayıcısında sınayabilir.",
+      adim1: "<b>Ölçümleri yerleştir.</b> Termometre koy, ışın yönü seç ya da kendi tablonu gir.",
+      adim2: "<b>Haritayı oku.</b> Her nokta üç renkten birini alır: yeşil kesin, sarı belirsiz, kırmızı tamamen tahmin.",
+      adim3: "<b>Tahmini ayır.</b> Çizilen haritanın ölçüme dayanan kısmı ile tahmin kısmı ayrı ayrı gösterilir.",
+      cta: "Denetçiyi dene", cta_pcat: "PCAT ücretsiz testi",
+      giris_svg: "Üst iki sırası termometreli bir levhanın ölçüm haritası",
+      giris_yazi: "Üst iki sırada {s} termometre var. {g} nokta kesin (yeşil), {k} nokta belirsiz (sarı), {h} nokta tamamen tahmin (kırmızı).",
+      dene_tag: "// DENE", dene_baslik: "Bir ölçüm düzenini denetle",
+      dene_giris: "Hazır düzenlerden birini seç ya da kendi tablonu gir. Hesap tamamen tarayıcında, yuvarlamasız tam kesirlerle yapılır.",
+      sekme_isi: "Isı levhası", sekme_isin: "Işın toplamları", sekme_kendi: "Kendi tablon", sekme_makbuz: "Makbuz denetle", sekme_grup: "Denetçi bölümleri",
+      isi_ipucu: "8×8 noktalık bir levha. Termometreler bazı noktalardaki sıcaklığı ölçer. Isı denklemi açıkken her iç nokta dört komşusunun ortalamasına eşittir (kararlı durum). Bir noktaya tıklayınca ayrıntısı açılır; oradan termometre ekleyip kaldırabilirsin. Ölçüm planı, bir sonraki termometrenin en iyi yerini gösterir.",
+      hazir: "Hazır düzenler", h_ust2: "Üst iki sıra", h_kenar: "Bütün kenar", h_ustsol: "Üst ve sol kenar", h_dagin: "Dağınık altı nokta", h_bos: "Boş levha",
+      fizik_kutu: "Isı denklemi (kararlı durum), her iç noktada",
+      isin_ipucu: "8×8 hücrelik bir alan. Her ışın, geçtiği hücrelerin toplamını ölçer (alev, plazma ya da malzeme tomografisindeki gibi). Işınların hangi yönlerden geldiğini seç.",
+      yonler: "Yönler", y_yatay: "Satırlar", y_dikey: "Sütunlar", y_kosegen: "Köşegenler ↘", y_ters: "Köşegenler ↙",
+      kendi_ipucu: "Her satıra bir ölçümü yaz: ölçümün her hücreye nasıl bağlı olduğunu. Sayıları boşluk ya da virgülle ayır; ondalık için nokta (0.5) ya da kesir (1/3) kullan. Denklem satırları, her biri sıfıra eşit olan fizik ya da geometri kısıtlarıdır.",
+      k_olcum: "Ölçüm satırları", k_olcum_ipucu: "Örnek: 1 1 0 0 satırı, bir ölçümün ilk iki hücreyi topladığını yazar.",
+      k_kisit: "Denklem satırları (isteğe bağlı; her biri = 0)", k_x: "Yeniden kurulan alan x (isteğe bağlı)", k_y: "Ölçülen değerler y (isteğe bağlı)", k_boyut: "Haritalar için ızgara boyutu (isteğe bağlı)",
+      calistir: "Denetle", k_ornek_dugme: "Örnek doldur",
+      makbuz_ipucu: "Denetçinin verdiği makbuzu yapıştır ya da dosyadan yükle. Denetleyici hesabı yeniden yapmaz; makbuzu yalnız çarpma ve toplamayla sınar.",
+      makbuz_etiket: "Makbuz (JSON)", dosya_dugme: "Dosyadan yükle", denetle: "Makbuzu denetle",
+      s_gorulen: "Kesin görülen", s_kismen: "Kısmen bağlı", s_hic: "Hiç görülmeyen",
+      karar_tam: "Ölçümler {n} hücrenin hepsini kesin belirliyor", karar_kor: "Ölçümler {n} hücreden {g} tanesini kesin belirliyor",
+      karar_tam_isi: "Ölçümler {n} noktanın hepsini kesin belirliyor", karar_kor_isi: "Ölçümler {n} noktadan {g} tanesini kesin belirliyor",
+      karar_alt_tam: "Bu ölçümlere uyan tek bir harita var; tahmine yer kalmıyor.",
+      karar_alt_kor: "Haritaya {k} ayrı desen eklense ölçümlerin hiçbiri değişmez.",
+      n_pay: "Tahmin payı", n_pay_yok: "harita girilmedi", n_pay_alt: "haritada, değerlerin karelerine göre",
+      renk_g: "<b>Yeşil</b>: bu hücrenin değeri ölçümden kesin çıkıyor.", renk_k: "<b>Sarı</b>: ölçümler bu hücreye değiyor ama değerini tek başına vermiyor.", renk_h: "<b>Kırmızı</b>: bu hücreye ne ölçüm ne kural değiyor; değeri tamamen tahmin.",
+      renk_g_isi: "<b>Yeşil</b>: bu noktanın değeri ölçümden kesin çıkıyor.", renk_k_isi: "<b>Sarı</b>: ölçümler bu noktaya değiyor ama değerini tek başına vermiyor.", renk_h_isi: "<b>Kırmızı</b>: bu noktaya ne ölçüm ne kural değiyor; değeri tamamen tahmin.",
+      h1_baslik: "Ölçüm haritası", h1_acik: "Bir hücreye tıkla; ayrıntısı aşağıda açılır.", h1_acik_isi: "Bir noktaya tıkla; ayrıntısı aşağıda açılır.",
+      h2_baslik: "Örnek harita", h2_acik_demo: "Gerçek haritaya ölçümlerin göremediği bir desen eklendi. Sonuç bütün ölçümlere ve kurallara tam uyuyor.", h2_acik_kendi: "Senin girdiğin harita.",
+      h3_baslik: "Tahmin kısmı", h3_acik: "Haritanın ölçümlerin göremediği kısmı. Bunu ancak yeni bir ölçüm sınayabilir.",
+      h3_desen_baslik: "Örnekte eklenen desen", h3_desen_acik: "Yalnız bu örnekte biliniyor: gerçek haritaya bilerek eklenen desen.",
+      desen_kutu: "Örnekte eklenen deseni göster",
+      desen_temiz: "Eklenen desen yeşil hücrelerin hiçbirine değmiyor: {g} hücrenin hepsinde sıfır.", desen_temiz_isi: "Eklenen desen yeşil noktaların hiçbirine değmiyor: {g} noktanın hepsinde sıfır.",
+      desen_kirli: "Eklenen desen yeşil bir hücreye değdi; bu sonuç bir hata işaretidir.",
+      tutarli: "Harita bütün ölçümlere ve kurallara tam uyuyor: {m} satırın hepsinde fark sıfır.",
+      tutarsiz: "Harita {s} satırda ölçümlerle ya da kurallarla çelişiyor; en büyük fark {a}.",
+      y_yok: "Uyumu sınamak için ölçülen değerleri (y) gir.",
+      dusuk: "düşük", yuksek: "yüksek",
+      detay_nokta: "Nokta ({r}, {c})", detay_hucre: "Hücre ({r}, {c})",
+      d_formul: "Ölçümlerden hesap (tanık ağırlıklarıyla):", d_gorulen_sade: "Bu hücrenin değeri ölçümlerden kesin hesaplanıyor.", d_gorulen_sade_isi: "Bu noktanın değeri ölçümlerden kesin hesaplanıyor.",
+      d_deger: "Ölçümlerden çıkan değer: <b>{v}</b>", d_cikti: "Haritadaki değer: <b>{v}</b>",
+      d_kazanc: "Gürültü kazancı Σ|w| = <b>{k}</b>: her ölçümün hatası en çok ε ise bu hücrenin hatası en çok {k}·ε olur.",
+      d_kazanc_isi: "Gürültü kazancı Σ|w| = <b>{k}</b>: her ölçümün hatası en çok ε ise bu noktanın hatası en çok {k}·ε olur.",
+      d_denklem: "Denklem satırları da kanıta katılıyor; her biri sıfıra eşit olduğu için toplama bir şey eklemiyor.",
+      d_agirlik: "Renk, her termometrenin bu değere katkısını gösteriyor.",
+      d_kismen: "Bir desen var: haritaya eklense hiçbir ölçüm değişmez, ama bu hücrenin değeri değişir. Bu yüzden ölçümler bu değeri tek başına vermiyor.",
+      d_kismen_isi: "Bir desen var: haritaya eklense hiçbir ölçüm değişmez, ama bu noktanın değeri değişir. Bu yüzden ölçümler bu değeri tek başına vermiyor.",
+      d_kismen_deger: "Desenin bu hücredeki değeri: <b>{v}</b>", d_kismen_deger_isi: "Desenin bu noktadaki değeri: <b>{v}</b>",
+      d_hic: "Bu hücreye hiçbir ölçüm ya da kural değmiyor; değeri tamamen tahmin.", d_hic_isi: "Bu noktaya hiçbir ölçüm ya da kural değmiyor; değeri tamamen tahmin.",
+      d_sensor_ekle: "Buraya termometre koy", d_sensor_kaldir: "Termometreyi kaldır",
+      d_desen_baslik: "Ölçümleri değiştirmeyen desen", d_agirlik_baslik: "Bu değeri veren termometreler",
+      teknik_ozet: "Teknik ayrıntı", makbuz_ozet: "Kanıt dosyası (makbuz)",
+      plan_baslik: "Ölçüm planı", plan_koy: "Buraya termometre koy", plan_hepsini_koy: "Planı uygula", csv_indir: "Sonucu CSV olarak indir",
+      plan_sonraki: "<b>Sonraki ölçüm:</b> Hücre ({r}, {c}) doğrudan ölçülürse {g} hücre daha kesinleşir.", plan_sonraki_isi: "<b>Sonraki termometre:</b> Nokta ({r}, {c}). Buraya konursa {g} nokta daha kesinleşir.",
+      plan_hepsi: "<b>Tam plan:</b> {k} hücre daha doğrudan ölçülürse {n} hücrenin hepsi kesinleşir.", plan_hepsi_isi: "<b>Tam plan:</b> {k} termometre daha konursa {n} noktanın hepsi kesinleşir.",
+      plan_egri: "Eklenen ölçüm → kesin hücre:", plan_egri_isi: "Eklenen termometre → kesin nokta:",
+      plan_tam: "Bütün hücreler kesin; yeni ölçüme gerek yok.", plan_tam_isi: "Bütün noktalar kesin; yeni termometreye gerek yok.",
+      d_terim_daha: "ve {m} terim daha",
+      satir: "satır", sutun: "sütun", olcum: "ölçüm",
+      makbuz_baslik: "Makbuz", makbuz_acik: "Bu sonucun makbuzu: kör uzayın genel kanıtı (PCAT biçimi), her hücrenin kanıtı ve alanın ayrışımı. İndirip kendin denetleyebilirsin.",
+      indir: "Makbuzu indir", m_denetle: "Bu makbuzu denetle", m_bozuk: "Bozulmuş bir kopyayı denetle",
+      m_gecti: "Makbuz denetimden geçti: {s} kontrolün hepsi tuttu.", m_dustu: "Makbuz düştü: {s} kontrolden {d} tanesi tutmadı.",
+      m_bozuk_ad: "Bozulma: {ad}", m_ozet: "{n} hücre · rank {r} · kör boyut {k} · {g} kesin görülen, {q} kısmen bağlı, {h} hiç görülmeyen",
+      hesap: "Hesaplanıyor…", bos: "Hiç ölçüm ya da denklem seçilmedi; en az bir tane seç.",
+      hata_sayi: "{ad}, satır {i}, sıra {j}: “{x}” sayı olarak okunamadı.",
+      hata_uzunluk: "{ad}, satır {i}: {a} sayı var, ilk satırda {b} vardı.",
+      hata_x: "x'te {a} sayı var; hücre sayısı {b}.", hata_y: "y'de {a} sayı var; ölçüm satırı sayısı {b}.",
+      hata_bos: "En az bir ölçüm ya da denklem satırı gir.", hata_buyuk: "Bu sürüm en çok {n} hücre ve {m} satırla çalışıyor.",
+      hata_boyut: "Izgara boyutu {a}, hücre sayısı {b} ile uyuşmuyor.", hata_json: "Makbuz JSON olarak okunamadı.",
+      hata_genel: "Hesap tamamlanamadı: {e}",
+      guven_tag: "// NASIL ÇALIŞIR", guven_baslik: "Bu haritaya neden güvenebilirsin",
+      g1_b: "Tam kesirler", g1_p: "Hesap yuvarlamasız yapılır; bütün sayılar tam kesir olarak kalır. Girdiğin tablo bilgisayarından çıkmaz.",
+      g2_b: "İki yönlü kanıt", g2_p: "Kesin görülen her hücre, değerini ölçümlerden hesaplayan bir ağırlık listesiyle; kalan her hücre, ölçümleri değiştirmeyen bir desenle gelir.",
+      g3_b: "Bağımsız denetim", g3_p: "Denetleyici hesabı yeniden yapmaz; makbuzu yalnız çarpma ve toplamayla sınar. Tek bir sayı değişirse denetim düşer.",
+      kapsam: "Makbuz iki şeyi kanıtlar: ölçümlerin hangi hücrelerin değerini kesin belirlediğini ve bir yeniden kurmanın hangi kısmının ölçümlerin görmediği yönlerde durduğunu. O kısım ancak yeni bir ölçümle sınanabilir; harita bu ölçümün nereye gerektiğini gösterir.",
+      destek_tag: "// DESTEK", destek_baslik: "Bu denetçi ücretsiz",
+      destek_p: "İşine yaradıysa destek olabilirsin. Kendi düzeneğin için bir ölçüm tasarımı ya da bir denetimle ilgili soru için de yazabilirsin.",
+      destek_dugme: "Destek için yaz", destek_konu: "Kör Nokta Denetçisi",
+      footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", iletisim_et: "İLETİŞİM",
+      surum: "Kör Nokta Denetçisi, sürüm 1.2 &middot; makbuz biçimi kor_nokta_makbuz_v1",
+    },
+    en: {
+      nav_record: "RECORD", nav_sekiller: "FIGURES", nav_code: "CODE", nav_test: "TEST", nav_destek: "SUPPORT",
+      etiket: "// BLIND-SPOT AUDITOR",
+      baslik: "Which part of an AI-drawn map rests on real measurements?",
+      on: "Picture thermometers along a single wall of a room. An AI draws the full heat map of the room. The spots at and right in front of the thermometers rest on measurements; the pattern by the far wall is the AI's own guess. The auditor shows this split point by point and gives a proof for every answer, which anyone can check in their own browser.",
+      adim1: "<b>Place the measurements.</b> Put down thermometers, pick ray directions or paste your own table.",
+      adim2: "<b>Read the map.</b> Every spot gets one of three colours: green is certain, yellow is open, red is pure guess.",
+      adim3: "<b>Separate the guess.</b> The part of the map that rests on measurements and the guessed part are shown apart.",
+      cta: "Try the auditor", cta_pcat: "PCAT free test",
+      giris_svg: "Measurement map of a plate with thermometers on its top two rows",
+      giris_yazi: "The top two rows hold {s} thermometers. {g} points are certain (green), {k} are open (yellow) and {h} are pure guess (red).",
+      dene_tag: "// TRY IT", dene_baslik: "Audit a measurement layout",
+      dene_giris: "Pick a ready layout or paste your own table. Everything is computed in your browser with exact fractions, without rounding.",
+      sekme_isi: "Heat plate", sekme_isin: "Ray sums", sekme_kendi: "Your own table", sekme_makbuz: "Check a receipt", sekme_grup: "Auditor sections",
+      isi_ipucu: "A plate of 8×8 points. Thermometers read the temperature at some points. With the heat equation on, every interior point equals the average of its four neighbours (steady state). Click a point to open its details; you can add or remove a thermometer there. The measurement plan shows the best spot for the next thermometer.",
+      hazir: "Ready layouts", h_ust2: "Top two rows", h_kenar: "Whole edge", h_ustsol: "Top and left edge", h_dagin: "Six scattered points", h_bos: "Empty plate",
+      fizik_kutu: "Heat equation (steady state) at every interior point",
+      isin_ipucu: "A field of 8×8 cells. Each ray measures the sum of the cells it crosses, as in flame, plasma or materials tomography. Choose the directions the rays come from.",
+      yonler: "Directions", y_yatay: "Rows", y_dikey: "Columns", y_kosegen: "Diagonals ↘", y_ters: "Diagonals ↙",
+      kendi_ipucu: "Write one measurement per line: how it depends on each cell. Separate numbers with spaces or commas; use a point for decimals (0.5) or a fraction (1/3). Equation rows are physics or geometry constraints, each equal to zero.",
+      k_olcum: "Measurement rows", k_olcum_ipucu: "Example: the row 1 1 0 0 says a measurement adds the first two cells.",
+      k_kisit: "Equation rows (optional, each = 0)", k_x: "Reconstructed field x (optional)", k_y: "Measured values y (optional)", k_boyut: "Grid size for the maps (optional)",
+      calistir: "Run the audit", k_ornek_dugme: "Fill an example",
+      makbuz_ipucu: "Paste a receipt from the auditor or load it from a file. The checker does not redo the computation; it tests the receipt with multiplications and additions only.",
+      makbuz_etiket: "Receipt (JSON)", dosya_dugme: "Load from file", denetle: "Check the receipt",
+      s_gorulen: "Determined", s_kismen: "Partly constrained", s_hic: "Unmeasured",
+      karar_tam: "The measurements fix all {n} cells", karar_kor: "The measurements fix {g} of {n} cells",
+      karar_tam_isi: "The measurements fix all {n} points", karar_kor_isi: "The measurements fix {g} of {n} points",
+      karar_alt_tam: "Exactly one map fits these measurements; nothing is left to guess.",
+      karar_alt_kor: "{k} separate patterns could be added to the map without changing a single measurement.",
+      n_pay: "Guessed share", n_pay_yok: "no map given", n_pay_alt: "of the map, by squared values",
+      renk_g: "<b>Green</b>: the measurements fix this cell's value exactly.", renk_k: "<b>Yellow</b>: measurements touch this cell but do not fix its value on their own.", renk_h: "<b>Red</b>: no measurement or rule touches this cell; its value is a pure guess.",
+      renk_g_isi: "<b>Green</b>: the measurements fix this point's value exactly.", renk_k_isi: "<b>Yellow</b>: measurements touch this point but do not fix its value on their own.", renk_h_isi: "<b>Red</b>: no measurement or rule touches this point; its value is a pure guess.",
+      h1_baslik: "Measurement map", h1_acik: "Click a cell to open its details below.", h1_acik_isi: "Click a point to open its details below.",
+      h2_baslik: "Example map", h2_acik_demo: "A pattern the measurements cannot see was added to the true map. The result fits every measurement and rule exactly.", h2_acik_kendi: "The map you entered.",
+      h3_baslik: "The guessed part", h3_acik: "The part of the map the measurements cannot see. Only a new measurement can test it.",
+      h3_desen_baslik: "Pattern added in the example", h3_desen_acik: "Known only in this example: the pattern deliberately added to the true map.",
+      desen_kutu: "Show the pattern added in the example",
+      desen_temiz: "The added pattern touches no green cell: it is zero at all {g} of them.", desen_temiz_isi: "The added pattern touches no green point: it is zero at all {g} of them.",
+      desen_kirli: "The added pattern touched a green cell; this result signals an error.",
+      tutarli: "The map fits every measurement and rule exactly: the difference is zero in all {m} rows.",
+      tutarsiz: "The map conflicts with the measurements or rules in {s} rows; the largest difference is {a}.",
+      y_yok: "Enter the measured values (y) to test the fit.",
+      dusuk: "low", yuksek: "high",
+      detay_nokta: "Point ({r}, {c})", detay_hucre: "Cell ({r}, {c})",
+      d_formul: "Computed from the measurements (witness weights):", d_gorulen_sade: "The measurements fix this cell's value exactly.", d_gorulen_sade_isi: "The measurements fix this point's value exactly.",
+      d_deger: "Value from the measurements: <b>{v}</b>", d_cikti: "Value on the map: <b>{v}</b>",
+      d_kazanc: "Noise gain Σ|w| = <b>{k}</b>: if every measurement is off by at most ε, this cell is off by at most {k}·ε.",
+      d_kazanc_isi: "Noise gain Σ|w| = <b>{k}</b>: if every measurement is off by at most ε, this point is off by at most {k}·ε.",
+      d_denklem: "Equation rows also take part in the proof; each equals zero, so they add nothing to the sum.",
+      d_agirlik: "The colour shows how much each thermometer contributes to this value.",
+      d_kismen: "There is a pattern that changes no measurement when added to the map, yet it changes this cell's value. So the measurements do not fix this value on their own.",
+      d_kismen_isi: "There is a pattern that changes no measurement when added to the map, yet it changes this point's value. So the measurements do not fix this value on their own.",
+      d_kismen_deger: "Value of the pattern at this cell: <b>{v}</b>", d_kismen_deger_isi: "Value of the pattern at this point: <b>{v}</b>",
+      d_hic: "No measurement or rule touches this cell; its value is a pure guess.", d_hic_isi: "No measurement or rule touches this point; its value is a pure guess.",
+      d_sensor_ekle: "Place a thermometer here", d_sensor_kaldir: "Remove this thermometer",
+      d_desen_baslik: "Pattern that changes no measurement", d_agirlik_baslik: "Thermometers behind this value",
+      teknik_ozet: "Technical detail", makbuz_ozet: "Proof file (receipt)",
+      plan_baslik: "Measurement plan", plan_koy: "Place a thermometer there", plan_hepsini_koy: "Apply the plan", csv_indir: "Download the result as CSV",
+      plan_sonraki: "<b>Next measurement:</b> measuring cell ({r}, {c}) directly raises the fixed cells by {g}.", plan_sonraki_isi: "<b>Next thermometer:</b> point ({r}, {c}). Placing one there raises the fixed points by {g}.",
+      plan_hepsi: "<b>Full plan:</b> measuring {k} more cells directly fixes all {n} cells.", plan_hepsi_isi: "<b>Full plan:</b> {k} more thermometers fix all {n} points.",
+      plan_egri: "Measurements added → cells fixed:", plan_egri_isi: "Thermometers added → points fixed:",
+      plan_tam: "Every cell is fixed; no new measurement is needed.", plan_tam_isi: "Every point is fixed; no new thermometer is needed.",
+      d_terim_daha: "and {m} more terms",
+      satir: "row", sutun: "column", olcum: "measurement",
+      makbuz_baslik: "Receipt", makbuz_acik: "The receipt for this result: the blind-space certificate (PCAT format), a proof for every cell and the split of the field. Download it and check it yourself.",
+      indir: "Download the receipt", m_denetle: "Check this receipt", m_bozuk: "Check a tampered copy",
+      m_gecti: "The receipt passed: all {s} checks held.", m_dustu: "The receipt failed: {d} of {s} checks did not hold.",
+      m_bozuk_ad: "Tampering: {ad}", m_ozet: "{n} cells · rank {r} · blind dimension {k} · {g} determined, {q} partly constrained, {h} unmeasured",
+      hesap: "Computing…", bos: "No measurement or equation is selected; choose at least one.",
+      hata_sayi: "{ad}, row {i}, entry {j}: “{x}” is not a number.",
+      hata_uzunluk: "{ad}, row {i}: {a} numbers, while the first row has {b}.",
+      hata_x: "x has {a} numbers; the number of cells is {b}.", hata_y: "y has {a} numbers; the number of measurement rows is {b}.",
+      hata_bos: "Enter at least one measurement or equation row.", hata_buyuk: "This version handles at most {n} cells and {m} rows.",
+      hata_boyut: "Grid size {a} does not match the {b} cells.", hata_json: "The receipt could not be read as JSON.",
+      hata_genel: "The computation did not finish: {e}",
+      guven_tag: "// HOW IT WORKS", guven_baslik: "Why you can trust the map",
+      g1_b: "Exact fractions", g1_p: "The computation never rounds; every number stays an exact fraction. The table you enter never leaves your computer.",
+      g2_b: "Proof in both directions", g2_p: "Each determined cell comes with weights that compute its value from the measurements; every other cell comes with a pattern that leaves the measurements unchanged.",
+      g3_b: "Independent check", g3_p: "The checker does not redo the computation; it tests the receipt with multiplications and additions only. Change a single number and the check fails.",
+      kapsam: "The receipt proves two things: which cells the measurements fix, and which part of a reconstruction lies along directions the measurements miss. That part can be tested only by a new measurement, and the map shows where one is needed.",
+      destek_tag: "// SUPPORT", destek_baslik: "This auditor is free",
+      destek_p: "If it helps your work, you can support it. You can also write about a measurement design for your own setup or a question about an audit.",
+      destek_dugme: "Write to support", destek_konu: "Blind-Spot Auditor",
+      footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", iletisim_et: "GET IN TOUCH",
+      surum: "Blind-Spot Auditor, version 1.2 &middot; receipt format kor_nokta_makbuz_v1",
+    },
+  };
+  // Hesap modüllerinin Türkçe kontrol ve bozulma adlarının İngilizcesi
+  const EN_ADLAR = {
+    "biçim kor_nokta_makbuz_v1": "format kor_nokta_makbuz_v1",
+    "boyutlar (n, m, ölçüm satırı)": "sizes (n, m, measurement rows)",
+    "her hücre için tek kayıt, sırayla": "one record per cell, in order",
+    "görülen hücreler: wᵀA = eᵢᵀ": "determined cells: wᵀA = eᵢᵀ",
+    "görülen hücreler: gürültü kazancı = Σ|wⱼ| (ölçüm satırları)": "determined cells: noise gain = Σ|wⱼ| (measurement rows)",
+    "kısmen görülen hücreler: A·k = 0 ve kᵢ ≠ 0": "partly constrained cells: A·k = 0 and kᵢ ≠ 0",
+    "hiç görülmeyen hücreler: sütun sıfır": "unmeasured cells: zero column",
+    "özet sayıları": "summary counts",
+    "çıktı: uzunluklar": "field: lengths",
+    "çıktı: veri + kör = x": "field: data part + blind part = x",
+    "çıktı: A·kör = 0 (kör kısım hiçbir ölçümü değiştirmez)": "field: A·blind = 0 (the blind part changes no measurement)",
+    "çıktı: Kᵀ·veri = 0 (ayrışım dik, dolayısıyla tek)": "field: Kᵀ·data = 0 (the split is orthogonal, hence unique)",
+    "çıktı: kör pay = ‖kör‖² / ‖x‖²": "field: blind share = ‖blind‖² / ‖x‖²",
+    "çıktı: artık = A·x − (veri, 0)": "field: residual = A·x − (y, 0)",
+    "okuma": "reading",
+    "şekil ve r + k = n": "shape and r + k = n",
+    "kanonik SHA-256": "canonical SHA-256",
+    "dizinler ve boyutlar": "indices and sizes",
+    "L · A[satırlar, sütunlar] = I  (rank ≥ r)": "L · A[rows, cols] = I  (rank ≥ r)",
+    "A · K = 0  (kör yönler)": "A · K = 0  (blind directions)",
+    "K[kör_satırlar] = I  (kör yönler bağımsız)": "K[blind rows] = I  (blind directions independent)",
+    "görülen bir hücrenin tanığında tek sayı değişti": "one number changed in a determined cell's witness",
+    "bir gürültü kazancı büyütüldü": "a noise gain was increased",
+    "kısmen görülen bir hücre 'görülen' diye yazıldı": "a partly constrained cell was labelled determined",
+    "kör tanığı yanlış sütunu gösteriyor": "a blind witness points to the wrong column",
+    "hiç görülmeyen bir hücre 'kısmen görülen' diye yazıldı": "an unmeasured cell was labelled partly constrained",
+    "ölçülen bir hücre 'hiç görülmeyen' diye yazıldı": "a measured cell was labelled unmeasured",
+    "özet sayısı bir fazla yazıldı": "a summary count was raised by one",
+    "ölçüm tablosunda tek sayı değişti": "one number changed in the measurement table",
+    "kör kısımla veri kısmı arasında pay kaydırıldı": "a share was moved between the blind part and the data part",
+    "kör pay 1/100 fazla yazıldı": "the blind share was raised by 1/100",
+    "artık değiştirildi": "a residual was changed",
+  };
+  function t(k, v) {
+    let s = METIN[dil][k]; if (s === undefined) s = METIN.en[k]; if (s === undefined) return k;
+    for (const a in v || {}) s = s.split("{" + a + "}").join(String(v[a]));
+    return s;
+  }
+  // kipe göre metin: ısı levhasında "nokta", diğer kiplerde "hücre"
+  function tm(k, v) { const ki = k + "_isi"; return t(durum.mod === "isi" && (METIN[dil][ki] !== undefined || METIN.en[ki] !== undefined) ? ki : k, v); }
+  function cevir(s) {
+    if (dil === "tr" || !s) return s;
+    if (s.startsWith("genel makbuz: ")) return "blind-space certificate: " + cevir(s.slice(14));
+    if (EN_ADLAR[s]) return EN_ADLAR[s];
+    return s.replace(/hücre/g, "cell").replace(/beyan/g, "declared").replace(/kör tanığı/g, "blind witness").replace(/sütun sıfır değil/g, "column not zero")
+      .replace(/kazanç/g, "gain").replace(/sınıf tanınmıyor/g, "unknown class").replace(/ilk fark/g, "first difference").replace(/ilk sıfır olmayan/g, "first nonzero")
+      .replace(/ölçüm/g, "measurement");
+  }
+
+  /* ============================================================ sayı biçimi */
+  function sayiYaz(q, b = 2) {
+    let s = F.ondalik(q, b);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    if (s === "-0") s = "0";
+    return dil === "tr" ? s.replace(".", ",") : s;
+  }
+  function yuzde(q) { const s = sayiYaz(F.crp(q, F.K(100n, 1n)), 1); return dil === "tr" ? "%" + s : s + "%"; }
+  const kucukQ = (a, b) => a.p * b.q < b.p * a.q;
+  function aralikQ(v) { let mn = v[0], mx = v[0]; for (const q of v) { if (kucukQ(q, mn)) mn = q; if (kucukQ(mx, q)) mx = q; } return [mn, mx]; }
+  function absMaxQ(v) { let m = F.K(0n, 1n); for (const q of v) { const a = F.mutlak(q); if (kucukQ(m, a)) m = a; } return m; }
+
+  /* ============================================================ renkler */
+  const SINIF_RENK = { gorulen: "#0aac23", kismen: "#fbb315", hic: "#dc3c3d" };
+  function karis(a, b, u) {
+    const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+    return "#" + pa.map((x, i) => Math.round(x + (pb[i] - x) * u).toString(16).padStart(2, "0")).join("");
+  }
+  const SIRALI = ["#0e1a2b", "#2a5a8f", "#3f7fc4", "#78b0ee", "#d6e8fb"];
+  function sirali(u) { const s = Math.max(0, Math.min(1, u)) * (SIRALI.length - 1), i = Math.min(SIRALI.length - 2, Math.floor(s)); return karis(SIRALI[i], SIRALI[i + 1], s - i); }
+  function ayrisan(u) {
+    const z = "#121822", v = Math.max(-1, Math.min(1, u));
+    if (v >= 0) return v < 0.5 ? karis(z, "#b07a2a", v * 2) : karis("#b07a2a", "#e3ab57", (v - 0.5) * 2);
+    const w = -v; return w < 0.5 ? karis(z, "#3f7fc4", w * 2) : karis("#3f7fc4", "#78b0ee", (w - 0.5) * 2);
+  }
+  const IKON = {
+    iyi: '<svg class="ikon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#0aac23" stroke-width="2"/><path d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="#0aac23" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    uyari: '<svg class="ikon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4L37 34H3z" fill="none" stroke="#fbb315" stroke-width="2" stroke-linejoin="round"/><path d="M20 15v9" stroke="#fbb315" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="29" r="1.7" fill="#fbb315"/></svg>',
+  };
+  function kucukIkon(tur) {
+    if (tur === "iyi") return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#0aac23" stroke-width="1.5"/><path d="M5 9.3l2.6 2.6L13 6.4" fill="none" stroke="#0aac23" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#dc3c3d" stroke-width="1.5"/><path d="M6 6l6 6M12 6l-6 6" stroke="#dc3c3d" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  const uyariKutu = (m) => `<div class="uyari-kutu" role="alert">${IKON.uyari.replace('class="ikon"', 'width="20" height="20"')}<span>${m}</span></div>`;
+
+  /* ============================================================ ızgara çizimi */
+  const HUC = 40, PAY = 12;
+  function izgara(svg, R, C, boya, sec = {}) {
+    [...svg.childNodes].forEach((c) => { if (c.nodeName !== "title") svg.removeChild(c); });
+    const W = C * HUC + 2 * PAY, H = R * HUC + 2 * PAY;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const g = el("g", {}, svg);
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const i = r * C + c;
+      const rc = el("rect", { x: PAY + c * HUC + 1.5, y: PAY + r * HUC + 1.5, width: HUC - 3, height: HUC - 3, rx: 3, fill: boya(i) }, g);
+      if (sec.baslik) { const tt = el("title", {}, rc); tt.textContent = sec.baslik(i); }
+      if (sec.tikla) {
+        rc.setAttribute("class", "hucre"); rc.setAttribute("tabindex", "0"); rc.setAttribute("role", "button");
+        if (sec.baslik) rc.setAttribute("aria-label", sec.baslik(i));
+        rc.addEventListener("click", () => sec.tikla(i));
+        rc.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec.tikla(i); } });
+      }
+    }
+    if (sec.ust) sec.ust(svg, { R, C });
+    if (sec.secili !== undefined && sec.secili !== null && sec.secili < R * C) {
+      const r = Math.floor(sec.secili / C), c = sec.secili % C;
+      el("rect", { x: PAY + c * HUC, y: PAY + r * HUC, width: HUC, height: HUC, rx: 4, fill: "none", stroke: "#e8f0fa", "stroke-width": 2.5, "pointer-events": "none" }, svg);
+    }
+  }
+  function sensorCiz(svg, sensorler, C) {
+    for (const i of sensorler) {
+      const r = Math.floor(i / C), c = i % C;
+      el("circle", { cx: PAY + c * HUC + HUC / 2, cy: PAY + r * HUC + HUC / 2, r: 7, fill: "none", stroke: "#e8f0fa", "stroke-width": 2, "pointer-events": "none" }, svg);
+    }
+  }
+  function isinCiz(svg, yonler, R, C) {
+    const g = el("g", { stroke: "#e8f0fa", "stroke-opacity": 0.2, "stroke-width": 1, "pointer-events": "none" }, svg);
+    const mx = (c) => PAY + c * HUC + HUC / 2, my = (r) => PAY + r * HUC + HUC / 2, y2 = HUC / 2;
+    const cizgi = (x1, yy1, x2, yy2) => el("line", { x1, y1: yy1, x2, y2: yy2 }, g);
+    if (yonler.includes("yatay")) for (let r = 0; r < R; r++) cizgi(mx(0) - y2, my(r), mx(C - 1) + y2, my(r));
+    if (yonler.includes("dikey")) for (let c = 0; c < C; c++) cizgi(mx(c), my(0) - y2, mx(c), my(R - 1) + y2);
+    if (yonler.includes("kosegen")) for (let d = -(C - 1); d <= R - 1; d++) {
+      const r0 = Math.max(0, d), r1 = Math.min(R - 1, C - 1 + d);
+      cizgi(mx(r0 - d) - y2, my(r0) - y2, mx(r1 - d) + y2, my(r1) + y2);
+    }
+    if (yonler.includes("ters")) for (let s = 0; s <= R + C - 2; s++) {
+      const r0 = Math.max(0, s - (C - 1)), r1 = Math.min(R - 1, s);
+      cizgi(mx(s - r0) + y2, my(r0) - y2, mx(s - r1) - y2, my(r1) + y2);
+    }
+  }
+  function olcekLejant(dusukRenk, yuksekRenk, ortaRenk, sol, sag) {
+    const grad = ortaRenk ? `linear-gradient(90deg,${dusukRenk},${ortaRenk},${yuksekRenk})` : `linear-gradient(90deg,${dusukRenk},${yuksekRenk})`;
+    return `<span class="olcek">${sol}<b style="background:${grad}"></b>${sag}</span>`;
+  }
+
+  /* ============================================================ durum ve hazır düzenler */
+  const HAZIR = {
+    ust2: () => Array.from({ length: N }, (_, c) => [c, N + c]).flat(),
+    kenar: () => { const s = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (r === 0 || c === 0 || r === N - 1 || c === N - 1) s.push(r * N + c); return s; },
+    ustsol: () => { const s = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (r === 0 || c === 0) s.push(r * N + c); return s; },
+    dagin: () => [0, 7, 27, 36, 56, 63],
+    bos: () => [],
+  };
+  const durum = { mod: "isi", sensor: new Set(HAZIR.ust2()), fizik: true, yonler: ["yatay", "dikey"], secili: null, desen: false, sonuc: null, kendi: null, bozukSira: 0, makbuzAcik: false, teknikAcik: false };
+
+  function satirEtiketi(e, j) {
+    if (!e) return t("olcum") + " " + (j + 1);
+    if (e.tur === "sensor") return `T(${e.r + 1},${e.c + 1})`;
+    if (e.tur === "laplace") return `L(${e.r + 1},${e.c + 1})`;
+    if (e.tur === "yatay") return `Σ ${t("satir")} ${e.deger + 1}`;
+    if (e.tur === "dikey") return `Σ ${t("sutun")} ${e.deger + 1}`;
+    if (e.tur === "kosegen") return `Σ↘(r−c=${e.deger})`;
+    if (e.tur === "ters") return `Σ↙(r+c=${e.deger})`;
+    return t("olcum") + " " + (j + 1);
+  }
+
+  /* ============================================================ hesap */
+  function demoHesapla() {
+    let d, dogru, ad, boy;
+    if (durum.mod === "isi") { d = KN.isiLevhasi(N, [...durum.sensor], durum.fizik); dogru = KN.isiAlani(N); ad = "isi_levhasi_8x8"; boy = "8"; }
+    else { d = KN.isinTomografi(N, durum.yonler); dogru = KN.tumsekAlani(N); ad = "isin_toplamlari_8x8"; boy = "3"; }
+    if (!d.A.length) return { bos: true };
+    const mk = KN.uret(ad, d.A, { olcumSatir: d.olcumSatir });
+    const h = KN.korDesen(mk.pcat, boy);
+    const x = dogru.map((a, i) => F.top(a, h[i]));
+    const A = F.tablo(mk.pcat.A, "A");
+    const y = F.matVek(A.slice(0, d.olcumSatir), dogru);
+    KN.ciktiEkle(mk, x, y);
+    return { mk, R: N, C: N, etiket: d.etiket, desen: h, demo: true };
+  }
+
+  function hesaplaVeGoster() {
+    const kutu = $("#sonuc");
+    kutu.innerHTML = `<p class="durum">${t("hesap")}</p>`;
+    setTimeout(() => {
+      try {
+        durum.sonuc = durum.mod === "kendi" ? durum.kendi : demoHesapla();
+      } catch (e) {
+        durum.sonuc = { hata: t("hata_genel", { e: kac(e && e.message ? e.message : e) }) };
+      }
+      durum.secili = null; durum.bozukSira = 0;
+      goster();
+    }, 15);
+  }
+
+  /* ============================================================ sonuç */
+  function varsayilanSecim(mk) {
+    const k = mk.hucreler.find((h) => h.sinif === "kismen") || mk.hucreler.find((h) => h.sinif === "hic");
+    return k ? k.i : 0;
+  }
+  function goster() {
+    const S = durum.sonuc, kutu = $("#sonuc");
+    if (!S) { kutu.innerHTML = ""; return; }
+    if (S.hata) { kutu.innerHTML = uyariKutu(S.hata); return; }
+    if (S.bos) { kutu.innerHTML = uyariKutu(t("bos")); return; }
+    const mk = S.mk, oz = mk.ozet, n = mk.n, k = mk.pcat.kor_boyut, c = mk.cikti;
+    if (!S.plan) S.plan = PL.plan(mk);
+    if (durum.secili === null || durum.secili >= n) durum.secili = varsayilanSecim(mk);
+    const serit = ["gorulen", "kismen", "hic"].filter((s) => oz[s]).map((s) => `<i style="flex:${oz[s]} 1 0;background:${SINIF_RENK[s]}" title="${t("s_" + s)}: ${oz[s]}"></i>`).join("");
+    let html = `<div class="karar">${k === 0 ? IKON.iyi : IKON.uyari}<div><h3>${k === 0 ? tm("karar_tam", { n }) : tm("karar_kor", { g: oz.gorulen, n })}</h3>`
+      + `<p>${k === 0 ? t("karar_alt_tam") : t("karar_alt_kor", { k })}</p></div><div class="serit"><div class="serit-iz">${serit}</div></div></div>`;
+    html += `<div class="sayilar"><div><span>${t("s_gorulen")}</span><b>${oz.gorulen}</b></div><div><span>${t("s_kismen")}</span><b>${oz.kismen}</b></div>`
+      + `<div><span>${t("s_hic")}</span><b>${oz.hic}</b></div><div><span>${t("n_pay")}</span><b>${c ? yuzde(F.oku(c.kor_pay)) : "—"}</b><span>${c ? t("n_pay_alt") : t("n_pay_yok")}</span></div></div>`;
+    html += `<ul class="renk-anlam">${["gorulen", "kismen", "hic"].map((s, j) => `<li><i style="background:${SINIF_RENK[s]}"></i><span>${tm("renk_" + "gkh"[j])}</span></li>`).join("")}</ul>`;
+    html += planPaneli(S, n);
+    const lejant1 = ["gorulen", "kismen", "hic"].map((s) => `<span><i style="background:${SINIF_RENK[s]}"></i>${t("s_" + s)}</span>`).join("");
+    html += `<div class="haritalar"><figure class="harita"><h4>${t("h1_baslik")}</h4><p class="aciklama">${tm("h1_acik")}</p><svg id="h-sinif" role="img" aria-label="${kac(t("h1_baslik"))}"></svg><div class="lejant">${lejant1}</div></figure>`;
+    if (c) {
+      html += `<figure class="harita"><h4>${t("h2_baslik")}</h4><p class="aciklama">${S.demo ? t("h2_acik_demo") : t("h2_acik_kendi")}</p><svg id="h-cikti" role="img" aria-label="${kac(t("h2_baslik"))}"></svg><div class="lejant" id="l-cikti"></div></figure>`;
+      html += `<figure class="harita"><h4 id="h3-baslik">${durum.desen && S.demo ? t("h3_desen_baslik") : t("h3_baslik")}</h4><p class="aciklama" id="h3-acik">${durum.desen && S.demo ? t("h3_desen_acik") : t("h3_acik")}</p><svg id="h-kor" role="img" aria-label="${kac(t("h3_baslik"))}"></svg><div class="lejant" id="l-kor"></div>`
+        + (S.demo ? `<label class="kutu kontrol-alt"><input type="checkbox" id="desen-kutu"${durum.desen ? " checked" : ""}> <span>${t("desen_kutu")}</span></label>` : "") + `</figure>`;
+    }
+    html += `</div>`;
+    // uyum ve desen satırları
+    const notlar = [];
+    if (c) {
+      if (c.artik) {
+        const art = c.artik.map(F.oku), cel = art.filter((a) => a.p !== 0n).length;
+        notlar.push(cel === 0 ? `${kucukIkon("iyi")}<span>${t("tutarli", { m: art.length })}</span>` : `${kucukIkon("kotu")}<span>${t("tutarsiz", { s: cel, a: sayiYaz(absMaxQ(art), 4) })}</span>`);
+      } else notlar.push(`<span style="grid-column:1/-1;color:var(--tx3)">${t("y_yok")}</span>`);
+      if (S.demo) {
+        const temiz = mk.hucreler.every((h) => h.sinif !== "gorulen" || S.desen[h.i].p === 0n);
+        notlar.push(temiz ? `${kucukIkon("iyi")}<span>${tm("desen_temiz", { g: oz.gorulen })}</span>` : `${kucukIkon("kotu")}<span>${t("desen_kirli")}</span>`);
+      }
+    }
+    if (notlar.length) html += `<ul class="denetim" style="padding:18px 0;border-bottom:1px solid var(--line)">${notlar.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+    html += `<div class="detay" id="detay"></div>`;
+    html += `<details class="makbuz-alani teknik" id="teknik-makbuz"${durum.makbuzAcik ? " open" : ""}><summary>${t("makbuz_ozet")}</summary><p>${t("makbuz_acik")}</p>`
+      + `<div class="dugmeler" style="margin-top:12px"><button type="button" class="btn btn-secondary btn-kucuk" id="m-indir">${t("indir")}</button>`
+      + `<button type="button" class="btn btn-secondary btn-kucuk" id="m-kendi">${t("m_denetle")}</button><button type="button" class="btn btn-secondary btn-kucuk" id="m-boz">${t("m_bozuk")}</button></div><div id="m-sonuc"></div></details>`;
+    kutu.innerHTML = html;
+    $("#teknik-makbuz").addEventListener("toggle", (e) => { durum.makbuzAcik = e.target.open; });
+    haritalariCiz();
+    detayCiz();
+    $("#m-indir").addEventListener("click", () => indir(`kor_nokta_makbuz_${mk.ad}.json`, JSON.stringify(mk, null, 1), "application/json"));
+    $("#m-kendi").addEventListener("click", () => denetimGoster($("#m-sonuc"), mk, null));
+    $("#m-boz").addEventListener("click", () => {
+      const liste = KN.bozulmuslar(mk); if (!liste.length) return;
+      const [ad, b] = liste[durum.bozukSira % liste.length]; durum.bozukSira++;
+      denetimGoster($("#m-sonuc"), b, ad);
+    });
+    const pk = $("#plan-koy"); if (pk) pk.addEventListener("click", () => planUygula([S.plan.adimlar[0].i]));
+    const ph = $("#plan-hepsi"); if (ph) ph.addEventListener("click", () => planUygula(S.plan.adimlar.map((a) => a.i)));
+    const cv = $("#csv-indir"); if (cv) cv.addEventListener("click", csvIndir);
+    const dk = $("#desen-kutu");
+    if (dk) dk.addEventListener("change", () => { durum.desen = dk.checked; haritalariCiz(); $("#h3-baslik").textContent = durum.desen ? t("h3_desen_baslik") : t("h3_baslik"); $("#h3-acik").textContent = durum.desen ? t("h3_desen_acik") : t("h3_acik"); });
+    duyur($(".karar h3").textContent);
+  }
+
+  /* ============================================================ ölçüm planı */
+  function planPaneli(S, n) {
+    const P = S.plan, C = S.C, a = P.adimlar, isi = durum.mod === "isi" && S.demo;
+    const csv = `<button type="button" class="btn btn-secondary btn-kucuk" id="csv-indir">${t("csv_indir")}</button>`;
+    let h = `<div class="plan" id="plan"><h4>${t("plan_baslik")}</h4>`;
+    if (!a.length) return h + `<p>${tm("plan_tam")}</p><div class="dugmeler">${csv}</div></div>`;
+    const r = Math.floor(a[0].i / C) + 1, c = (a[0].i % C) + 1;
+    h += `<p>${tm("plan_sonraki", { r, c, g: a[0].kazanc })}</p><p>${tm("plan_hepsi", { k: a.length, n })}</p>`;
+    const sec = a.length > 6 ? a.slice(0, 4).concat([null], a.slice(-1)) : a;
+    h += `<p class="egri">${tm("plan_egri")} ${sec.map((x) => (x ? `+${a.indexOf(x) + 1} → ${x.kesin}` : "…")).join(" · ")}</p>`;
+    h += `<div class="dugmeler">` + (isi ? `<button type="button" class="btn btn-primary btn-kucuk" id="plan-koy">${t("plan_koy")}</button><button type="button" class="btn btn-secondary btn-kucuk" id="plan-hepsi">${t("plan_hepsini_koy")}</button>` : "") + `${csv}</div>`;
+    return h + `</div>`;
+  }
+  function planIsaret(svg, C) {
+    const P = durum.sonuc && durum.sonuc.plan; if (!P || !P.adimlar.length) return;
+    const i = P.adimlar[0].i, r = Math.floor(i / C), c = i % C;
+    el("rect", { x: PAY + c * HUC + 6, y: PAY + r * HUC + 6, width: HUC - 12, height: HUC - 12, rx: 3, fill: "none", stroke: "#e8f0fa", "stroke-width": 2, "stroke-dasharray": "4 3", "pointer-events": "none", class: "plan-isaret" }, svg);
+  }
+  function planUygula(hucreler) {
+    hucreler.forEach((i) => durum.sensor.add(i)); hazirIsaretle();
+    $("#sonuc").insertAdjacentHTML("afterbegin", `<p class="durum">${t("hesap")}</p>`);
+    setTimeout(() => {
+      try { durum.sonuc = demoHesapla(); } catch (e) { durum.sonuc = { hata: t("hata_genel", { e: kac(e && e.message ? e.message : e) }) }; }
+      durum.secili = hucreler[0]; durum.bozukSira = 0; goster();
+    }, 15);
+  }
+  function csvIndir() {
+    const S = durum.sonuc, mk = S.mk, C = S.C, c = mk.cikti, P = S.plan;
+    const ad = dil === "tr" ? { gorulen: "kesin", kismen: "belirsiz", hic: "tahmin" } : { gorulen: "fixed", kismen: "open", hic: "guess" };
+    const bas = dil === "tr" ? "satir,sutun,sinif,plan_sirasi,ilk_kazanc,harita_degeri,tahmin_kismi" : "row,col,class,plan_order,first_gain,map_value,guessed_part";
+    const sira = new Map(P.adimlar.map((x, j) => [x.i, j + 1])), sayi = (s) => String(Number(F.sayi(F.oku(s)).toPrecision(12)));
+    const sat = mk.hucreler.map((h) => [Math.floor(h.i / C) + 1, (h.i % C) + 1, ad[h.sinif], sira.get(h.i) || "", P.ilk_kazanc[h.i], c ? sayi(c.x[h.i]) : "", c ? sayi(c.kor[h.i]) : ""].join(","));
+    indir(`kor_nokta_${mk.ad}.csv`, [bas].concat(sat).join("\n") + "\n", "text/csv");
+  }
+
+  function haritalariCiz() {
+    const S = durum.sonuc, mk = S.mk, R = S.R, C = S.C, c = mk.cikti;
+    const sinifBaslik = (i) => `${(durum.mod === "isi" ? t("detay_nokta") : t("detay_hucre")).replace("{r}", Math.floor(i / C) + 1).replace("{c}", (i % C) + 1)}: ${t("s_" + mk.hucreler[i].sinif)}`;
+    izgara($("#h-sinif"), R, C, (i) => SINIF_RENK[mk.hucreler[i].sinif], {
+      baslik: sinifBaslik, secili: durum.secili,
+      tikla: (i) => { durum.secili = i; haritalariCiz(); detayCiz(); },
+      ust: (svg) => { if (S.demo && durum.mod === "isi") sensorCiz(svg, [...durum.sensor], C); if (S.demo && durum.mod === "isin") isinCiz(svg, durum.yonler, R, C); planIsaret(svg, C); },
+    });
+    if (!c) return;
+    const x = c.x.map(F.oku), xs = x.map(F.sayi), mn = Math.min(...xs), mxv = Math.max(...xs), aralik = mxv - mn || 1;
+    izgara($("#h-cikti"), R, C, (i) => sirali((xs[i] - mn) / aralik), { secili: durum.secili, baslik: (i) => sayiYaz(x[i], 2) });
+    const [mnQ, mxQ] = aralikQ(x);
+    $("#l-cikti").innerHTML = olcekLejant(sirali(0), sirali(1), sirali(0.5), sayiYaz(mnQ, 2), sayiYaz(mxQ, 2));
+    const v = (durum.desen && S.demo ? S.desen : c.kor.map(F.oku)), vs = v.map(F.sayi), m = Math.max(...vs.map(Math.abs)) || 1;
+    izgara($("#h-kor"), R, C, (i) => ayrisan(vs[i] / m), { secili: durum.secili, baslik: (i) => sayiYaz(v[i], 3) });
+    const mt = sayiYaz(absMaxQ(v), 3);
+    $("#l-kor").innerHTML = olcekLejant(ayrisan(-1), ayrisan(1), ayrisan(0), "−" + mt, "+" + mt);
+  }
+
+  function teknikKutu(ic) { return `<details class="teknik" data-teknik${durum.teknikAcik ? " open" : ""}><summary>${t("teknik_ozet")}</summary>${ic}</details>`; }
+  function teknikBagla() { document.querySelectorAll("#detay details[data-teknik]").forEach((d) => d.addEventListener("toggle", () => { durum.teknikAcik = d.open; })); }
+  function detayCiz() {
+    const S = durum.sonuc, mk = S.mk, i = durum.secili, hc = mk.hucreler[i], C = S.C, R = S.R, kutu = $("#detay");
+    if (!kutu) return;
+    const r = Math.floor(i / C) + 1, cc = (i % C) + 1;
+    const baslik = (durum.mod === "isi" && S.demo ? t("detay_nokta") : t("detay_hucre")).replace("{r}", r).replace("{c}", cc);
+    let sol = `<h4>${baslik}<span class="etiket-sinif" style="color:${SINIF_RENK[hc.sinif]}">${t("s_" + hc.sinif)}</span></h4>`, sag = "";
+    const olcum = mk.olcum_satir;
+    if (hc.sinif === "gorulen") {
+      const w = hc.tanik.w.map(F.oku);
+      const terimler = [];
+      for (let j = 0; j < olcum; j++) if (w[j].p !== 0n) terimler.push([j, w[j]]);
+      terimler.sort((a, b) => Math.abs(F.sayi(b[1])) - Math.abs(F.sayi(a[1])));
+      const goster = terimler.slice(0, 10).map(([j, q], s) => {
+        const isaret = q.p < 0n ? " − " : (s === 0 ? "" : " + "), mutlak = F.mutlak(q);
+        const kat = mutlak.p === mutlak.q ? "" : F.yaz(mutlak) + "·";
+        return (s === 0 && q.p < 0n ? "−" : isaret) + kat + kac(satirEtiketi(S.etiket && S.etiket[j], j));
+      }).join("");
+      const daha = terimler.length > 10 ? " " + t("d_terim_daha", { m: terimler.length - 10 }) : "";
+      sol += `<p>${tm("d_gorulen_sade")}</p>`;
+      if (mk.cikti && mk.cikti.y) {
+        const y = mk.cikti.y.map(F.oku);
+        let deger = F.K(0n, 1n); for (let j = 0; j < olcum; j++) if (w[j].p !== 0n) deger = F.top(deger, F.crp(w[j], y[j]));
+        sol += `<p>${t("d_deger", { v: sayiYaz(deger, 3) })} · ${t("d_cikti", { v: sayiYaz(F.oku(mk.cikti.x[i]), 3) })}</p>`;
+      }
+      let tek = `<p>${t("d_formul")}</p><div class="formul">x = ${goster || "0"}${daha}</div><p>${tm("d_kazanc", { k: sayiYaz(F.oku(hc.kazanc), 3) })}</p>`;
+      if (w.slice(olcum).some((q) => q.p !== 0n)) tek += `<p>${t("d_denklem")}</p>`;
+      sol += teknikKutu(tek);
+      if (S.demo && durum.mod === "isi") {
+        const agirlik = Array.from({ length: mk.n }, () => 0);
+        for (let j = 0; j < olcum; j++) { const e = S.etiket[j]; if (e && e.tur === "sensor") agirlik[e.r * C + e.c] = F.sayi(w[j]); }
+        const m = Math.max(...agirlik.map(Math.abs)) || 1;
+        sag = `<h4>${t("d_agirlik_baslik")}</h4><p>${t("d_agirlik")}</p><div class="mini"><svg id="mini" role="img" aria-label="${kac(t("d_agirlik_baslik"))}"></svg></div>`;
+        kutu.innerHTML = `<div>${sol}${sensorDugme(i)}</div><div>${sag}</div>`; teknikBagla();
+        izgara($("#mini"), R, C, (q) => ayrisan(agirlik[q] / m), { secili: i, ust: (svg) => sensorCiz(svg, [...durum.sensor], C) });
+        sensorDugmeBagla(i);
+        return;
+      }
+    } else if (hc.sinif === "kismen") {
+      const Kmat = mk.pcat.cekirdek, ts = hc.tanik.k_sutun, desen = Kmat.map((row) => F.oku(row[ts]));
+      sol += `<p>${tm("d_kismen")}</p>` + teknikKutu(`<p>${tm("d_kismen_deger", { v: sayiYaz(desen[i], 3) })}</p>`);
+      const ds = desen.map(F.sayi), m = Math.max(...ds.map(Math.abs)) || 1;
+      sag = `<h4>${t("d_desen_baslik")}</h4><div class="mini"><svg id="mini" role="img" aria-label="${kac(t("d_desen_baslik"))}"></svg></div>`;
+      kutu.innerHTML = `<div>${sol}${sensorDugme(i)}</div><div>${sag}</div>`; teknikBagla();
+      izgara($("#mini"), R, C, (q) => ayrisan(ds[q] / m), { secili: i, baslik: (q) => sayiYaz(desen[q], 3) });
+      sensorDugmeBagla(i);
+      return;
+    } else {
+      sol += `<p>${tm("d_hic")}</p>`;
+    }
+    kutu.innerHTML = `<div>${sol}${sensorDugme(i)}</div><div>${sag}</div>`; teknikBagla();
+    sensorDugmeBagla(i);
+  }
+  function sensorDugme(i) {
+    if (!(durum.sonuc && durum.sonuc.demo && durum.mod === "isi")) return "";
+    return `<button type="button" class="btn btn-secondary btn-kucuk" id="sensor-dugme">${durum.sensor.has(i) ? t("d_sensor_kaldir") : t("d_sensor_ekle")}</button>`;
+  }
+  function sensorDugmeBagla(i) {
+    const b = $("#sensor-dugme"); if (!b) return;
+    b.addEventListener("click", () => {
+      if (durum.sensor.has(i)) durum.sensor.delete(i); else durum.sensor.add(i);
+      hazirIsaretle();
+      const secim = i;
+      const kutu = $("#sonuc"); kutu.insertAdjacentHTML("afterbegin", `<p class="durum">${t("hesap")}</p>`);
+      setTimeout(() => {
+        try { durum.sonuc = demoHesapla(); } catch (e) { durum.sonuc = { hata: t("hata_genel", { e: kac(e && e.message ? e.message : e) }) }; }
+        durum.secili = secim; durum.bozukSira = 0; goster();
+      }, 15);
+    });
+  }
+
+  /* ============================================================ makbuz denetimi */
+  function denetimGoster(kutu, mk, bozukAd) {
+    const r = KN.dogrula(mk), say = r.kontroller.length, dus = r.kontroller.filter((x) => x.sonuc !== "GEÇTİ").length;
+    let html = bozukAd ? `<p>${t("m_bozuk_ad", { ad: kac(cevir(bozukAd)) })}</p>` : "";
+    html += `<ul class="denetim">`;
+    html += `<li>${kucukIkon(r.gecti ? "iyi" : "kotu")}<span><b style="font-weight:500">${r.gecti ? t("m_gecti", { s: say }) : t("m_dustu", { s: say, d: dus })}</b></span></li>`;
+    for (const x of r.kontroller) html += `<li>${kucukIkon(x.sonuc === "GEÇTİ" ? "iyi" : "kotu")}<span>${kac(cevir(x.ad))}${x.ayrinti ? `<small>${kac(cevir(x.ayrinti))}</small>` : ""}</span></li>`;
+    html += `</ul>`;
+    kutu.innerHTML = html;
+    duyur(r.gecti ? t("m_gecti", { s: say }) : t("m_dustu", { s: say, d: dus }));
+  }
+  function makbuzSekmesi() {
+    const kutu = $("#sonuc");
+    let mk;
+    try { mk = JSON.parse($("#m-metin").value); } catch (e) { kutu.innerHTML = uyariKutu(t("hata_json")); return; }
+    let ozet = "";
+    try {
+      if (mk && mk.ozet && mk.pcat) ozet = `<p class="durum" style="margin-bottom:12px">${t("m_ozet", { n: mk.n, r: mk.pcat.rank, k: mk.pcat.kor_boyut, g: mk.ozet.gorulen, q: mk.ozet.kismen, h: mk.ozet.hic })}</p>`;
+    } catch (e) { ozet = ""; }
+    kutu.innerHTML = `${ozet}<div id="m-sonuc2"></div>`;
+    denetimGoster($("#m-sonuc2"), mk, null);
+  }
+
+  /* ============================================================ kendi tablon */
+  class GirdiHatasi extends Error {}
+  function sayiOku(x, ad, i, j) { try { return F.yaz(F.okuGenis(x)); } catch (e) { throw new GirdiHatasi(t("hata_sayi", { ad, i, j, x: kac(x) })); } }
+  function satirlarOku(metin, ad) {
+    const satirlar = metin.split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith("#"));
+    return satirlar.map((s, i) => s.split(/[\s,;]+/).filter(Boolean).map((x, j) => sayiOku(x, ad, i + 1, j + 1)));
+  }
+  function vektorOku(metin, ad) { return metin.split(/[\s,;]+/).filter(Boolean).map((x, j) => sayiOku(x, ad, 1, j + 1)); }
+  const SINIR_N = 144, SINIR_M = 200;
+  function kendiCalistir() {
+    try {
+      const olc = satirlarOku($("#k-olcum").value, t("k_olcum")), kis = satirlarOku($("#k-kisit").value, t("k_kisit"));
+      const tum = olc.concat(kis);
+      if (!tum.length) throw new GirdiHatasi(t("hata_bos"));
+      const n = tum[0].length;
+      olc.forEach((r, i) => { if (r.length !== n) throw new GirdiHatasi(t("hata_uzunluk", { ad: t("k_olcum"), i: i + 1, a: r.length, b: n })); });
+      kis.forEach((r, i) => { if (r.length !== n) throw new GirdiHatasi(t("hata_uzunluk", { ad: t("k_kisit"), i: i + 1, a: r.length, b: n })); });
+      if (n > SINIR_N || tum.length > SINIR_M) throw new GirdiHatasi(t("hata_buyuk", { n: SINIR_N, m: SINIR_M }));
+      const xMetin = $("#k-x").value.trim(), yMetin = $("#k-y").value.trim();
+      const x = xMetin ? vektorOku(xMetin, "x") : null, y = yMetin ? vektorOku(yMetin, "y") : null;
+      if (x && x.length !== n) throw new GirdiHatasi(t("hata_x", { a: x.length, b: n }));
+      if (y && y.length !== olc.length) throw new GirdiHatasi(t("hata_y", { a: y.length, b: olc.length }));
+      let R = 1, C = n;
+      const bm = $("#k-boyut").value.trim();
+      if (bm) {
+        const m = /^(\d+)\s*[x×*]\s*(\d+)$/i.exec(bm);
+        if (!m || Number(m[1]) * Number(m[2]) !== n) throw new GirdiHatasi(t("hata_boyut", { a: kac(bm), b: n }));
+        R = Number(m[1]); C = Number(m[2]);
+      } else { const s = Math.round(Math.sqrt(n)); if (s * s === n) { R = s; C = s; } }
+      const mk = KN.uret("kendi_tablo", tum, { olcumSatir: olc.length });
+      if (x) KN.ciktiEkle(mk, x, y);
+      durum.kendi = { mk, R, C, etiket: null, demo: false };
+    } catch (e) {
+      durum.kendi = { hata: e instanceof GirdiHatasi ? e.message : t("hata_genel", { e: kac(e && e.message ? e.message : e) }) };
+    }
+    durum.sonuc = durum.kendi; durum.secili = null; durum.bozukSira = 0; goster();
+  }
+  function kendiOrnek() {
+    $("#k-olcum").value = "1 1 1 0 0 0 0 0 0\n0 0 0 1 1 1 0 0 0\n0 0 0 0 0 0 1 1 1\n1 0 0 1 0 0 1 0 0\n0 1 0 0 1 0 0 1 0\n0 0 1 0 0 1 0 0 1";
+    $("#k-kisit").value = "";
+    $("#k-x").value = "2 1 3 1 4 4 3 4 5";
+    $("#k-y").value = "6 9 12 6 9 12";
+    $("#k-boyut").value = "3x3";
+  }
+
+  /* ============================================================ yardımcılar */
+  function indir(ad, icerik, tur) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([icerik], { type: tur })); a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }
+  function duyur(m) { const d = $("#duyuru"); d.textContent = ""; setTimeout(() => { d.textContent = m; }, 30); }
+  function hazirIsaretle() {
+    const s = [...durum.sensor].sort((a, b) => a - b).join(",");
+    document.querySelectorAll("#isi-hazir button").forEach((b) => b.setAttribute("aria-pressed", String(HAZIR[b.dataset.hazir]().sort((a, b2) => a - b2).join(",") === s)));
+  }
+  function yonIsaretle() { document.querySelectorAll("#isin-yon button").forEach((b) => b.setAttribute("aria-pressed", String(durum.yonler.includes(b.dataset.yon)))); }
+
+  /* ============================================================ giriş haritası */
+  let girisSay = null;
+  function girisCiz() {
+    if (!girisSay) {
+      const d = KN.isiLevhasi(N, HAZIR.ust2(), true), mk = KN.uret("giris", d.A, { olcumSatir: d.olcumSatir });
+      girisSay = { mk, s: d.olcumSatir };
+    }
+    const mk = girisSay.mk;
+    izgara($("#giris-harita"), N, N, (i) => SINIF_RENK[mk.hucreler[i].sinif], { ust: (svg) => sensorCiz(svg, HAZIR.ust2(), N) });
+    $("#giris-yazi").textContent = t("giris_yazi", { s: girisSay.s, g: mk.ozet.gorulen, k: mk.ozet.kismen, h: mk.ozet.hic });
+  }
+
+  /* ============================================================ sekmeler ve olaylar */
+  const SEKMELER = [["t-isi", "p-isi", "isi"], ["t-isin", "p-isin", "isin"], ["t-kendi", "p-kendi", "kendi"], ["t-makbuz", "p-makbuz", "makbuz"]];
+  function sekme(mod) {
+    SEKMELER.forEach(([tb, pn, m]) => { const on = m === mod; $("#" + tb).setAttribute("aria-selected", String(on)); $("#" + tb).tabIndex = on ? 0 : -1; $("#" + pn).hidden = !on; });
+    durum.mod = mod;
+    if (mod === "isi" || mod === "isin") hesaplaVeGoster();
+    else if (mod === "kendi") { durum.sonuc = durum.kendi; durum.secili = null; goster(); }
+    else { durum.sonuc = null; $("#sonuc").innerHTML = ""; }
+  }
+  SEKMELER.forEach(([tb, , m], s) => {
+    $("#" + tb).addEventListener("click", () => sekme(m));
+    $("#" + tb).addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const yeni = SEKMELER[(s + (e.key === "ArrowRight" ? 1 : SEKMELER.length - 1)) % SEKMELER.length];
+      $("#" + yeni[0]).focus(); sekme(yeni[2]);
+    });
+  });
+  document.querySelectorAll("#isi-hazir button").forEach((b) => b.addEventListener("click", () => { durum.sensor = new Set(HAZIR[b.dataset.hazir]()); hazirIsaretle(); hesaplaVeGoster(); }));
+  $("#fizik").addEventListener("change", () => { durum.fizik = $("#fizik").checked; hesaplaVeGoster(); });
+  document.querySelectorAll("#isin-yon button").forEach((b) => b.addEventListener("click", () => {
+    const y = b.dataset.yon; durum.yonler = durum.yonler.includes(y) ? durum.yonler.filter((q) => q !== y) : durum.yonler.concat([y]);
+    yonIsaretle(); hesaplaVeGoster();
+  }));
+  $("#k-calistir").addEventListener("click", kendiCalistir);
+  $("#k-ornek").addEventListener("click", () => { kendiOrnek(); kendiCalistir(); });
+  $("#m-denetle").addEventListener("click", makbuzSekmesi);
+  document.querySelectorAll("input[type=file][data-hedef]").forEach((g) => g.addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; f.text().then((s) => { $("#" + g.dataset.hedef).value = s.replace(/;/g, ",").trim(); }); }));
+  $("#m-dosya").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; f.text().then((s) => { $("#m-metin").value = s; makbuzSekmesi(); }); });
+
+  /* ============================================================ e-posta ve destek */
+  const adres = ["Akifoltu", String.fromCharCode(64), "gmail", ".", "com"].join("");
+  function epostaKur() {
+    const a = $("#eposta"); a.textContent = adres; a.setAttribute("href", "mail" + "to" + ":" + adres); a.setAttribute("rel", "nofollow");
+    $("#destek-eposta").setAttribute("href", "mail" + "to" + ":" + adres + "?subject=" + encodeURIComponent(t("destek_konu")));
+    const sp = $("#destek-sponsor");
+    if (SPONSOR_URL) { sp.href = SPONSOR_URL; sp.hidden = false; sp.setAttribute("rel", "noopener"); }
+  }
+
+  /* ============================================================ dil değiştirme */
+  setLang = function (yeni) {
+    dil = yeni === "tr" ? "tr" : "en";
+    document.documentElement.lang = dil;
+    document.querySelectorAll("[data-i18n]").forEach((e) => { e.innerHTML = t(e.getAttribute("data-i18n")); });
+    $("#sekmeler").setAttribute("aria-label", t("sekme_grup"));
+    $("#langBtn").innerHTML = "🌐 " + dil.toUpperCase();
+    $("#langDropdown").classList.remove("open");
+    document.querySelectorAll(".lang-dropdown a").forEach((a) => a.classList.toggle("active", a.getAttribute("onclick").indexOf("'" + dil + "'") >= 0));
+    epostaKur();
+    girisCiz();
+    if (durum.sonuc) goster();
+    try { localStorage.setItem("mao-lang", dil); } catch (e) {}
+  };
+  toggleLang = function () { $("#langDropdown").classList.toggle("open"); };
+  document.addEventListener("click", (e) => { if (!e.target.closest(".lang-switcher")) $("#langDropdown").classList.remove("open"); });
+
+  /* ============================================================ açılış */
+  let baslangic = "en";
+  try { const x = localStorage.getItem("mao-lang"); if (x === "tr" || x === "en") baslangic = x; } catch (e) {}
+  if (baslangic === "en") { try { if ((navigator.language || "").toLowerCase().indexOf("tr") === 0) baslangic = "tr"; } catch (e) {} }
+  hazirIsaretle(); yonIsaretle();
+  setLang(baslangic);
+  sekme("isi");
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "49155f94328640b7a9ded244818bb2de"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
