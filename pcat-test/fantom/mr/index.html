@@ -153,6 +153,8 @@ h1.baslik{font-weight:300;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;let
 .kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:74ch;font-size:.95rem}
 .kaynaklar{margin-top:22px;padding-left:1.2em;color:var(--tx3);font-size:.84rem;display:grid;gap:6px;max-width:90ch}
 .kaynaklar a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.not-doi{margin-top:20px;color:var(--tx2);font-size:.9rem;max-width:90ch}
+.not-doi a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
 .destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(10,15,24,.46);padding:clamp(22px,3vw,34px)}
 @media (max-width:760px){.destek{grid-template-columns:1fr}}
 .destek p{color:var(--tx2);max-width:52ch}
@@ -292,6 +294,7 @@ h1.baslik{font-weight:300;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;let
     <div><h3 data-i18n="u3_b">Why exact arithmetic</h3><p data-i18n="u3_p"></p></div>
   </div>
   <p class="kapsam" data-i18n="kapsam"></p>
+  <p class="not-doi" data-i18n="not_doi">Method note, English and Turkish, CC BY 4.0: <a href="https://doi.org/10.5281/zenodo.25486880" rel="noopener">doi:10.5281/zenodo.25486880</a> &middot; proof of the two-sided certificate, the MRI kernel rule and the verification record.</p>
   <ol class="kaynaklar">
     <li>L. A. Shepp, B. F. Logan, “The Fourier reconstruction of a head section”, <i>IEEE Transactions on Nuclear Science</i> 21(3), 21–43, 1974. <a href="https://doi.org/10.1109/TNS.1974.6499235" rel="noopener">doi:10.1109/TNS.1974.6499235</a></li>
     <li>S. Bhadra, V. A. Kelkar, F. J. Brooks, M. A. Anastasio, “On hallucinations in tomographic image reconstruction”, <i>IEEE Transactions on Medical Imaging</i> 40(11), 3249–3260, 2021. <a href="https://doi.org/10.1109/TMI.2021.3077857" rel="noopener">doi:10.1109/TMI.2021.3077857</a></li>
@@ -780,6 +783,7 @@ var setLang, toggleLang;
       destek_dugme: "Destek için yaz", destek_konu: "MR Fantom Laboratuvarı",
       footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", iletisim_et: "İLETİŞİM",
       surum: "MR Fantom Laboratuvarı, sürüm 1 &middot; kanıt dosyası kuzay_v1",
+      not_doi: "Yöntem notu, İngilizce ve Türkçe, CC BY 4.0: <a href=\"https://doi.org/10.5281/zenodo.25486880\" rel=\"noopener\">doi:10.5281/zenodo.25486880</a> &middot; iki yönlü sertifikanın kanıtı, MR çekirdek kuralı ve doğrulama kaydı.",
       a_gercek: "Gerçek görüntü, {N}×{N} piksel", a_hayaletli: "Hayalet eklenmiş görüntü", a_hayalet: "Hayalet deseni", a_harita: "Renk haritası: {k} kesin, {s} sarı piksel", a_olcum: "Ölçülen satırların enerjisi", a_maske: "Ölçülen k-uzayı satırları", a_cekirdek: "Çekirdek katsayılarının büyüklüğü",
     },
     en: {
@@ -842,6 +846,7 @@ var setLang, toggleLang;
       destek_dugme: "Write to support", destek_konu: "MRI Phantom Lab",
       footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", iletisim_et: "GET IN TOUCH",
       surum: "MRI Phantom Lab, version 1 &middot; proof file kuzay_v1",
+      not_doi: "Method note, English and Turkish, CC BY 4.0: <a href=\"https://doi.org/10.5281/zenodo.25486880\" rel=\"noopener\">doi:10.5281/zenodo.25486880</a> &middot; proof of the two-sided certificate, the MRI kernel rule and the verification record.",
       a_gercek: "True image, {N}×{N} pixels", a_hayaletli: "Image with the ghost added", a_hayalet: "Ghost pattern", a_harita: "Colour map: {k} fixed, {s} yellow pixels", a_olcum: "Energy of the measured lines", a_maske: "Measured k-space lines", a_cekirdek: "Size of the kernel coefficients",
     },
   };
