@@ -205,6 +205,7 @@ h1.baslik{font-weight:300;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;let
     <div class="dugmeler">
       <a class="btn btn-primary" href="#lab" data-i18n="cta">Enter the lab</a>
       <a class="btn btn-secondary" href="/pcat-test/fantom/" data-i18n="cta_bt">CT lab</a>
+      <a class="btn btn-secondary" href="/pcat-test/fantom/hizli-mr/" data-i18n="cta_hm">Fast MRI map</a>
     </div>
   </div>
   <figure class="sahne">
@@ -730,7 +731,7 @@ var setLang, toggleLang;
       adim1: "<b>Satırları seç.</b> Hızlandırmayı ve hangi k-uzayı satırlarının ölçüleceğini sen belirlersin.",
       adim2: "<b>Haritayı oku.</b> Yeşil pikselleri ölçümler ve kafa sınırı kesin belirler; sarı piksellere hayalet girebilir.",
       adim3: "<b>Hayaleti gör.</b> Ölçülen her satırda sıfır olan bir desen, görüntüye eklenince hiçbir ölçümü değiştirmez.",
-      cta: "Laboratuvara gir", cta_bt: "BT laboratuvarı",
+      cta: "Laboratuvara gir", cta_bt: "BT laboratuvarı", cta_hm: "Hızlı MR haritası",
       g_sol: "Fantom", g_sag: "Fantom + hayalet",
       giris_yazi: "İki farklı görüntü, ölçülen {m} satırın hepsinde aynı k-uzayı: satırların yarısıyla tarayan bir MR bu ikisini ayırt edemez.",
       lab_tag: "// LABORATUVAR", lab_baslik: "Satırları seç, hayaleti bul",
@@ -793,7 +794,7 @@ var setLang, toggleLang;
       adim1: "<b>Choose the lines.</b> You set the acceleration and which k-space lines are measured.",
       adim2: "<b>Read the map.</b> The measurements and the head outline fix the green pixels exactly; a ghost can enter the yellow ones.",
       adim3: "<b>See the ghost.</b> A pattern that is zero on every measured line changes no measurement when added to the image.",
-      cta: "Enter the lab", cta_bt: "CT lab",
+      cta: "Enter the lab", cta_bt: "CT lab", cta_hm: "Fast MRI map",
       g_sol: "Phantom", g_sag: "Phantom + ghost",
       giris_yazi: "Two different images, the same k-space on all {m} measured lines: an MRI scanning half the lines cannot tell them apart.",
       lab_tag: "// THE LAB", lab_baslik: "Choose the lines, find the ghost",
