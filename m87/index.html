@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiding cost of a black hole feature · EHT M87* | Mehmet Akif Oltulu</title>
+<meta name="description" content="Pick a feature of the 2017 M87* black hole image. The page shows the image closest to one without it that fits the same EHT measurements, and proves that no image can hide it more cheaply.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/m87/">
+<meta property="og:title" content="Hiding cost of a black hole feature · EHT M87*">
+<meta property="og:description" content="How firmly do the 2017 Event Horizon Telescope measurements hold the dark centre, the bright south and finer details of M87*? Proved in your browser.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/m87/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.mehmetakifoltulu.com/m87/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hiding cost of a black hole feature · EHT M87*">
+<meta name="twitter:description" content="How firmly do the 2017 Event Horizon Telescope measurements hold the dark centre, the bright south and finer details of M87*? Proved in your browser.">
+<meta name="twitter:image" content="https://www.mehmetakifoltulu.com/m87/og.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#07090d; --d2:#0b0e14; --d3:#0e121a;
+  --nc:#f0b35a; --nc2:#ffd08a; --altin:#d28e05; --mavi:#338ced; --turuncu:#e76624;
+  --tx:#c9d2dc; --dim:#6f7f90; --bas:#f1f4f8; --tx2:#97a6b6; --tx3:#7f8fa1;
+  --line:rgba(240,179,90,.12); --line2:rgba(240,179,90,.26);
+  --iyi:#0aac23; --kritik:#dc3c3d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(240,179,90,.25);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 78% 8%,rgba(240,150,40,.08),transparent 62%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(51,140,237,.04),transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(7,9,13,.66);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#f1f4f8;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover{color:#f1f4f8}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#f1f4f8;border-color:var(--line2)}
+section{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,104px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.2;letter-spacing:.01em;color:#f3f5f8;margin-bottom:14px}
+.section-sub{font-size:clamp(.9rem,2vw,1rem);color:var(--tx2);max-width:72ch;margin-bottom:clamp(26px,4vh,40px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:14px 24px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1)}
+.btn-primary{color:#0b0703;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:var(--nc2);border-color:var(--nc2)}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(240,179,90,.03)}
+.btn-secondary:hover{color:#fff;border-color:rgba(255,208,138,.6);background:rgba(240,179,90,.08)}
+.btn-kucuk{padding:11px 16px;letter-spacing:.2em}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#e6ebf1;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:560px){nav .nav-link{display:none}}
+
+/* giriş */
+.giris{position:relative;z-index:3;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(108px,15vh,148px) clamp(18px,5vw,40px) clamp(36px,6vh,64px)}
+@media (max-width:880px){.giris{grid-template-columns:1fr}}
+h1.baslik{font-weight:300;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.012em;color:#f6f7f9;margin:0 0 .5em}
+.on{font-size:1.04rem;max-width:37em;margin:0 0 1.5em;color:var(--tx)}
+.kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.8em;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kartlar div{padding:14px 14px 14px 0}
+.kartlar div+div{padding-left:14px;border-left:1px solid var(--line)}
+.kartlar span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--dim)}
+.kartlar b{display:block;font-weight:300;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2;color:var(--nc2);font-variant-numeric:tabular-nums;margin-top:4px}
+.kartlar small{display:block;color:var(--tx2);font-size:.82rem;line-height:1.4}
+@media (max-width:560px){.kartlar div{padding:10px 8px 10px 0}.kartlar div+div{padding-left:8px}.kartlar b{font-size:1.45rem}.kartlar small{font-size:.74rem}.kartlar span{font-size:.56rem;letter-spacing:.04em}}
+.sahne{margin:0}
+.sahne canvas{width:100%;max-width:470px;height:auto;display:block;margin:0 auto;background:#000;border-radius:2px}
+.sahne figcaption{color:var(--tx3);font-size:.86rem;margin:14px auto 0;max-width:470px;line-height:1.55}
+
+/* laboratuvar */
+.lab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-areas:"oz gr" "dz gr" "ok gr";grid-template-rows:auto auto 1fr;column-gap:clamp(22px,3.4vw,46px);align-items:start}
+.lab-oz{grid-area:oz}.lab-dz{grid-area:dz}.lab-ok{grid-area:ok}.lab-goruntu{grid-area:gr}
+@media (max-width:920px){.lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"oz" "gr" "ok" "dz";grid-template-rows:none;row-gap:18px}.lab-dz{margin-top:6px}}
+.kontrol{margin-bottom:16px}
+.kontrol .grup-ad{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.secenek{display:flex;flex-wrap:wrap;gap:7px}
+.secenek button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding:.6em .85em;cursor:pointer;transition:border-color .25s,color .25s,background .25s;line-height:1.25}
+.secenek button:hover{color:#fff;border-color:rgba(255,208,138,.55)}
+.secenek button[aria-pressed="true"]{border-color:var(--nc);color:#fff;background:rgba(240,179,90,.12)}
+.secenek button[disabled]{opacity:.35;cursor:not-allowed}
+.ipucu{color:var(--tx3);font-size:.86rem;margin:-4px 0 16px;max-width:46ch;line-height:1.55}
+.okuma{border-top:1px solid var(--line2);padding-top:18px;margin-top:8px}
+.okuma .ad{font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.okuma .buyuk{display:flex;align-items:baseline;gap:.4em;margin:2px 0 6px}
+.okuma .buyuk b{font-weight:300;font-size:clamp(2.6rem,6vw,3.6rem);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.okuma .buyuk span{color:var(--tx2);font-size:1rem}
+.okuma p{color:var(--tx);font-size:.95rem;margin:0 0 8px;max-width:46ch}
+.okuma p.ince{color:var(--tx3);font-size:.86rem}
+.okuma .degisim{font-family:var(--mono);font-size:.78rem;color:var(--nc2);margin:0 0 10px}
+.serit{position:relative;height:8px;margin:10px 0 4px;background:linear-gradient(90deg,rgba(51,140,237,.22),rgba(240,179,90,.32));border-radius:4px;max-width:420px}
+.serit i{position:absolute;top:-4px;width:3px;height:16px;background:#fff;border-radius:2px;transform:translateX(-1px)}
+.serit-ad{display:flex;justify-content:space-between;max-width:420px;color:var(--tx3);font-size:.76rem;margin-bottom:12px}
+.goruntuler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.8vw,18px)}
+.goruntuler figure{margin:0;min-width:0}
+.goruntuler canvas{width:100%;height:auto;display:block;background:#000;border-radius:2px}
+#c-a{cursor:pointer;touch-action:manipulation}
+.goruntuler figcaption{margin-top:7px;line-height:1.4}
+.goruntuler figcaption b{display:block;font-weight:500;font-size:.92rem;color:var(--bas)}
+.goruntuler figcaption>span{display:block;color:var(--tx3);font-size:.8rem}
+.goruntuler .lejant{display:flex}
+.goruntuler .lejant>span{display:inline-flex;align-items:center}
+.profil svg{width:100%;height:auto;display:block;background:var(--d2);border-radius:2px}
+.profil text{font-family:'Space Grotesk',system-ui,sans-serif;fill:var(--tx3);font-size:13px}
+.lejant{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.78rem;color:var(--tx3);align-items:center}
+.lejant i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:3px;border-radius:2px}
+.lejant i.kesik{background:repeating-linear-gradient(90deg,#9aa4b0 0 4px,transparent 4px 7px)}
+.lejant i.nokta{width:8px;height:8px;border-radius:50%;vertical-align:0}
+
+/* dizi */
+.dizi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.6vw,30px)}
+@media (max-width:760px){.dizi{grid-template-columns:1fr}}
+.dizi figure{margin:0}
+.dizi canvas{width:100%;height:auto;display:block;background:var(--d2);border-radius:2px}
+.dizi figcaption{color:var(--tx);font-size:.9rem;margin-top:8px}
+.zaman{display:flex;align-items:center;gap:12px;margin:16px 0 6px;flex-wrap:wrap}
+.zaman input[type=range]{flex:1 1 220px;accent-color:var(--nc);height:28px}
+.zaman output{font-family:var(--mono);font-size:.8rem;color:var(--tx);min-width:7em}
+.not{color:var(--tx3);font-size:.86rem;max-width:80ch;margin-top:10px}
+
+/* ölçüm */
+.cubuklar{display:grid;gap:12px;max-width:760px}
+.cubuklar .st{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:.9rem}
+.cubuklar .st span{color:var(--tx2)}
+.cubuklar .st b{font-weight:400;color:var(--bas);text-align:right;font-variant-numeric:tabular-nums}
+.cubuklar .yol{position:relative;height:14px;background:rgba(255,255,255,.03)}
+.cubuklar .yol i{position:absolute;top:0;bottom:0;left:0;background:var(--altin);border-radius:0 4px 4px 0;min-width:2px}
+.cubuklar .st.mavi .yol i{background:var(--mavi)}
+.cubuklar .st.secili span,.cubuklar .st.secili b{color:#fff}
+.cubuklar .st.secili .yol{outline:1px solid var(--line2);outline-offset:3px}
+.cubuklar .st.yok span,.cubuklar .st.yok b{color:var(--dim)}
+@media (max-width:560px){.cubuklar .st{grid-template-columns:minmax(0,1fr) 4.2em}.cubuklar .st .yol{grid-column:1/-1;grid-row:2}}
+.ikili-grafik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,52px);margin-top:clamp(36px,6vh,56px)}
+@media (max-width:860px){.ikili-grafik{grid-template-columns:1fr}}
+.ikili-grafik figure{margin:0;position:relative}
+.ikili-grafik h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.ikili-grafik p{color:var(--tx2);font-size:.9rem;margin:0 0 12px;max-width:52ch}
+.cizgi svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.cizgi text{font-family:'Space Grotesk',system-ui,sans-serif;fill:var(--tx3);font-size:13px}
+.ipkutu{position:absolute;pointer-events:none;background:var(--d3);border:1px solid var(--line2);padding:7px 11px;font-size:.82rem;color:var(--tx2);display:none;white-space:nowrap;z-index:5}
+.ipkutu b{font-weight:400;color:#fff}
+.rozet{display:inline-block;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--nc2);border:1px solid var(--line2);padding:3px 7px;margin-left:6px;vertical-align:2px}
+details.tablo{margin-top:10px}
+details.tablo summary{cursor:pointer;color:var(--tx2);font-size:.86rem;width:max-content}
+details.tablo table{border-collapse:collapse;margin-top:10px;font-size:.86rem;color:var(--tx);font-variant-numeric:tabular-nums}
+details.tablo th,details.tablo td{padding:5px 16px 5px 0;text-align:left;border-bottom:1px solid var(--line)}
+details.tablo th{font-weight:400;color:var(--tx3)}
+
+/* makbuz */
+.makbuz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:860px){.makbuz{grid-template-columns:1fr}}
+.secili-makbuz{font-family:var(--mono);font-size:.74rem;color:var(--tx);border:1px solid var(--line);padding:12px 14px;margin-bottom:16px;word-break:break-word;line-height:1.6}
+.secili-makbuz span{color:var(--dim)}
+.denetim{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.denetim li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.9rem;color:var(--tx)}
+.denetim li svg{width:18px;height:18px;margin-top:3px}
+.denetim li small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--dim);word-break:break-all;line-height:1.45}
+.denetim li.bekle{color:var(--dim)}
+.mk-baslik{font-weight:400;font-size:1.15rem;color:var(--bas);margin:0 0 4px;min-height:1.4em}
+.mk-baslik.iyi{color:#3fd25a}.mk-baslik.kotu{color:#ff6b6b}
+.mk-alt{color:var(--tx2);font-size:.9rem;margin:0 0 14px;min-height:1.4em;max-width:60ch}
+
+/* anlam, destek */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc div{border-top:1px solid var(--line2);padding-top:14px}
+.uc h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.uc p{margin:0;color:var(--tx2);font-size:.95rem}
+.kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:78ch;font-size:.93rem}
+.kaynaklar{margin-top:22px;padding-left:1.2em;color:var(--tx3);font-size:.84rem;display:grid;gap:6px;max-width:92ch}
+.kaynaklar a,.not-doi a,.kapsam a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.not-doi{margin-top:20px;color:var(--tx2);font-size:.9rem;max-width:92ch}
+.destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(14,18,26,.5);padding:clamp(22px,3vw,34px)}
+@media (max-width:760px){.destek{grid-template-columns:1fr}}
+.destek p{color:var(--tx2);max-width:52ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="#lab" class="nav-link" data-i18n="nav_lab">LAB</a>
+    <a href="#dizi" class="nav-link" data-i18n="nav_dizi">ARRAY</a>
+    <a href="#olcum" class="nav-link" data-i18n="nav_olcum">MEASUREMENT</a>
+    <a href="#makbuz" class="nav-link" data-i18n="nav_makbuz">RECEIPT</a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Türkçe">&#127760; TR</button>
+  </div>
+</nav>
+<main>
+<header class="giris">
+  <div>
+    <span class="section-tag" data-i18n="etiket">// EHT M87* · 11 APRIL 2017</span>
+    <h1 class="baslik" data-i18n="baslik">Hiding cost of a black hole feature</h1>
+    <p class="on" data-i18n="on">The Event Horizon Telescope's 2017 measurements of M87* show a ring with a dark centre and a brighter south. How firmly do the measurements hold each feature? Pick one. The page shows the image closest to one without it that still fits every measurement within the noise, and proves that no image can hide the feature more cheaply.</p>
+    <div class="kartlar" id="kartlar">
+      <div><span data-i18n="k1_ad">Dark centre</span><b id="k1">…</b><small data-i18n="k_tutulan">held by the data</small></div>
+      <div><span data-i18n="k2_ad">Brighter south</span><b id="k2">…</b><small data-i18n="k_tutulan">held by the data</small></div>
+      <div><span data-i18n="k3_ad">A 4 μas detail</span><b id="k3">…</b><small id="k3-alt">…</small></div>
+    </div>
+    <div class="dugmeler"><a class="btn btn-primary" href="#lab" data-i18n="cta">Open the lab</a><a class="btn btn-secondary" href="#makbuz" data-i18n="cta2">Check a receipt</a></div>
+  </div>
+  <figure class="sahne">
+    <canvas id="c-giris" width="940" height="940" role="img" aria-label="M87* image from the 2017 EHT data"></canvas>
+    <figcaption id="giris-alt">…</figcaption>
+  </figure>
+</header>
+<div class="divider"></div>
+
+<section id="lab" aria-labelledby="lab-baslik">
+  <span class="section-tag" data-i18n="lab_tag">// THE LAB</span>
+  <h2 class="section-title" id="lab-baslik" data-i18n="lab_baslik">Pick a feature. See what the data allow.</h2>
+  <p class="section-sub" data-i18n="lab_p">Every choice opens a receipt computed from the 2017 measurements. Left: the image with the feature. Right: the image closest to one without it that the measurements cannot tell apart from the left.</p>
+  <div class="lab">
+    <div class="lab-oz">
+      <div class="kontrol"><span class="grup-ad" data-i18n="g_oz">Feature</span><div class="secenek" id="s-tur"></div></div>
+      <div id="alt-secenekler"></div>
+      <p class="ipucu" id="tur-ipucu"></p>
+    </div>
+    <div class="lab-dz">
+      <div class="kontrol"><span class="grup-ad" data-i18n="g_hassas">Sensitivity</span><div class="secenek" id="s-hassas"></div></div>
+      <div class="kontrol"><span class="grup-ad" data-i18n="g_ekle">Add a telescope</span><div class="secenek" id="s-ekle"></div></div>
+    </div>
+    <div class="lab-ok">
+      <div class="okuma" aria-live="polite">
+        <span class="ad" data-i18n="bedel">Hiding cost</span>
+        <div class="buyuk"><b id="o-oran">…</b><span data-i18n="bedel_alt">of the feature</span></div>
+        <div class="serit" aria-hidden="true"><i id="o-imlec" style="left:0"></i></div>
+        <div class="serit-ad" aria-hidden="true"><span data-i18n="serit0">0%: the data say nothing</span><span data-i18n="serit1">100%: fully held</span></div>
+        <p class="degisim" id="o-degisim"></p>
+        <p id="o-p1">…</p>
+        <p class="ince" id="o-p2"></p>
+        <p class="ince" id="o-p3"></p>
+      </div>
+    </div>
+    <div class="lab-goruntu">
+      <div class="goruntuler">
+        <figure><canvas id="c-a" width="512" height="512" role="img"></canvas><figcaption><b id="a-ad">…</b><span id="a-alt"></span></figcaption></figure>
+        <figure><canvas id="c-b" width="512" height="512" role="img"></canvas><figcaption><b data-i18n="pB">Without it · same data</b><span data-i18n="pB_alt">Closest to an image without the feature, within the noise of every measurement.</span></figcaption></figure>
+        <figure><canvas id="c-f" width="512" height="512" role="img"></canvas><figcaption><b data-i18n="pF">What the data cannot see</b><span data-i18n="pF_alt">Left minus right. Orange: brighter on the left. Blue: brighter on the right.</span></figcaption></figure>
+        <figure class="profil"><svg id="g-profil" viewBox="0 0 512 512" role="img"></svg><figcaption><b data-i18n="pP">Brightness along the line</b><span id="profil-alt"></span>
+          <span class="lejant"><span><i style="background:var(--altin)"></i><span data-i18n="l_A">with the feature</span></span><span><i class="kesik"></i><span data-i18n="l_H">feature removed</span></span><span><i style="background:var(--mavi)"></i><span data-i18n="l_B">same data</span></span></span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="dizi" aria-labelledby="dizi-baslik">
+  <span class="section-tag" data-i18n="dizi_tag">// THE ARRAY</span>
+  <h2 class="section-title" id="dizi-baslik" data-i18n="dizi_baslik">Earth, as seen from M87*</h2>
+  <p class="section-sub" data-i18n="dizi_p">Each pair of telescopes measures one spatial frequency of the image: their separation as seen from M87*, counted in wavelengths. As the Earth turns, each pair traces an arc in this (u, v) plane. A new site adds new arcs. A telescope in orbit adds long ones.</p>
+  <div class="secenek" id="s-ekle2" style="margin-bottom:16px"></div>
+  <div class="dizi">
+    <figure><canvas id="c-kure" width="720" height="720" role="img"></canvas><figcaption id="kure-ad">…</figcaption></figure>
+    <figure><canvas id="c-uv" width="720" height="720" role="img"></canvas><figcaption data-i18n="uv_ad">Measured (u, v) points, in billions of wavelengths (Gλ)</figcaption></figure>
+  </div>
+  <div class="zaman"><button class="btn btn-secondary btn-kucuk" id="oynat" type="button" data-i18n="oynat">Play</button><input type="range" id="saat" min="0" max="1000" value="1000" aria-label="Time"><output id="saat-y">…</output></div>
+  <div class="lejant"><span><i class="nokta" style="background:var(--altin)"></i><span data-i18n="lej_gercek">2017 measurements (EHT data)</span></span><span><i class="nokta" style="background:var(--mavi)"></i><span data-i18n="lej_sentetik">added telescope (simulated)</span></span></div>
+  <p class="not" data-i18n="dizi_not">Added telescopes are simulated with the noise model fitted to the 2017 stations and observe above 12° elevation, close to the lowest elevation in the 2017 data.</p>
+</section>
+<div class="divider"></div>
+
+<section id="olcum" aria-labelledby="olcum-baslik">
+  <span class="section-tag" data-i18n="olcum_tag">// THE MEASUREMENT</span>
+  <h2 class="section-title" id="olcum-baslik" data-i18n="olcum_baslik">More sensitivity, or a new place?</h2>
+  <p class="section-sub" data-i18n="olcum_p">How much each change to the array raises the hiding cost of the selected feature, compared with the 2017 array. Each bar comes from its own receipt.</p>
+  <p class="gr-ad" id="cubuk-ad" style="color:var(--bas);margin-bottom:14px">…</p>
+  <div class="cubuklar" id="cubuklar"></div>
+  <div class="ikili-grafik">
+    <figure class="cizgi"><h3><span data-i18n="c1_ad">Smaller details need a telescope in space</span><span class="rozet" data-i18n="onkayit">pre-registered</span></h3><p id="c1-p">…</p><svg id="g-boyut" viewBox="0 0 560 330" role="img"></svg><div class="ipkutu" id="ip-boyut"></div>
+      <details class="tablo"><summary data-i18n="tablo_ac">Show the numbers</summary><table id="t-boyut"></table></details></figure>
+    <figure class="cizgi"><h3><span data-i18n="c2_ad">A thin ring: faint favours sensitivity, bright favours space</span><span class="rozet" data-i18n="onkayit">pre-registered</span></h3><p id="c2-p">…</p><svg id="g-halka" viewBox="0 0 560 330" role="img"></svg><div class="ipkutu" id="ip-halka"></div>
+      <details class="tablo"><summary data-i18n="tablo_ac">Show the numbers</summary><table id="t-halka"></table></details></figure>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="makbuz" aria-labelledby="mk-baslik">
+  <span class="section-tag" data-i18n="mk_tag">// THE RECEIPT</span>
+  <h2 class="section-title" id="mk-baslik" data-i18n="mk_baslik2">Check it in your browser</h2>
+  <p class="section-sub" data-i18n="mk_p">A separate checker, written apart from the code that made the receipts, downloads EHT's public data file, rebuilds the receipt bit for bit and tests it from both sides. A broken receipt must fail.</p>
+  <div class="makbuz">
+    <div>
+      <div class="secili-makbuz" id="mk-secili">…</div>
+      <div class="dugmeler"><button class="btn btn-primary btn-kucuk" id="mk-dugme" type="button" data-i18n="mk_dugme">Verify receipt in browser</button><button class="btn btn-secondary btn-kucuk" id="mk-boz" type="button" data-i18n="mk_boz">Break 1 number &amp; test</button></div>
+    </div>
+    <div aria-live="polite">
+      <p class="mk-baslik" id="mk-sonuc"></p>
+      <p class="mk-alt" id="mk-sonuc-alt"></p>
+      <ul class="denetim" id="mk-liste"></ul>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="anlam" aria-labelledby="anlam-baslik">
+  <span class="section-tag" data-i18n="anlam_tag">// WHAT IT MEANS</span>
+  <h2 class="section-title" id="anlam-baslik" data-i18n="anlam_baslik">One number for one feature</h2>
+  <div class="uc">
+    <div><h3 data-i18n="u1_b">What the number says</h3><p data-i18n="u1_p">…</p></div>
+    <div><h3 data-i18n="u2_b">Why it can be checked</h3><p data-i18n="u2_p">…</p></div>
+    <div><h3 data-i18n="u3_b">What it is good for</h3><p data-i18n="u3_p">…</p></div>
+  </div>
+  <p class="kapsam" data-i18n="kapsam">…</p>
+  <p class="kapsam" data-i18n="onceki">…</p>
+  <p class="not-doi" data-i18n="not_doi">…</p>
+  <ol class="kaynaklar">
+    <li>The Event Horizon Telescope Collaboration, “First M87 Event Horizon Telescope Results. III. Data Processing and Calibration”, <i>ApJL</i> 875, L3, 2019. <a href="https://doi.org/10.3847/2041-8213/ab0c57" rel="noopener">doi:10.3847/2041-8213/ab0c57</a>. Data: <a href="https://github.com/eventhorizontelescope/2019-D01-01" rel="noopener">2019-D01-01</a>, ODC-PDDL; file SR1_M87_2017_101_lo_hops_netcal_StokesI.</li>
+    <li>The Event Horizon Telescope Collaboration, “First M87 Event Horizon Telescope Results. IV. Imaging the Central Supermassive Black Hole”, <i>ApJL</i> 875, L4, 2019. <a href="https://doi.org/10.3847/2041-8213/ab0e85" rel="noopener">doi:10.3847/2041-8213/ab0e85</a>. Imaging script: <a href="https://github.com/eventhorizontelescope/2019-D01-02" rel="noopener">2019-D01-02</a> (eht-imaging), GPLv3.</li>
+    <li>Y. Akiyama, K. Akiyama, D. W. Pesce et al., “Resolving Nearby Supermassive Black Holes with the Black Hole Explorer”, 2026. <a href="https://arxiv.org/abs/2608.16983" rel="noopener">arXiv:2608.16983</a></li>
+    <li>P. B. Stark, “Inference in infinite-dimensional inverse problems: Discretization and duality”, <i>J. Geophys. Res.</i> 97(B10), 14055–14082, 1992. <a href="https://doi.org/10.1029/92JB00739" rel="noopener">doi:10.1029/92JB00739</a></li>
+    <li>P. Batlle, P. Patil, M. Stanley, H. Owhadi, M. Kuusela, “Optimization-based frequentist confidence intervals for functionals in constrained inverse problems: Resolving the Burrus conjecture”, 2023. <a href="https://arxiv.org/abs/2310.02461" rel="noopener">arXiv:2310.02461</a></li>
+    <li>Map: <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>, 1:110m land, public domain.</li>
+  </ol>
+</section>
+<div class="divider"></div>
+
+<section id="destek" aria-labelledby="destek-baslik">
+  <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
+  <div class="destek"><div><h2 class="section-title" id="destek-baslik" data-i18n="destek_baslik">This page is free</h2><p data-i18n="destek_p">If it helps your work, you can support it. You can also write about using it in teaching or for another target.</p></div>
+    <div class="dugmeler"><a class="btn btn-primary" id="destek-eposta" href="#" rel="nofollow" data-i18n="destek_dugme">Write to support</a><a class="btn btn-secondary" href="https://github.com/sponsors/akifoltu-ui" rel="noopener">GitHub Sponsors</a></div></div>
+</section>
+</main>
+
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
+  <p class="surum" data-i18n="surum">M87* lab, version 1</p>
+</footer>
+<script src="metin_m87_v1.js"></script>
+<script src="lab_m87_v1.js"></script>
+</body>
+</html>
