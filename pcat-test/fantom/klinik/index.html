@@ -168,6 +168,7 @@ h1.baslik{font-weight:300;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;let
 #kuzay-maske{image-rendering:pixelated;max-width:320px}
 .kararlilik{font-size:.9rem;color:var(--tx2);padding:14px 0;border-bottom:1px solid var(--line);max-width:90ch}
 .kararlilik b{font-weight:500;color:var(--bas)}
+#s4 sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .paneller{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,26px)}
 .paneller figure{margin:0}.paneller canvas{width:100%;height:auto;display:block;border:1px solid var(--line);background:#000}
 .paneller figcaption{color:var(--tx);font-size:.95rem;margin-top:8px}.paneller .alt{color:var(--tx3);font-size:.84rem}
@@ -264,10 +265,10 @@ function ciz(c,a,kip){const b=yakin||c.id==="c-cevir"?YK:{i:0,j:0,n:N},x=c.getCo
  y.putImageData(d,0,0);x.imageSmoothingEnabled=b!==YK;x.drawImage(k,0,0,c.width,c.height);if(!kip&&veri.m){const s=c.width/b.n;x.strokeStyle="#fbb315";x.lineWidth=2;x.beginPath();x.arc((veri.m[1]-b.j+.5)*s,(veri.m[0]-b.i+.5)*s,Math.max(18,veri.m[2]*s),0,7);x.stroke();}}
 function cizHepsi(){if(!veri)return;ciz($("#c-a"),veri.x);ciz($("#c-b"),veri.x2);ciz($("#c-r"),veri.r);ciz($("#c-f"),veri.g,1);ciz($("#c-cevir"),B?veri.x2:veri.x);}
 const IK=ok=>ok?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4 4 8-10" fill="none" stroke="#0aac23" stroke-width="2.4"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#dc3c3d" stroke-width="2.4"/></svg>';
-const us=v=>v.toExponential(1).replace("e-","\u00b710^-").replace(/\^(-\d+)/,(m,e)=>[...e].map(c=>c==="-"?"\u207b":"\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"[c]).join(""));
+const us=v=>v.toExponential(1).replace(/e-(\d+)/,"\u00b710<sup>\u2212$1</sup>");
 function goster(){$("#cevir").textContent=t(B?"cevir_b":"cevir_a");["a","b","r","f"].forEach(k=>$("#c-"+k).setAttribute("aria-label",t({a:"pA",b:"pB",r:"pR",f:"pF"}[k])));$("#c-cevir").setAttribute("aria-label",t(B?"pB":"pA"));
  if(veri){const o=veri.M.olculen;$("#s1").textContent=sy((+o.damar_gercek).toFixed(3));$("#s2").textContent=sy((+o.damar_ikiz).toFixed(3));$("#s3").textContent=sy((+o.damar_model).toFixed(3));}
- $("#s4").textContent=bek&&bek.rho!==undefined?sy(us(bek.rho)):"\u2013";$("#s4").title=t("bekle");
+ $("#s4").innerHTML=bek&&bek.rho!==undefined?sy(us(bek.rho)):"\u2013";$("#s4").title=t("bekle");
  const h=$("#mk-baslik-satir"),a=$("#mk-alt"),l=$("#denetim-liste");if(son==="bekle"){h.textContent=t("calisiyor");a.textContent="";l.innerHTML="";return;}if(son==="hata"){h.textContent=t("hata");return;}if(!son)return;
  const d=Object.keys(son.R).filter(k=>!son.R[k]);h.textContent=(son.boz?t(son.boz)+" \u2192 ":"")+(d.length?t("dustu",{k:d.join(", ")}):t("gecti"));a.textContent=t("sure",{ms:Math.round(son.ms),o:son.ozet.slice(0,12)+"\u2026"+(son.boz?"":son.ozet===OZET?" \u2713":" \u2717")});l.innerHTML=Object.keys(son.R).map(k=>"<li>"+IK(son.R[k])+"<span>"+k+" \u00b7 "+t(k)+"</span></li>").join("");}
 function iste(boz){son="bekle";["#mk-denetle","#mk-boz"].forEach(s=>$(s).disabled=true);goster();isci.postMessage({tur:"denetle",boz});}
