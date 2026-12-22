@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two lungs, one answer | Mehmet Akif Oltulu</title>
+<meta name="description" content="A real CT slice with a vessel and one without it give the same simulated 30-angle scan, so the AI draws the same picture. Nine checks run in your browser.">
+<meta name="theme-color" content="#010409">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/pcat-test/fantom/klinik/">
+<meta property="og:title" content="Two lungs, one answer: when a CT scan cannot tell the AI the difference">
+<meta property="og:description" content="A real CT slice with a vessel and one without it give the same simulated 30-angle scan, so the AI draws the same picture. Nine checks run in your browser.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/pcat-test/fantom/klinik/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.mehmetakifoltulu.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two lungs, one answer: when a CT scan cannot tell the AI the difference">
+<meta name="twitter:description" content="A real CT slice with a vessel and one without it give the same simulated 30-angle scan, so the AI draws the same picture. Nine checks run in your browser.">
+<meta name="twitter:image" content="https://www.mehmetakifoltulu.com/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Two lungs, one answer","url":"https://www.mehmetakifoltulu.com/pcat-test/fantom/klinik/","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in the browser)","isAccessibleForFree":true,"inLanguage":["en","tr"],"author":{"@type":"Person","name":"Mehmet Akif Oltulu","url":"https://www.mehmetakifoltulu.com/","sameAs":["https://orcid.org/0009-0003-0928-0854"]}}
+</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#04060a; --d2:#070b12; --d3:#0a0f18;
+  --nc:#bcd6f0; --np:#8ba7c6; --ng:#a2c9b7; --ny:#d9caa9;
+  --tx:#c4d0de; --dim:#5d7894; --bas:#e8f0fa; --tx2:#8ea6be; --tx3:#7f97b0;
+  --line:rgba(162,196,226,.13); --line2:rgba(162,196,226,.26);
+  --iyi:#0aac23; --uyari:#fbb315; --kritik:#dc3c3d; --arti:#e3ab57; --eksi:#78b0ee;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(188,214,240,.22);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button{font:inherit;color:inherit}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 70% 0%,rgba(188,214,240,.06),transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(4,6,10,.62);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#e8f0fa;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover,.nav-link[aria-current="page"]{color:#e8f0fa}
+.lang-switcher{position:relative}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#e8f0fa;border-color:var(--line2)}
+.lang-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:148px;background:rgba(7,11,18,.96);backdrop-filter:blur(14px);border:1px solid var(--line);display:none}
+.lang-dropdown.open{display:block}
+.lang-dropdown a{display:block;padding:11px 15px;font-size:.78rem;color:var(--tx);text-decoration:none;cursor:pointer;transition:background .3s}
+.lang-dropdown a:hover,.lang-dropdown a.active{background:rgba(162,196,226,.07)}
+section{position:relative;z-index:3;max-width:1140px;margin:0 auto;padding:clamp(64px,10vh,110px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.2;letter-spacing:.01em;color:#eef4fc;margin-bottom:14px}
+.section-sub{font-size:clamp(.88rem,2vw,1rem);color:#8296ac;max-width:70ch;margin-bottom:clamp(28px,4vh,44px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1140px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;padding:14px 26px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1)}
+.btn-primary{color:#05080d;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:#fff;border-color:#fff}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(162,196,226,.02)}
+.btn-secondary:hover{color:#fff;border-color:rgba(190,220,250,.55);background:rgba(162,196,226,.07)}
+.btn-kucuk{padding:10px 16px;letter-spacing:.22em}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#dce7f3;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem;border-bottom:1px solid transparent;transition:border-color .35s,color .35s}
+.iletisim a:hover{color:#fff;border-bottom-color:var(--nc)}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:480px){nav .nav-link:not([aria-current]){display:none}}
+@media (max-width:559px){nav .nav-link.nav-destek{display:none}}
+
+/* ── giriş ── */
+.giris{position:relative;z-index:3;max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(108px,15vh,150px) clamp(18px,5vw,40px) clamp(40px,6vh,70px)}
+@media (max-width:860px){.giris{grid-template-columns:1fr}}
+h1.baslik{font-weight:300;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;letter-spacing:-.012em;color:#eef4fc;margin:0 0 .5em}
+.on{font-size:1.04rem;max-width:36em;margin:0 0 1.4em}
+.adimlar{list-style:none;margin:0 0 2em;padding:0;counter-reset:a;display:grid;gap:.8em}
+.adimlar li{counter-increment:a;display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;color:var(--tx2)}
+.adimlar li::before{content:counter(a);font-family:var(--mono);color:var(--nc);border:1px solid var(--line2);width:1.65em;height:1.65em;display:inline-grid;place-items:center;font-size:.78rem}
+.adimlar b{font-weight:500;color:var(--tx)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+.sahne{margin:0}
+.ikili{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;max-width:420px;margin:0 auto}
+.ikili canvas{width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid var(--line)}
+.ikili .esit{font-family:var(--mono);color:var(--nc);font-size:1.4rem}
+.ikili small{display:block;text-align:center;color:var(--tx3);font-size:.78rem;margin-top:6px}
+.sahne figcaption{color:var(--tx2);font-size:.95rem;margin-top:16px;max-width:34em}
+
+/* ── laboratuvar ── */
+.kontrol{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+.kontrol .grup-ad{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);min-width:6.5em}
+.secenek{display:flex;flex-wrap:wrap;gap:8px}
+.secenek button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;padding:.55em .9em;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.secenek button[aria-pressed="true"]{border-color:var(--nc);color:#e8f0fa;background:rgba(162,196,226,.07)}
+.secenek button svg{width:16px;height:16px;flex:none}
+.ipucu-yazi{color:var(--tx3);font-size:.88rem;margin:0 0 18px;max-width:72ch}
+#sonuc{margin-top:22px}
+.durum{color:var(--tx2);font-size:.95rem;min-height:1.6em}
+.karar{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.karar h3{margin:0;font-weight:300;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;color:var(--bas)}
+.karar p{margin:6px 0 0;color:var(--tx2)}
+.sayilar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.sayilar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sayilar div{padding:12px 16px 14px 0}
+.sayilar div+div{padding-left:16px;border-left:1px solid var(--line)}
+@media (max-width:760px){.sayilar div:nth-child(3){border-left:0;padding-left:0}}
+.sayilar span{display:block;color:var(--tx3);font-size:.84rem}
+.sayilar b{display:block;font-weight:400;font-size:1.6rem;line-height:1.25;color:var(--bas);font-variant-numeric:tabular-nums}
+.paneller{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);padding:26px 0;border-bottom:1px solid var(--line)}
+@media (max-width:980px){.paneller{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.paneller{grid-template-columns:1fr}}
+.panel h4{margin:0 0 .2em;font-weight:500;font-size:1rem;color:var(--bas)}
+.panel p.aciklama{margin:0 0 10px;color:var(--tx2);font-size:.86rem;min-height:3.1em}
+.panel canvas{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--d3)}
+#p-gercek{cursor:crosshair}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.8rem;color:var(--tx3);align-items:center}
+.lejant i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.olcumler{padding:22px 0;border-bottom:1px solid var(--line)}
+.olcumler h4,.plan h4,.makbuz-alani h4{margin:0 0 .3em;font-weight:500;font-size:1rem;color:var(--bas)}
+.olcumler p,.plan p,.makbuz-alani p{margin:0 0 10px;color:var(--tx2);font-size:.93rem;max-width:74ch}
+.olcumler canvas{display:block;width:100%;height:auto;margin-top:8px}
+.plan{padding:18px 0;border-bottom:1px solid var(--line)}
+.plan b,.olcumler b{font-weight:500;color:var(--bas)}
+.iki-yol{font-family:var(--mono);font-size:.78rem;color:var(--tx3);padding:14px 0;border-bottom:1px solid var(--line);word-break:break-word}
+.iki-yol.uyari{color:var(--kritik)}
+.makbuz-alani{padding:22px 0}
+.denetim{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.denetim li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.9rem}
+.denetim li svg{width:18px;height:18px;margin-top:3px}
+.makbuz-sonuc{margin-top:14px}
+.makbuz-sonuc .baslik-satir{font-weight:500;color:var(--bas)}
+
+/* ── anlam, kapsam, destek ── */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc div{border-top:1px solid var(--line2);padding-top:14px}
+.uc h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.uc p{margin:0;color:var(--tx2);font-size:.95rem}
+.kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:74ch;font-size:.95rem}
+.kaynaklar{margin-top:22px;padding-left:1.2em;color:var(--tx3);font-size:.84rem;display:grid;gap:6px;max-width:90ch}
+.kaynaklar a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.not-doi{margin-top:20px;color:var(--tx2);font-size:.9rem;max-width:90ch}
+.not-doi a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(10,15,24,.46);padding:clamp(22px,3vw,34px)}
+@media (max-width:760px){.destek{grid-template-columns:1fr}}
+.destek p{color:var(--tx2);max-width:52ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.kuzay-satir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,2.4vw,28px);padding:22px 0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.kuzay-satir{grid-template-columns:1fr}}
+.kuzay-satir h4{margin:0 0 .3em;font-weight:500;font-size:1rem;color:var(--bas)}
+.kuzay-satir p{margin:0 0 10px;color:var(--tx2);font-size:.9rem}
+.kuzay-satir canvas{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--d3)}
+#kuzay-maske{image-rendering:pixelated;max-width:320px}
+.kararlilik{font-size:.9rem;color:var(--tx2);padding:14px 0;border-bottom:1px solid var(--line);max-width:90ch}
+.kararlilik b{font-weight:500;color:var(--bas)}
+.paneller{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,26px)}
+.paneller figure{margin:0}.paneller canvas{width:100%;height:auto;display:block;border:1px solid var(--line);background:#000}
+.paneller figcaption{color:var(--tx);font-size:.95rem;margin-top:8px}.paneller .alt{color:var(--tx3);font-size:.84rem}
+.sahne canvas{width:100%;height:auto;display:block;border:1px solid var(--line);background:#000;cursor:pointer}
+.sahne .dugmeler{margin-top:14px}#denetim-liste{margin-top:14px}
+@media(max-width:520px){.paneller{gap:10px}.paneller figcaption{font-size:.82rem;line-height:1.45}}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="/#record" class="nav-link" data-i18n="nav_record">RECORD</a>
+    <a href="/#sekiller" class="nav-link" data-i18n="nav_sekiller">FIGURES</a>
+    <a href="/#code" class="nav-link" data-i18n="nav_code">CODE</a>
+    <a href="/pcat-test/" class="nav-link" aria-current="page" data-i18n="nav_test">TEST</a>
+    <a href="#destek" class="nav-link nav-destek" data-i18n="nav_destek">SUPPORT</a>
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn" type="button">&#127760; EN</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <a onclick="setLang('en')">&#127482;&#127480; English</a>
+        <a onclick="setLang('tr')">&#127481;&#127479; T&uuml;rk&ccedil;e</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="giris">
+  <div>
+    <span class="section-tag" data-i18n="etiket">// CLINICAL SLICE</span>
+    <h1 class="baslik" data-i18n="baslik">Two lungs, one answer</h1>
+    <p class="on" data-i18n="on">One lung has a small vessel. In the other, the vessel is gone. A simulated 30-angle scan records the same measurement for both, so the AI draws the same picture for both. Your browser can check every step.</p>
+    <ol class="adimlar"><li><span data-i18n="adim1"><b>Look</b> at the two lungs and switch between them.</span></li><li><span data-i18n="adim2"><b>See</b> the single answer the AI gives.</span></li><li><span data-i18n="adim3"><b>Verify</b> it yourself: nine checks run on your device.</span></li></ol>
+    <div class="dugmeler"><a class="btn btn-primary" href="#lab" data-i18n="cta">See the two lungs</a><a class="btn btn-secondary" href="/pcat-test/fantom/" data-i18n="cta_bt">Phantom lab</a></div>
+  </div>
+  <figure class="sahne"><canvas id="c-cevir" width="504" height="504" role="img"></canvas>
+    <div class="dugmeler"><button class="btn btn-secondary btn-kucuk" id="cevir" type="button">Showing A. Switch to B</button></div></figure>
+</div>
+<div class="divider"></div>
+<section id="lab" aria-labelledby="lab-baslik">
+  <span class="section-tag" data-i18n="lab_tag">// THE EXPERIMENT</span><h2 class="section-title" id="lab-baslik" data-i18n="lab_baslik">Which lung was scanned?</h2>
+  <p class="section-sub" data-i18n="lab_p">Real CT slice, simulated scan with 30 angles. The circle marks the vessel.</p>
+  <div class="kontrol"><span class="grup-ad" data-i18n="goster">View</span><div class="secenek" id="gorunum"><button type="button" data-g="yakin" aria-pressed="true" data-i18n="yakin">Close-up</button><button type="button" data-g="tam" aria-pressed="false" data-i18n="tam">Whole slice</button></div></div>
+  <div class="paneller">
+    <figure><canvas id="c-a" width="504" height="504" role="img"></canvas><figcaption data-i18n="pA">Lung A: vessel present</figcaption></figure>
+    <figure><canvas id="c-b" width="504" height="504" role="img"></canvas><figcaption data-i18n="pB">Lung B: vessel removed</figcaption></figure>
+    <figure><canvas id="c-r" width="504" height="504" role="img"></canvas><figcaption data-i18n="pR">The AI answer, for A and for B</figcaption></figure>
+    <figure><canvas id="c-f" width="504" height="504" role="img"></canvas><figcaption><span data-i18n="pF">Difference A and B</span> <span class="alt" data-i18n="olcek">Orange: B is brighter. Blue: B is darker. Full color at 0.10.</span></figcaption></figure>
+  </div>
+  <div id="sonuc"><div class="sayilar" role="group"><div><b id="s1">–</b><span data-i18n="sayi1">vessel in lung A</span></div><div><b id="s2">–</b><span data-i18n="sayi2">same pixels in lung B</span></div><div><b id="s3">–</b><span data-i18n="sayi3">same pixels in the AI answer</span></div><div><b id="s4">–</b><span data-i18n="sayi4">relative measurement difference</span></div></div></div>
+  <div class="makbuz-alani" id="dogrula">
+    <h3 class="section-title" style="font-size:1.4rem" data-i18n="mk_baslik">Check it yourself</h3><p class="ipucu-yazi" data-i18n="mk_p">The page downloads the images, the measurement and the AI output, then recomputes the scan from the formula. Each broken copy is resealed with fresh checksums, as a careful forger would do.</p>
+    <div class="dugmeler"><button class="btn btn-primary btn-kucuk" id="mk-denetle" type="button" data-i18n="mk_dugme">Verify</button><button class="btn btn-secondary btn-kucuk" id="mk-boz" type="button" data-i18n="mk_boz">Try a broken copy</button><a class="btn btn-secondary btn-kucuk" href="makbuz.json" download data-i18n="mk_indir">Receipt (JSON)</a><a class="btn btn-secondary btn-kucuk" href="makbuz_denetle_v1.py" download data-i18n="mk_py">Python checker</a></div>
+    <div class="makbuz-sonuc" aria-live="polite"><p class="baslik-satir" id="mk-baslik-satir"></p><p class="durum" id="mk-alt"></p><ul class="denetim" id="denetim-liste"></ul></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section id="anlam" aria-labelledby="anlam-baslik">
+  <span class="section-tag" data-i18n="anlam_tag">// WHAT IT MEANS</span><h2 class="section-title" id="anlam-baslik" data-i18n="anlam_baslik">The information never reached the AI</h2>
+  <div class="uc"><div><h3 data-i18n="u1_b">What happened</h3><p data-i18n="u1_p">Average brightness at the vessel is 0.064 in lung A and 0.029 in lung B. The AI answers 0.041 for both: a value between the two that matches neither.</p></div><div><h3 data-i18n="u2_b">Why it must be so</h3><p data-i18n="u2_p">A model that receives one measurement returns one image. Its total error is therefore at least 0.80 on lung A or on lung B, whatever the model. Measured here: 4.88 and 5.07.</p></div><div><h3 data-i18n="u3_b">The control</h3><p data-i18n="u3_p">When the vessel is removed and nothing is balanced, the measurement changes and the AI output changes too. The AI reacts to what the scan carries.</p></div></div>
+  <p class="kapsam" data-i18n="kapsam">Scope: one public, de-identified CT slice, a simulated noise-free parallel-beam scan with 30 angles, and one open model. LoDoPaB-CT itself uses 1,000 angles; sparse scans such as this one are studied to lower the dose. Lung B is a mathematically constructed image. This page is a teaching and research demonstration, and medical decisions belong to physicians.</p><p class="kapsam" data-i18n="kapsam2">What your browser recomputes: the images, the scan and the numbers. What it takes from a file: the AI output, produced with the published weights (checksum in the receipt). A second implementation of the same model received both measurements and returned identical images.</p>
+  <ol class="kaynaklar">
+    <li>J. Leuschner, M. Schmidt, D. Otero Baguer, P. Maass, “LoDoPaB-CT, a benchmark dataset for low-dose computed tomography reconstruction”, <i>Scientific Data</i> 8, 109, 2021. <a href="https://doi.org/10.1038/s41597-021-00893-z" rel="noopener">doi:10.1038/s41597-021-00893-z</a>. Data: <a href="https://doi.org/10.5281/zenodo.3384092" rel="noopener">doi:10.5281/zenodo.3384092</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; test file 000, slice 68. Lung B is a modified version of this slice. Source scans: LIDC-IDRI, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</li>
+    <li>M. Terris, S. Hurault, M. Song, J. Tachella, “Reconstruct Anything Model”, 2025. <a href="https://arxiv.org/abs/2503.08915" rel="noopener">arXiv:2503.08915</a>. Model run with deepinv 0.5.0 (BSD-3-Clause).</li>
+    <li>S. Bhadra, V. A. Kelkar, F. J. Brooks, M. A. Anastasio, “On hallucinations in tomographic image reconstruction”, <i>IEEE Transactions on Medical Imaging</i> 40(11), 3249–3260, 2021. <a href="https://doi.org/10.1109/TMI.2021.3077857" rel="noopener">doi:10.1109/TMI.2021.3077857</a></li>
+  </ol>
+</section>
+<div class="divider"></div>
+<section id="destek" aria-labelledby="destek-baslik">
+  <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
+  <div class="destek"><div><h2 class="section-title" id="destek-baslik" data-i18n="destek_baslik">This page is free</h2><p data-i18n="destek_p">If it helps your work, you can support it. You can also write about using it in teaching or on a slice of your own.</p></div>
+    <div class="dugmeler"><a class="btn btn-primary" id="destek-eposta" href="#" rel="nofollow" data-i18n="destek_dugme">Write to support</a><a class="btn btn-secondary" href="https://github.com/sponsors/akifoltu-ui" rel="noopener">GitHub Sponsors</a></div></div>
+</section>
+</main>
+
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
+  <p class="surum" data-i18n="surum">Clinical slice, version 1 &middot; receipt kor-nokta-klinik/1</p>
+</footer>
+<script>
+var setLang,toggleLang;
+(function(){"use strict";
+const METIN={"en": {"etiket": "// CLINICAL SLICE", "baslik": "Two lungs, one answer", "on": "One lung has a small vessel. In the other, the vessel is gone. A simulated 30-angle scan records the same measurement for both, so the AI draws the same picture for both. Your browser can check every step.", "adim1": "<b>Look<\/b> at the two lungs and switch between them.", "adim2": "<b>See<\/b> the single answer the AI gives.", "adim3": "<b>Verify<\/b> it yourself: nine checks run on your device.", "cta": "See the two lungs", "cta_bt": "Phantom lab", "lab_tag": "// THE EXPERIMENT", "lab_baslik": "Which lung was scanned?", "lab_p": "Real CT slice, simulated scan with 30 angles. The circle marks the vessel.", "yakin": "Close-up", "tam": "Whole slice", "goster": "View", "pA": "Lung A: vessel present", "pB": "Lung B: vessel removed", "pR": "The AI answer, for A and for B", "pF": "Difference A and B", "cevir_a": "Showing A. Switch to B", "cevir_b": "Showing B. Switch to A", "cevir_p": "Switch A and B in the same place", "olcek": "Orange: B is brighter. Blue: B is darker. Full color at 0.10.", "sayi1": "vessel in lung A", "sayi2": "same pixels in lung B", "sayi3": "same pixels in the AI answer", "sayi4": "relative measurement difference", "bekle": "press Verify", "mk_baslik": "Check it yourself", "mk_p": "The page downloads the images, the measurement and the AI output, then recomputes the scan from the formula. Each broken copy is resealed with fresh checksums, as a careful forger would do.", "mk_dugme": "Verify", "mk_boz": "Try a broken copy", "mk_indir": "Receipt (JSON)", "mk_py": "Python checker", "calisiyor": "Computing on your device…", "gecti": "All nine checks passed", "dustu": "Caught: {k}", "sure": "{ms} ms on this device · receipt {o}", "hata": "The files could not be loaded. Reload the page to try again.", "K1": "File checksums match the receipt", "K2": "The 30 angles follow the formula", "K3": "Lung B stays in the 0–1 range and air stays air", "K4": "The difference leaves no trace in the scan", "K5": "Both lungs give the same measurement", "K6": "The AI input is the scan of lung A", "K7": "Every number in the receipt is recomputed", "K8": "The error bound holds", "K9": "The receipt seal is intact", "B1": "one pixel of the difference changed by 0.001", "B2": "one scan angle moved by half a step", "B3": "one pixel of lung A changed", "B4": "the AI output mirrored", "B5": "the pass threshold loosened", "B6": "the vessel mark moved by one pixel", "B7": "the error for lung B halved", "B8": "two scan angles swapped in the measurement", "B9": "a tiny value placed in the air", "anlam_tag": "// WHAT IT MEANS", "anlam_baslik": "The information never reached the AI", "u1_b": "What happened", "u1_p": "Average brightness at the vessel is 0.064 in lung A and 0.029 in lung B. The AI answers 0.041 for both: a value between the two that matches neither.", "u2_b": "Why it must be so", "u2_p": "A model that receives one measurement returns one image. Its total error is therefore at least 0.80 on lung A or on lung B, whatever the model. Measured here: 4.88 and 5.07.", "u3_b": "The control", "u3_p": "When the vessel is removed and nothing is balanced, the measurement changes and the AI output changes too. The AI reacts to what the scan carries.", "kapsam": "Scope: one public, de-identified CT slice, a simulated noise-free parallel-beam scan with 30 angles, and one open model. LoDoPaB-CT itself uses 1,000 angles; sparse scans such as this one are studied to lower the dose. Lung B is a mathematically constructed image. This page is a teaching and research demonstration, and medical decisions belong to physicians.", "kapsam2": "What your browser recomputes: the images, the scan and the numbers. What it takes from a file: the AI output, produced with the published weights (checksum in the receipt). A second implementation of the same model received both measurements and returned identical images.", "destek_p": "If it helps your work, you can support it. You can also write about using it in teaching or on a slice of your own.", "destek_konu": "Two lungs, one answer", "surum": "Clinical slice, version 1 &middot; receipt kor-nokta-klinik/1", "nav_record": "RECORD", "nav_sekiller": "FIGURES", "nav_code": "CODE", "nav_test": "TEST", "nav_destek": "SUPPORT", "destek_tag": "// SUPPORT", "destek_baslik": "This page is free", "destek_dugme": "Write to support", "footer_rights": "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", "iletisim_et": "GET IN TOUCH"}, "tr": {"etiket": "// KLİNİK KESİT", "baslik": "İki akciğer, tek cevap", "on": "Akciğerlerden birinde küçük bir damar var, ötekinde o damar yok. 30 açılı simüle tarama ikisinden de aynı ölçümü alıyor; yapay zekâ da ikisine aynı resmi çiziyor. Her adımı kendi tarayıcında denetleyebilirsin.", "adim1": "<b>Bak:<\/b> iki akciğer arasında geçiş yap.", "adim2": "<b>Gör:<\/b> yapay zekânın verdiği tek cevabı.", "adim3": "<b>Doğrula:<\/b> dokuz kontrol senin cihazında koşar.", "cta": "İki akciğeri gör", "cta_bt": "Fantom laboratuvarı", "lab_tag": "// DENEY", "lab_baslik": "Hangi akciğer tarandı?", "lab_p": "Gerçek BT kesiti, 30 açılı simüle tarama. Daire damarın yerini gösterir.", "yakin": "Yakın plan", "tam": "Bütün kesit", "goster": "Görünüm", "pA": "Akciğer A: damar var", "pB": "Akciğer B: damar silinmiş", "pR": "Yapay zekânın cevabı: A için de B için de", "pF": "A ile B arasındaki fark", "cevir_a": "Şu an A. B’ye geç", "cevir_b": "Şu an B. A’ya geç", "cevir_p": "A ile B’yi aynı yerde değiştir", "olcek": "Turuncu: B daha parlak. Mavi: B daha koyu. Tam renk 0,10’da.", "sayi1": "A akciğerinde damar", "sayi2": "B’de aynı pikseller", "sayi3": "yapay zekâ cevabında aynı pikseller", "sayi4": "göreli ölçüm farkı", "bekle": "Doğrula’ya bas", "mk_baslik": "Kendin denetle", "mk_p": "Sayfa görüntüleri, ölçümü ve yapay zekâ çıktısını indirir, taramayı formülden yeniden hesaplar. Her bozuk kopya, dikkatli bir sahtecinin yapacağı gibi yeni özetlerle yeniden mühürlenir.", "mk_dugme": "Doğrula", "mk_boz": "Bozulmuş kopyayı dene", "mk_indir": "Makbuz (JSON)", "mk_py": "Python denetleyicisi", "calisiyor": "Cihazında hesaplanıyor…", "gecti": "Dokuz kontrolün dokuzu geçti", "dustu": "Yakalandı: {k}", "sure": "bu cihazda {ms} ms · makbuz {o}", "hata": "Dosyalar yüklenemedi. Yeniden denemek için sayfayı yenile.", "K1": "Dosya özetleri makbuzla aynı", "K2": "30 açı formüle uyuyor", "K3": "B akciğeri 0–1 aralığında, hava hava olarak kalıyor", "K4": "Fark taramada iz bırakmıyor", "K5": "İki akciğer aynı ölçümü veriyor", "K6": "Yapay zekânın girdisi A akciğerinin taraması", "K7": "Makbuzdaki her sayı yeniden hesaplandı", "K8": "Hata alt sınırı sağlanıyor", "K9": "Makbuzun mührü sağlam", "B1": "farkın bir pikseli 0,001 değiştirildi", "B2": "bir tarama açısı yarım adım kaydırıldı", "B3": "A akciğerinin bir pikseli değiştirildi", "B4": "yapay zekâ çıktısı aynalandı", "B5": "geçme eşiği gevşetildi", "B6": "damar işareti bir piksel kaydırıldı", "B7": "B akciğerindeki hata yarıya indirildi", "B8": "ölçümde iki açının yeri değiştirildi", "B9": "havaya çok küçük bir değer kondu", "anlam_tag": "// ANLAMI", "anlam_baslik": "Bilgi yapay zekâya hiç ulaşmadı", "u1_b": "Ne oldu", "u1_p": "Damarın yerindeki ortalama parlaklık A’da 0,064, B’de 0,029. Yapay zekâ ikisine de 0,041 diyor: ikisinin arasında, ikisine de uymayan bir değer.", "u2_b": "Neden böyle olmak zorunda", "u2_p": "Tek ölçüm alan bir model tek görüntü verir. Bu yüzden toplam hatası, hangi model olursa olsun, A’da ya da B’de en az 0,80 olur. Burada ölçülen: 4,88 ve 5,07.", "u3_b": "Kontrol deneyi", "u3_p": "Damar denge kurulmadan silinince ölçüm değişiyor, yapay zekânın çıktısı da değişiyor. Yapay zekâ, taramanın taşıdığı bilgiye tepki veriyor.", "kapsam": "Kapsam: herkese açık, kimliksizleştirilmiş tek bir BT kesiti, 30 açılı ve gürültüsüz simüle paralel ışın taraması, tek bir açık model. LoDoPaB-CT’nin kendi düzeni 1.000 açı kullanır; buradaki gibi seyrek taramalar dozu düşürmek için araştırılıyor. B akciğeri matematikle kurulmuş bir görüntüdür. Bu sayfa bir eğitim ve araştırma gösterimidir; tıbbi kararı hekim verir.", "kapsam2": "Tarayıcının yeniden hesapladıkları: görüntüler, tarama ve sayılar. Dosyadan aldığı: yayımlanmış ağırlıklarla üretilmiş yapay zekâ çıktısı (ağırlık özeti makbuzda). Aynı modelin ikinci bir uygulamasına iki ölçüm ayrı ayrı verildi; iki görüntü birebir aynı çıktı.", "destek_p": "İşine yaradıysa destek olabilirsin. Derste kullanmak ya da kendi kesitin için de yazabilirsin.", "destek_konu": "İki akciğer, tek cevap", "surum": "Klinik kesit, sürüm 1 &middot; makbuz kor-nokta-klinik/1", "nav_record": "KAYIT", "nav_sekiller": "ŞEKİLLER", "nav_code": "KOD", "nav_test": "TEST", "nav_destek": "DESTEK", "destek_tag": "// DESTEK", "destek_baslik": "Bu sayfa ücretsiz", "destek_dugme": "Destek için yaz", "footer_rights": "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", "iletisim_et": "İLETİŞİM"}},OZET="15975984df8bd94a8760553de0142b17f08baa927bda48aeba865eacf32be732",N=362,YK={i:22,j:158,n:84},$=s=>document.querySelector(s);
+let dil="en",veri=null,B=false,yakin=true,son=null,bek=null,sira=0;const t=(k,o)=>{let s=METIN[dil][k]||k;for(const a in o||{})s=s.replace("{"+a+"}",o[a]);return s;},sy=s=>dil==="tr"?s.replace(".",","):s;
+const isci=new Worker("isci_klinik_v1.js");
+function ciz(c,a,kip){const b=yakin||c.id==="c-cevir"?YK:{i:0,j:0,n:N},x=c.getContext("2d"),k=document.createElement("canvas");k.width=k.height=b.n;const y=k.getContext("2d"),d=y.createImageData(b.n,b.n),ust=b===YK?.2:.4;
+ for(let i=0;i<b.n;i++)for(let j=0;j<b.n;j++){const v=a[(b.i+i)*N+b.j+j],p=4*(i*b.n+j);let r,g,m;if(kip){const u=Math.max(-1,Math.min(1,v/.1)),h=Math.abs(u);r=u>0?255*h:70*h;g=150*h;m=u>0?50*h:255*h;}else r=g=m=255*Math.max(0,Math.min(1,v/ust));d.data[p]=r;d.data[p+1]=g;d.data[p+2]=m;d.data[p+3]=255;}
+ y.putImageData(d,0,0);x.imageSmoothingEnabled=b!==YK;x.drawImage(k,0,0,c.width,c.height);if(!kip&&veri.m){const s=c.width/b.n;x.strokeStyle="#fbb315";x.lineWidth=2;x.beginPath();x.arc((veri.m[1]-b.j+.5)*s,(veri.m[0]-b.i+.5)*s,Math.max(18,veri.m[2]*s),0,7);x.stroke();}}
+function cizHepsi(){if(!veri)return;ciz($("#c-a"),veri.x);ciz($("#c-b"),veri.x2);ciz($("#c-r"),veri.r);ciz($("#c-f"),veri.g,1);ciz($("#c-cevir"),B?veri.x2:veri.x);}
+const IK=ok=>ok?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4 4 8-10" fill="none" stroke="#0aac23" stroke-width="2.4"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="#dc3c3d" stroke-width="2.4"/></svg>';
+const us=v=>v.toExponential(1).replace("e-","\u00b710^-").replace(/\^(-\d+)/,(m,e)=>[...e].map(c=>c==="-"?"\u207b":"\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"[c]).join(""));
+function goster(){$("#cevir").textContent=t(B?"cevir_b":"cevir_a");["a","b","r","f"].forEach(k=>$("#c-"+k).setAttribute("aria-label",t({a:"pA",b:"pB",r:"pR",f:"pF"}[k])));$("#c-cevir").setAttribute("aria-label",t(B?"pB":"pA"));
+ if(veri){const o=veri.M.olculen;$("#s1").textContent=sy((+o.damar_gercek).toFixed(3));$("#s2").textContent=sy((+o.damar_ikiz).toFixed(3));$("#s3").textContent=sy((+o.damar_model).toFixed(3));}
+ $("#s4").textContent=bek&&bek.rho!==undefined?sy(us(bek.rho)):"\u2013";$("#s4").title=t("bekle");
+ const h=$("#mk-baslik-satir"),a=$("#mk-alt"),l=$("#denetim-liste");if(son==="bekle"){h.textContent=t("calisiyor");a.textContent="";l.innerHTML="";return;}if(son==="hata"){h.textContent=t("hata");return;}if(!son)return;
+ const d=Object.keys(son.R).filter(k=>!son.R[k]);h.textContent=(son.boz?t(son.boz)+" \u2192 ":"")+(d.length?t("dustu",{k:d.join(", ")}):t("gecti"));a.textContent=t("sure",{ms:Math.round(son.ms),o:son.ozet.slice(0,12)+"\u2026"+(son.boz?"":son.ozet===OZET?" \u2713":" \u2717")});l.innerHTML=Object.keys(son.R).map(k=>"<li>"+IK(son.R[k])+"<span>"+k+" \u00b7 "+t(k)+"</span></li>").join("");}
+function iste(boz){son="bekle";["#mk-denetle","#mk-boz"].forEach(s=>$(s).disabled=true);goster();isci.postMessage({tur:"denetle",boz});}
+isci.onmessage=e=>{const v=e.data;if(v.tur==="veri"){const x=Float64Array.from(new Float32Array(v.x)),g=new Float64Array(v.g),r=Float64Array.from(new Float32Array(v.r)),m=new Uint8Array(v.d);let a=N,b=0,c=N,d=0;m.forEach((q,i)=>{if(q){const y=i/N|0,z=i%N;a=Math.min(a,y);b=Math.max(b,y);c=Math.min(c,z);d=Math.max(d,z);}});
+  veri={x,g,r,x2:x.map((q,i)=>q+g[i]),m:[(a+b)/2,(c+d)/2,Math.max(b-a,d-c)/2+5],M:JSON.parse(v.makbuz)};cizHepsi();goster();return;}
+ ["#mk-denetle","#mk-boz"].forEach(s=>$(s).disabled=false);if(v.tur==="hata"){son="hata";goster();return;}son=v;if(!v.boz)bek=v;goster();};
+isci.onerror=()=>{son="hata";goster();};
+const cevir=()=>{B=!B;cizHepsi();goster();};$("#cevir").addEventListener("click",cevir);$("#c-cevir").addEventListener("click",cevir);
+document.querySelectorAll("#gorunum button").forEach(b=>b.addEventListener("click",()=>{yakin=b.dataset.g==="yakin";document.querySelectorAll("#gorunum button").forEach(q=>q.setAttribute("aria-pressed",q===b));cizHepsi();}));
+$("#mk-denetle").addEventListener("click",()=>iste(""));$("#mk-boz").addEventListener("click",()=>iste("B"+(1+sira++%9)));
+const adres=["Akifoltu",String.fromCharCode(64),"gmail",".","com"].join("");
+setLang=function(y){dil=y==="tr"?"tr":"en";document.documentElement.lang=dil;document.querySelectorAll("[data-i18n]").forEach(e=>{const m=METIN[dil][e.getAttribute("data-i18n")];if(m!==undefined)e.innerHTML=m;});
+ $("#langBtn").innerHTML="\ud83c\udf10 "+dil.toUpperCase();$("#langDropdown").classList.remove("open");document.querySelectorAll(".lang-dropdown a").forEach(a=>a.classList.toggle("active",a.getAttribute("onclick").indexOf("'"+dil+"'")>=0));
+ const a=$("#eposta");a.textContent=adres;a.href="mail"+"to:"+adres;$("#destek-eposta").href="mail"+"to:"+adres+"?subject="+encodeURIComponent(t("destek_konu"));goster();try{localStorage.setItem("mao-lang",dil);}catch(e){}};
+toggleLang=()=>$("#langDropdown").classList.toggle("open");document.addEventListener("click",e=>{if(!e.target.closest(".lang-switcher"))$("#langDropdown").classList.remove("open");});
+let b0="en";try{const x=localStorage.getItem("mao-lang");if(x==="tr"||x==="en")b0=x;else if((navigator.language||"").toLowerCase().indexOf("tr")===0)b0="tr";}catch(e){}
+setLang(b0);isci.postMessage({tur:"veri"});
+})();
+</script>
+</body>
+</html>
