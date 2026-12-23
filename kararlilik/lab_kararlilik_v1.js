@@ -76,8 +76,11 @@
   // ------------------------------------------------------------ giriş şekli: 16 modlu yapı (kesin) ve 64 bitlik hâli
   let kahraman = null;
   function girisCiz() {
-    const cv = $("#c-giris"); if (!cv || !kahraman) return;
+    const cv = $("#c-giris"); if (!cv) return;
     const dar = cv.getBoundingClientRect().width < 520;
+    const alt = cv.parentElement && cv.parentElement.querySelector("figcaption"); // paneller dar ekranda üst üste, genişte yan yana: yazı yerleşime uyar
+    if (alt) alt.textContent = t(dar ? "giris_alt_dik" : "giris_alt");
+    if (!kahraman) return;
     const { g, W, H } = tuval(cv, dar ? 1.18 : 0.62);
     g.clearRect(0, 0, W, H); g.fillStyle = RENK.zemin; g.fillRect(0, 0, W, H);
     const pan = dar ? [[0, 0, W, H / 2], [0, H / 2, W, H / 2]] : [[0, 0, W / 2, H], [W / 2, 0, W / 2, H]];
