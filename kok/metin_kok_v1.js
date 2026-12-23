@@ -97,7 +97,7 @@ en: {
   not_doi: "Method and tables: M. A. Oltulu, “From Distinction to Information, from the Critical Line to the Spectrum”, version 1.1, 2026, English and Turkish, CC BY 4.0: <a href=\"https://doi.org/10.5281/zenodo.25556770\" rel=\"noopener\">doi:10.5281/zenodo.25556770</a>.",
 
   destek_tag: "// SUPPORT", destek_baslik: "This page is free", destek_p: "If it helps your work, you can support it. You can also write about using the engine in teaching, in a product or on another function.", destek_dugme: "Write to support", destek_konu: "Root certificate",
-  iletisim_et: "GET IN TOUCH", footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", surum: "Root certificate, version 1",
+  iletisim_et: "GET IN TOUCH", footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER", footer_lisans: "NONCOMMERCIAL USE FREE &middot; <a href='https://polyformproject.org/licenses/noncommercial/1.0.0' rel='noopener'>POLYFORM NC 1.0.0</a> &middot; COMMERCIAL LICENCE ON REQUEST", surum: "Root certificate, version 1",
   hata: "The page could not load its data. Please reload.",
   hukum_HEPSI_NEGATIF: "all roots negative", hukum_HEPSI_GERCEL: "all roots real", hukum_EKSEN_DISI: "roots off the axis", hukum_YALNIZ_SIFIR: "only zero roots",
   hane: "digits",
@@ -205,7 +205,7 @@ tr: {
   not_doi: "Yöntem ve tablolar: M. A. Oltulu, “Ayrımdan Bilgiye, Kritik Çizgiden Spektruma”, sürüm 1.1, 2026, İngilizce ve Türkçe, CC BY 4.0: <a href=\"https://doi.org/10.5281/zenodo.25556770\" rel=\"noopener\">doi:10.5281/zenodo.25556770</a>.",
 
   destek_tag: "// DESTEK", destek_baslik: "Bu sayfa ücretsiz", destek_p: "İşinize yarıyorsa destekleyebilirsiniz. Motoru öğretimde, bir üründe ya da başka bir fonksiyonda kullanmak için de yazabilirsiniz.", destek_dugme: "Destek için yazın", destek_konu: "Kök sertifikası",
-  iletisim_et: "İLETİŞİM", footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", surum: "Kök sertifikası, sürüm 1",
+  iletisim_et: "İLETİŞİM", footer_rights: "WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI", footer_lisans: "TİCARİ OLMAYAN KULLANIM SERBEST &middot; <a href='https://polyformproject.org/licenses/noncommercial/1.0.0' rel='noopener'>POLYFORM NC 1.0.0</a> &middot; TİCARİ LİSANS İÇİN YAZIN", surum: "Kök sertifikası, sürüm 1",
   hata: "Sayfa verisini yükleyemedi. Lütfen yeniden yükleyin.",
   hukum_HEPSI_NEGATIF: "bütün kökler negatif", hukum_HEPSI_GERCEL: "bütün kökler gerçel", hukum_EKSEN_DISI: "eksen dışı kökler", hukum_YALNIZ_SIFIR: "yalnız sıfır kök",
   hane: "hane",
