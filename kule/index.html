@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constant-tower auditor: what does that bound actually carry? | Mehmet Akif Oltulu</title>
+<meta name="description" content="Paste a Lean closing step. With exact fractions and no floating point, your browser computes the smallest constant that bound can carry, and tells you whether the written one is tight, loose, or bound to its degree.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/kule/">
+<meta property="og:title" content="Constant-tower auditor: what does that bound actually carry?">
+<meta property="og:description" content="Exact, in your browser: the smallest constant a machine-checked bound can carry. Eight real towers from Anthropic's lattice formalization, measured live, with a receipt.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/kule/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#07090d; --d2:#0b0e14; --d3:#0e121a;
+  --nc:#f0b35a; --nc2:#ffd08a; --altin:#d28e05; --mavi:#338ced; --turuncu:#e76624;
+  --tx:#c9d2dc; --dim:#6f7f90; --bas:#f1f4f8; --tx2:#97a6b6; --tx3:#7f8fa1;
+  --line:rgba(240,179,90,.12); --line2:rgba(240,179,90,.26);
+  --iyi:#0aac23; --kritik:#dc3c3d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(240,179,90,.25);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 78% 8%,rgba(240,150,40,.08),transparent 62%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(51,140,237,.04),transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(7,9,13,.66);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#f1f4f8;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover{color:#f1f4f8}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#f1f4f8;border-color:var(--line2)}
+section{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,104px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.2;letter-spacing:.01em;color:#f3f5f8;margin-bottom:14px}
+.section-sub{font-size:clamp(.9rem,2vw,1rem);color:var(--tx2);max-width:72ch;margin-bottom:clamp(26px,4vh,40px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:14px 24px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1)}
+.btn-primary{color:#0b0703;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:var(--nc2);border-color:var(--nc2)}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(240,179,90,.03)}
+.btn-secondary:hover{color:#fff;border-color:rgba(255,208,138,.6);background:rgba(240,179,90,.08)}
+.btn-kucuk{padding:11px 16px;letter-spacing:.2em}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#e6ebf1;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:560px){nav .nav-link{display:none}}
+
+/* giriş */
+.giris{position:relative;z-index:3;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(108px,15vh,148px) clamp(18px,5vw,40px) clamp(36px,6vh,64px)}
+@media (max-width:880px){.giris{grid-template-columns:1fr}}
+h1.baslik{font-weight:300;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.012em;color:#f6f7f9;margin:0 0 .5em}
+.on{font-size:1.04rem;max-width:37em;margin:0 0 1.5em;color:var(--tx)}
+.kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.8em;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kartlar div{padding:14px 14px 14px 0}
+.kartlar div+div{padding-left:14px;border-left:1px solid var(--line)}
+.kartlar span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--dim)}
+.kartlar b{display:block;font-weight:300;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2;color:var(--nc2);font-variant-numeric:tabular-nums;margin-top:4px}
+.kartlar small{display:block;color:var(--tx2);font-size:.82rem;line-height:1.4}
+@media (max-width:560px){.kartlar div{padding:10px 8px 10px 0}.kartlar div+div{padding-left:8px}.kartlar b{font-size:1.45rem}.kartlar small{font-size:.74rem}.kartlar span{font-size:.56rem;letter-spacing:.04em}}
+.sahne{margin:0}
+.sahne canvas{width:100%;max-width:470px;height:auto;display:block;margin:0 auto;background:var(--d2);border-radius:2px}
+.sahne figcaption{color:var(--tx3);font-size:.86rem;margin:14px auto 0;max-width:470px;line-height:1.55}
+
+/* ortak denetim parçaları */
+.kontrol{margin-bottom:16px}
+.grup-ad{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.secenek{display:flex;flex-wrap:wrap;gap:7px}
+.secenek button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding:.6em .85em;cursor:pointer;transition:border-color .25s,color .25s,background .25s;line-height:1.25}
+.secenek button:hover{color:#fff;border-color:rgba(255,208,138,.55)}
+.secenek button[aria-pressed="true"]{border-color:var(--nc);color:#fff;background:rgba(240,179,90,.12)}
+.kaydirici{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kaydirici input[type=range]{flex:1 1 220px;accent-color:var(--nc);height:28px}
+.kaydirici output{font-family:var(--mono);font-size:.86rem;color:var(--bas);min-width:6.5em}
+.ipucu{color:var(--tx3);font-size:.86rem;margin:8px 0 0;max-width:62ch;line-height:1.55}
+.hukum{border-left:3px solid var(--line2);padding:6px 0 6px 14px;margin:14px 0 12px}
+.hukum b{display:block;font-weight:400;font-size:1.12rem;color:var(--bas);line-height:1.35}
+.hukum.negatif{border-color:var(--altin)}.hukum.gercel{border-color:var(--mavi)}.hukum.disi{border-color:var(--kritik)}
+.hukum small{display:block;color:var(--tx3);font-size:.84rem;margin-top:2px}
+.sert{font-size:.92rem;color:var(--tx);max-width:64ch}
+.sert p{margin:0 0 8px}
+.sert .ince{color:var(--tx3);font-size:.84rem}
+.sert code,.mono{font-family:var(--mono);font-size:.8rem;color:var(--nc2);word-break:break-all}
+.yongalar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.yongalar span{border:1px solid var(--line2);padding:5px 10px;font-size:.84rem;color:var(--tx2)}
+.yongalar span b{font-weight:400;color:var(--bas);font-variant-numeric:tabular-nums;margin-right:5px}
+.yongalar span.sifirsay{opacity:.55}
+.serit-blok{margin:6px 0 12px}
+.serit-ad{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:4px}
+.pivotlar{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+.pivotlar i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;font-style:normal;font-family:var(--mono);font-size:.7rem;border-radius:2px;color:#0b0703}
+.pivotlar i.art{background:var(--altin)}.pivotlar i.eks{background:var(--kritik);color:#fff}.pivotlar i.sif{background:#2a313b;color:var(--tx2)}
+.pivotlar.kucuk i{width:12px;height:16px;font-size:.55rem}
+.lejant{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.78rem;color:var(--tx3);align-items:center}
+.lejant i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.lejant i.cizgi{height:3px;width:16px;vertical-align:3px}
+details.ayrinti{margin-top:10px}
+details.ayrinti summary{cursor:pointer;color:var(--tx2);font-size:.86rem;width:max-content}
+details.ayrinti .kutu{font-family:var(--mono);font-size:.72rem;color:var(--tx);border:1px solid var(--line);padding:10px 12px;margin-top:8px;max-height:260px;overflow:auto;word-break:break-all;line-height:1.55}
+details.ayrinti .kutu span{color:var(--dim)}
+
+/* amortisör */
+.am{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:900px){.am{grid-template-columns:1fr}}
+.am-grafikler{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(10px,1.8vw,18px)}
+@media (max-width:560px){.am-grafikler{grid-template-columns:1fr}}
+.am-grafikler figure{margin:0;min-width:0}
+.am-grafikler canvas{width:100%;height:auto;display:block;background:var(--d2);border-radius:2px}
+@media (max-width:560px){.am-grafikler figure:last-child{max-width:340px}}
+.am-grafikler figcaption{margin-top:7px;line-height:1.4}
+.am-grafikler figcaption b{display:block;font-weight:500;font-size:.9rem;color:var(--bas)}
+.am-grafikler figcaption span{display:block;color:var(--tx3);font-size:.8rem}
+
+/* dene */
+.dene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:900px){.dene{grid-template-columns:1fr}}
+.girdi{display:flex;gap:8px;flex-wrap:wrap}
+.girdi input{flex:1 1 260px;min-width:0;background:var(--d2);border:1px solid var(--line2);padding:12px 14px;font-family:var(--mono);font-size:.86rem;color:var(--bas)}
+.girdi input:focus{outline:none;border-color:var(--nc)}
+.okunan{font-family:var(--mono);font-size:.76rem;color:var(--tx2);margin:6px 0 2px;word-break:break-word}
+.okunan span{color:var(--dim)}
+.hata{color:#ff8a8a;font-size:.88rem;margin-top:8px}
+.aciklama{color:var(--tx2);font-size:.88rem;margin:10px 0 0;max-width:56ch}
+
+/* ξ */
+.xi-ust{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:900px){.xi-ust{grid-template-columns:1fr}}
+table.pt{border-collapse:collapse;font-size:.86rem;color:var(--tx);font-variant-numeric:tabular-nums;width:100%;max-width:560px}
+table.pt th,table.pt td{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+table.pt th{font-weight:400;color:var(--tx3);font-size:.8rem}
+table.pt td.ok{color:var(--nc2)}
+table.pt td small{color:var(--dim);font-family:var(--mono);font-size:.68rem}
+.xi-not{color:var(--tx3);font-size:.84rem;margin-top:10px;max-width:60ch}
+.xi-kaydir h3,.xi-grafik h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.xi-kaydir p,.xi-grafik p{color:var(--tx2);font-size:.9rem;margin:0 0 12px;max-width:60ch}
+.xi-grafik{margin-top:clamp(36px,6vh,56px);position:relative}
+.xi-grafik svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.xi-grafik text{font-family:'Space Grotesk',system-ui,sans-serif;fill:var(--tx3);font-size:12.5px}
+.ipkutu{position:absolute;pointer-events:none;background:var(--d3);border:1px solid var(--line2);padding:7px 11px;font-size:.82rem;color:var(--tx2);display:none;white-space:nowrap;z-index:5}
+.ipkutu b{font-weight:400;color:#fff}
+
+/* makbuz */
+.makbuz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:860px){.makbuz{grid-template-columns:1fr}}
+.secili-makbuz{font-family:var(--mono);font-size:.74rem;color:var(--tx);border:1px solid var(--line);padding:12px 14px;margin-bottom:16px;word-break:break-word;line-height:1.6}
+.denetim{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.denetim li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.9rem;color:var(--tx)}
+.denetim li svg{width:18px;height:18px;margin-top:3px}
+.denetim li small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--dim);word-break:break-all;line-height:1.45}
+.mk-baslik{font-weight:400;font-size:1.15rem;color:var(--bas);margin:0 0 4px;min-height:1.4em}
+.mk-baslik.iyi{color:#3fd25a}.mk-baslik.kotu{color:#ff6b6b}
+.mk-alt{color:var(--tx2);font-size:.9rem;margin:0 0 14px;min-height:1.4em;max-width:60ch}
+.dosya{position:relative;overflow:hidden}
+.dosya input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* anlam, destek */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc div{border-top:1px solid var(--line2);padding-top:14px}
+.uc h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.uc p{margin:0;color:var(--tx2);font-size:.95rem}
+.kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:78ch;font-size:.93rem}
+.kaynaklar{margin-top:22px;padding-left:1.2em;color:var(--tx3);font-size:.84rem;display:grid;gap:6px;max-width:92ch}
+.kaynaklar a,.not-doi a,.kapsam a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.not-doi{margin-top:20px;color:var(--tx2);font-size:.9rem;max-width:92ch}
+.destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(14,18,26,.5);padding:clamp(22px,3vw,34px)}
+@media (max-width:760px){.destek{grid-template-columns:1fr}}
+.destek p{color:var(--tx2);max-width:52ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style><style>
+.kule-tab{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-top:18px}
+.kule-tab th{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(162,196,226,.18);color:rgba(162,196,226,.5);font-weight:400;letter-spacing:1px;font-size:.68rem}
+.kule-tab td{padding:9px 10px;border-bottom:1px solid rgba(162,196,226,.07);color:rgba(220,235,250,.82)}
+.kule-tab td.sag{text-align:right}
+.kule-tab tr.gev td{color:#e8a33d}
+.kule-tab tr:hover td{background:rgba(162,196,226,.035)}
+.hk{display:inline-block;padding:2px 9px;border-radius:3px;font-size:.66rem;letter-spacing:1px;border:1px solid}
+.hk-tam{color:#6fcf97;border-color:rgba(111,207,151,.4)}
+.hk-gev{color:#e8a33d;border-color:rgba(232,163,61,.5);background:rgba(232,163,61,.08)}
+.hk-bag{color:#8fb8dd;border-color:rgba(143,184,221,.35)}
+.hk-tab{color:rgba(162,196,226,.6);border-color:rgba(162,196,226,.25)}
+.cub{display:inline-block;width:52px;height:11px;border:1px solid rgba(162,196,226,.35);vertical-align:middle;position:relative}
+.cub i{position:absolute;left:0;bottom:0;top:0;background:rgba(111,207,151,.75);display:block}
+.cub.g{border-color:rgba(232,163,61,.6)} .cub.g i{background:#e8a33d}
+.kutu{width:100%;min-height:150px;background:rgba(10,15,24,.75);border:1px solid rgba(162,196,226,.18);border-radius:4px;color:rgba(220,235,250,.9);font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:12px;line-height:1.6;resize:vertical}
+.kutu:focus{outline:none;border-color:rgba(162,196,226,.45)}
+.dug{background:rgba(162,196,226,.08);border:1px solid rgba(162,196,226,.28);color:rgba(220,235,250,.9);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1px;padding:9px 16px;border-radius:3px;cursor:pointer;margin:6px 8px 0 0}
+.dug:hover{background:rgba(162,196,226,.16)}
+.dug.vur{border-color:rgba(232,163,61,.5);color:#e8a33d}
+.sonuc{margin-top:18px;padding:16px;border:1px solid rgba(162,196,226,.16);border-radius:4px;background:rgba(10,15,24,.5);font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.85}
+.sonuc .k{color:rgba(162,196,226,.5)}
+.sonuc .v{color:rgba(225,245,230,.95)}
+.sonuc .g{color:#e8a33d}
+.kapi{font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:1.95}
+.kapi .ok{color:#6fcf97} .kapi .dus{color:#e8a33d} .kapi .ad{color:rgba(162,196,226,.65)}
+.not{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(162,196,226,.42);line-height:1.8;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="#kuleler" class="nav-link" data-i18n="nav_kuleler">TOWERS</a>
+    <a href="#dene" class="nav-link" data-i18n="nav_dene">TRY</a>
+    <a href="#kapilar" class="nav-link" data-i18n="nav_kapilar">GATES</a>
+    <a href="#makbuz" class="nav-link" data-i18n="nav_makbuz">RECEIPT</a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Türkçe">&#127760; TR</button>
+  </div>
+</nav>
+<main>
+<header class="giris">
+  <p class="etiket" data-i18n="etiket">// CONSTANT-TOWER AUDITOR &middot; EXACT ARITHMETIC</p>
+  <h1 data-i18n="baslik">What does that constant actually carry?</h1>
+  <p class="on" data-i18n="on">A machine-checked proof must name every constant it uses. Paste a closing step of the form <code>_ &le; 2^a &middot; M</code> together with the step that feeds it, and this page computes, in exact fractions with no floating point, the smallest constant that bound can carry &mdash; and whether the written one is tight, loose, or bound to its degree.</p>
+  <div class="kartlar">
+    <div><span data-i18n="k2_ad">Measured here</span><b id="k2">&#8230;</b><small data-i18n="k2_alt">live, in your browser</small></div>
+    <div><span data-i18n="k3_ad">Already tight</span><b id="k3">&#8230;</b><small data-i18n="k3_alt">cannot be lowered</small></div>
+    <div><span data-i18n="k4_ad">Loose</span><b id="k4">&#8230;</b><small data-i18n="k4_alt">the cited Regev lemma</small></div>
+  </div>
+  <div class="dugmeler">
+    <a class="dug" href="https://doi.org/10.5281/zenodo.25582095" rel="noopener" data-i18n="dug_doi">READ THE NOTE &#8594;</a>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<section id="kuleler">
+  <h2 data-i18n="s1_h">The eight towers, measured here</h2>
+  <p class="on" data-i18n="s1_p">These are the constant towers found in the <code>lattices</code> folder of <code>anthropics/formal-math</code> at commit <code>6bb031d</code>. Nothing below is typed in: your browser runs the engine on each expression and prints what it gets. The box is the constant written in the source; the fill is the constant the bound actually carries.</p>
+  <div style="overflow-x:auto">
+  <table class="kule-tab" id="tabKule">
+    <thead><tr>
+      <th data-i18n="th_dosya">FILE</th><th data-i18n="th_yaz">WRITTEN</th>
+      <th data-i18n="th_tasi">CARRIED</th><th data-i18n="th_dolu">FILL</th>
+      <th data-i18n="th_amin">a&#8203;_min</th><th data-i18n="th_hukum">VERDICT</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="not" data-i18n="s1_not"></p>
+</section>
+
+<div class="divider"></div>
+
+<section id="dene">
+  <h2 data-i18n="s2_h">Try it on your own bound</h2>
+  <p class="on" data-i18n="s2_p">Paste a Lean <code>calc</code> block whose last step closes with <code>_ &le; 2 ^ a * M</code>. The engine finds the closing step, takes the left side of the step before it, abstracts whatever appears identically on both sides, and measures the rest.</p>
+  <textarea class="kutu" id="girdi" spellcheck="false"></textarea>
+  <div>
+    <button class="dug vur" id="olc" data-i18n="dug_olc">MEASURE</button>
+    <button class="dug" id="ornek1" data-i18n="dug_o1">REG09 (loose)</button>
+    <button class="dug" id="ornek2" data-i18n="dug_o2">TOFFOLI (tight)</button>
+    <button class="dug" id="ornek3" data-i18n="dug_o3">BREAK IT</button>
+  </div>
+  <div class="sonuc" id="sonuc"></div>
+  <p class="not" data-i18n="s2_not">Scope, declared before every run: only <code>+</code>, <code>&middot;</code>, integer powers, integer literals and atoms are parsed. Subtraction, division and unresolved names are marked out of scope and given no verdict. An atom&rsquo;s floor is 1 unless you supply one from the source. The engine measures what a bound can carry; it does not check the proof.</p>
+</section>
+
+<div class="divider"></div>
+
+<section id="kapilar">
+  <h2 data-i18n="s3_h">The gates, run in your browser</h2>
+  <p class="on" data-i18n="s3_p">Every run begins with a self-test and a negative control. Six worked towers must reproduce their constants exactly, and four deliberately corrupted inputs must all be rejected. If any of them behaves otherwise, the engine stops. Both lists below are produced live, on this page, right now.</p>
+  <div class="kapi" id="kapiPoz"></div>
+  <div class="kapi" id="kapiNeg" style="margin-top:14px"></div>
+  <p class="not" id="kapiOzet"></p>
+</section>
+
+<div class="divider"></div>
+
+<section id="makbuz">
+  <h2 data-i18n="s4_h">Receipt</h2>
+  <p class="on" data-i18n="s4_p">Everything on this page is computed from the engine below, in your browser, with BigInt fractions. The same measurement is reproduced by an independent Python implementation printed in full in Appendix A of the note; the two agree on all nine towers, digit for digit.</p>
+  <div class="sonuc" id="makbuzKutu"></div>
+</section>
+
+</main>
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_lisans">NONCOMMERCIAL USE FREE &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; COMMERCIAL LICENCE ON REQUEST</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
+  <p class="surum" data-i18n="surum">Constant-tower auditor, version 1</p>
+</footer>
+<script src="metin_kule_v1.js"></script>
+<script src="veri_kule_v1.js"></script>
+<script src="motor_kule_v1.js"></script>
+<script src="lab_kule_v1.js"></script>
+</body>
+</html>
