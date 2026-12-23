@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stability certificate: will your control loop settle? | Mehmet Akif Oltulu</title>
+<meta name="description" content="Paste a plant and a PID controller, a transfer function with a gain, or a characteristic polynomial. With exact fractions, your browser proves whether every closed-loop pole lies in the left half-plane, finds the whole stable range of each gain and the largest coefficient drift, and gives a receipt anyone can re-check.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/kararlilik/">
+<meta property="og:title" content="Stability certificate: will your control loop settle?">
+<meta property="og:description" content="Exact, in your browser: is your PID loop stable, for which gains, and under how much drift? Two independent routes and a receipt anyone can check.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/kararlilik/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.mehmetakifoltulu.com/kararlilik/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stability certificate: will your control loop settle?">
+<meta name="twitter:description" content="Exact, in your browser: is your PID loop stable, for which gains, and under how much drift? Two independent routes and a receipt anyone can check.">
+<meta name="twitter:image" content="https://www.mehmetakifoltulu.com/kararlilik/og.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#07090d; --d2:#0b0e14; --d3:#0e121a;
+  --nc:#f0b35a; --nc2:#ffd08a; --altin:#d28e05; --mavi:#338ced; --turuncu:#e76624;
+  --tx:#c9d2dc; --dim:#6f7f90; --bas:#f1f4f8; --tx2:#97a6b6; --tx3:#7f8fa1;
+  --line:rgba(240,179,90,.12); --line2:rgba(240,179,90,.26);
+  --iyi:#0aac23; --kritik:#dc3c3d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(240,179,90,.25);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 78% 8%,rgba(240,150,40,.08),transparent 62%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(51,140,237,.04),transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(7,9,13,.66);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#f1f4f8;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover{color:#f1f4f8}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#f1f4f8;border-color:var(--line2)}
+section{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,104px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.2;letter-spacing:.01em;color:#f3f5f8;margin-bottom:14px}
+.section-sub{font-size:clamp(.9rem,2vw,1rem);color:var(--tx2);max-width:72ch;margin-bottom:clamp(26px,4vh,40px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:14px 24px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1)}
+.btn-primary{color:#0b0703;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:var(--nc2);border-color:var(--nc2)}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(240,179,90,.03)}
+.btn-secondary:hover{color:#fff;border-color:rgba(255,208,138,.6);background:rgba(240,179,90,.08)}
+.btn-kucuk{padding:11px 16px;letter-spacing:.2em}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#e6ebf1;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:560px){nav .nav-link{display:none}}
+
+/* giriş */
+.giris{position:relative;z-index:3;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(108px,15vh,148px) clamp(18px,5vw,40px) clamp(36px,6vh,64px)}
+@media (max-width:880px){.giris{grid-template-columns:1fr}}
+h1.baslik{font-weight:300;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.012em;color:#f6f7f9;margin:0 0 .5em}
+.on{font-size:1.04rem;max-width:37em;margin:0 0 1.5em;color:var(--tx)}
+.kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.8em;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kartlar div{padding:14px 14px 14px 0}
+.kartlar div+div{padding-left:14px;border-left:1px solid var(--line)}
+.kartlar span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--dim)}
+.kartlar b{display:block;font-weight:300;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2;color:var(--nc2);font-variant-numeric:tabular-nums;margin-top:4px}
+.kartlar small{display:block;color:var(--tx2);font-size:.82rem;line-height:1.4}
+@media (max-width:560px){.kartlar div{padding:10px 8px 10px 0}.kartlar div+div{padding-left:8px}.kartlar b{font-size:1.45rem}.kartlar small{font-size:.74rem}.kartlar span{font-size:.56rem;letter-spacing:.04em}}
+.sahne{margin:0}
+.sahne canvas{width:100%;max-width:470px;height:auto;display:block;margin:0 auto;background:var(--d2);border-radius:2px}
+.sahne figcaption{color:var(--tx3);font-size:.86rem;margin:14px auto 0;max-width:470px;line-height:1.55}
+
+/* ortak denetim parçaları */
+.kontrol{margin-bottom:16px}
+.grup-ad{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.secenek{display:flex;flex-wrap:wrap;gap:7px}
+.secenek button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding:.6em .85em;cursor:pointer;transition:border-color .25s,color .25s,background .25s;line-height:1.25}
+.secenek button:hover{color:#fff;border-color:rgba(255,208,138,.55)}
+.secenek button[aria-pressed="true"]{border-color:var(--nc);color:#fff;background:rgba(240,179,90,.12)}
+.kaydirici{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kaydirici input[type=range]{flex:1 1 220px;accent-color:var(--nc);height:28px}
+.kaydirici output{font-family:var(--mono);font-size:.86rem;color:var(--bas);min-width:6.5em}
+.ipucu{color:var(--tx3);font-size:.86rem;margin:8px 0 0;max-width:62ch;line-height:1.55}
+.hukum{border-left:3px solid var(--line2);padding:6px 0 6px 14px;margin:14px 0 12px}
+.hukum b{display:block;font-weight:400;font-size:1.12rem;color:var(--bas);line-height:1.35}
+.hukum.negatif{border-color:var(--altin)}.hukum.gercel{border-color:var(--mavi)}.hukum.disi{border-color:var(--kritik)}
+.hukum small{display:block;color:var(--tx3);font-size:.84rem;margin-top:2px}
+.sert{font-size:.92rem;color:var(--tx);max-width:64ch}
+.sert p{margin:0 0 8px}
+.sert .ince{color:var(--tx3);font-size:.84rem}
+.sert code,.mono{font-family:var(--mono);font-size:.8rem;color:var(--nc2);word-break:break-all}
+.yongalar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.yongalar span{border:1px solid var(--line2);padding:5px 10px;font-size:.84rem;color:var(--tx2)}
+.yongalar span b{font-weight:400;color:var(--bas);font-variant-numeric:tabular-nums;margin-right:5px}
+.yongalar span.sifirsay{opacity:.55}
+.serit-blok{margin:6px 0 12px}
+.serit-ad{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:4px}
+.pivotlar{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+.pivotlar i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;font-style:normal;font-family:var(--mono);font-size:.7rem;border-radius:2px;color:#0b0703}
+.pivotlar i.art{background:var(--altin)}.pivotlar i.eks{background:var(--kritik);color:#fff}.pivotlar i.sif{background:#2a313b;color:var(--tx2)}
+.pivotlar.kucuk i{width:12px;height:16px;font-size:.55rem}
+.lejant{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.78rem;color:var(--tx3);align-items:center}
+.lejant i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.lejant i.cizgi{height:3px;width:16px;vertical-align:3px}
+details.ayrinti{margin-top:10px}
+details.ayrinti summary{cursor:pointer;color:var(--tx2);font-size:.86rem;width:max-content}
+details.ayrinti .kutu{font-family:var(--mono);font-size:.72rem;color:var(--tx);border:1px solid var(--line);padding:10px 12px;margin-top:8px;max-height:260px;overflow:auto;word-break:break-all;line-height:1.55}
+details.ayrinti .kutu span{color:var(--dim)}
+
+/* dene */
+.dene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:900px){.dene{grid-template-columns:1fr}}
+.girdi{display:flex;gap:8px;flex-wrap:wrap}
+.girdi input{flex:1 1 260px;min-width:0;background:var(--d2);border:1px solid var(--line2);padding:12px 14px;font-family:var(--mono);font-size:.86rem;color:var(--bas)}
+.girdi input:focus{outline:none;border-color:var(--nc)}
+.okunan{font-family:var(--mono);font-size:.76rem;color:var(--tx2);margin:6px 0 2px;word-break:break-word}
+.okunan span{color:var(--dim)}
+.hata{color:#ff8a8a;font-size:.88rem;margin-top:8px}
+.aciklama{color:var(--tx2);font-size:.88rem;margin:10px 0 0;max-width:56ch}
+
+/* makbuz */
+.makbuz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:860px){.makbuz{grid-template-columns:1fr}}
+.secili-makbuz{font-family:var(--mono);font-size:.74rem;color:var(--tx);border:1px solid var(--line);padding:12px 14px;margin-bottom:16px;word-break:break-word;line-height:1.6}
+.denetim{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.denetim li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.9rem;color:var(--tx)}
+.denetim li svg{width:18px;height:18px;margin-top:3px}
+.denetim li small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--dim);word-break:break-all;line-height:1.45}
+.mk-baslik{font-weight:400;font-size:1.15rem;color:var(--bas);margin:0 0 4px;min-height:1.4em}
+.mk-baslik.iyi{color:#3fd25a}.mk-baslik.kotu{color:#ff6b6b}
+.mk-alt{color:var(--tx2);font-size:.9rem;margin:0 0 14px;min-height:1.4em;max-width:60ch}
+.dosya{position:relative;overflow:hidden}
+.dosya input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* anlam, destek */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc div{border-top:1px solid var(--line2);padding-top:14px}
+.uc h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.uc p{margin:0;color:var(--tx2);font-size:.95rem}
+.kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:78ch;font-size:.93rem}
+.kaynaklar{margin-top:22px;padding-left:1.2em;color:var(--tx3);font-size:.84rem;display:grid;gap:6px;max-width:92ch}
+.kaynaklar a,.not-doi a,.kapsam a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.not-doi{margin-top:20px;color:var(--tx2);font-size:.9rem;max-width:92ch}
+.destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(14,18,26,.5);padding:clamp(22px,3vw,34px)}
+@media (max-width:760px){.destek{grid-template-columns:1fr}}
+.destek p{color:var(--tx2);max-width:52ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* kararlılık sayfası */
+.sahne canvas{max-width:560px}
+.sahne figcaption{max-width:560px}
+.dene{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.alan{margin-bottom:12px}
+.alan input,.alan textarea{width:100%;min-width:0;background:var(--d2);border:1px solid var(--line2);padding:11px 13px;font-family:var(--mono);font-size:.84rem;color:var(--bas);resize:vertical}
+.alan textarea{min-height:66px;line-height:1.5}
+.alan input:focus,.alan textarea:focus{outline:none;border-color:var(--nc)}
+.kazanclar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dongu{color:var(--tx3);font-size:.84rem;margin:2px 0 14px;max-width:60ch;line-height:1.55}
+.durum{font-family:var(--mono);font-size:.72rem;color:var(--dim);margin-left:12px}
+.hukum.iyi{border-color:#3fd25a}.hukum.sinir{border-color:var(--altin)}.hukum.kotu{border-color:var(--kritik)}
+.hukum.iyi b{color:#c8f5d0}.hukum.kotu b{color:#ffc9c9}
+.yongalar span.kirmizi{border-color:rgba(220,60,61,.6);color:#ffb0b0}
+.yol{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.yol h3{font-weight:400;font-size:.95rem;color:var(--bas);margin:0 0 2px}
+.yol p{color:var(--tx3);font-size:.84rem;margin:0 0 6px;max-width:62ch;line-height:1.5}
+.pivotlar .fazla{font-family:var(--mono);font-size:.7rem;color:var(--dim);align-self:center;margin-left:4px}
+.yol-uyusur{font-size:.86rem;color:#9fe3ad;margin:8px 0 4px}
+.satirlar p{font-size:.9rem;color:var(--tx);margin:0 0 6px;max-width:64ch}
+.satirlar p.ince{color:var(--tx3);font-size:.82rem}
+.satirlar p.uyari{color:#ffb0b0}
+.kutup figure{margin:14px 0 0}
+.kutup canvas,.harita canvas{width:100%;height:auto;display:block;background:var(--d2);border-radius:2px}
+.kutup figcaption{color:var(--tx3);font-size:.8rem;margin-top:6px;line-height:1.45}
+.kutup .uyari{display:block;color:#ffb0b0;font-size:.86rem;margin-top:6px}
+.ek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:clamp(30px,5vh,46px);border-top:1px solid var(--line);padding-top:clamp(22px,4vh,34px)}
+@media (max-width:860px){.ek{grid-template-columns:1fr}}
+.ek h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .4em}
+.ek p.aciklama{margin-top:4px}
+.ar-sonuc{font-size:1rem;color:var(--bas);margin:10px 0 8px;line-height:1.7;word-break:break-word}
+.ar-sonuc b{font-weight:400;font-family:var(--mono);font-size:.9rem}
+.ar-sonuc small{font-family:var(--mono);font-size:.66rem;color:var(--dim);margin-left:6px}
+.ar-sonuc .kirmizi{color:#ffb0b0;font-family:inherit}
+.tl-max{font-size:.9rem;color:var(--tx);margin:8px 0 0;max-width:60ch}
+.ek-durum{font-family:var(--mono);font-size:.72rem;color:var(--dim);margin-top:10px}
+.harita-ust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:10px}
+.harita canvas{cursor:crosshair}
+.hr-nokta{margin-top:10px;font-size:.92rem;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hr-nokta .yesil{color:#9fe3ad}.hr-nokta .kirmizi{color:#ffb0b0}
+.neden-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.neden-iki{grid-template-columns:1fr}}
+.neden-iki p{color:var(--tx2);font-size:.98rem;line-height:1.8}
+.rh-baglanti{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="#dene" class="nav-link" data-i18n="nav_dene">CERTIFY</a>
+    <a href="#harita" class="nav-link" data-i18n="nav_harita">GAIN MAP</a>
+    <a href="#makbuz" class="nav-link" data-i18n="nav_makbuz">RECEIPT</a>
+    <a href="#neden" class="nav-link" data-i18n="nav_neden">WHY EXACT</a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Türkçe">&#127760; TR</button>
+  </div>
+</nav>
+<main>
+<header class="giris">
+  <div>
+    <span class="section-tag" data-i18n="etiket">// STABILITY CERTIFICATE · EXACT ARITHMETIC</span>
+    <h1 class="baslik" data-i18n="baslik">Will your control loop settle? A proof, not a plot.</h1>
+    <p class="on" data-i18n="on">Paste a plant and a PID controller.</p>
+    <div class="kartlar">
+      <div><span data-i18n="k1_ad">Known-root tests</span><b id="k1">2,500</b><small data-i18n="k1_alt">every count right</small></div>
+      <div><span data-i18n="k2_ad">Gains sampled at the boundaries</span><b id="k2">29,362</b><small data-i18n="k2_alt">0 errors</small></div>
+      <div><span data-i18n="k3_ad">32 poles stored in 64 bits</span><b data-i18n="k3">16 cross</b><small data-i18n="k3_alt">the exact test sees it</small></div>
+    </div>
+    <div class="dugmeler"><a class="btn btn-primary" href="#dene" data-i18n="cta">Certify a loop</a><a class="btn btn-secondary" href="#makbuz" data-i18n="cta2">Check a receipt</a></div>
+  </div>
+  <figure class="sahne">
+    <canvas id="c-giris" width="1120" height="700" role="img" aria-label="Poles of a 16-mode structure: exact and stored in 64 bits"></canvas>
+    <figcaption data-i18n="giris_alt">…</figcaption>
+  </figure>
+</header>
+<div class="divider"></div>
+
+<section id="dene" aria-labelledby="dn-baslik">
+  <span class="section-tag" data-i18n="dn_tag">// CERTIFY</span>
+  <h2 class="section-title" id="dn-baslik" data-i18n="dn_baslik">Your loop, certified</h2>
+  <p class="section-sub" data-i18n="dn_p">…</p>
+  <div class="dene">
+    <div>
+      <div class="kontrol"><div class="secenek" id="dn-kip" role="group">
+        <button type="button" data-kip="pid" data-i18n="kip_pid" aria-pressed="true">PID loop</button>
+        <button type="button" data-kip="kazanc" data-i18n="kip_kazanc" aria-pressed="false">Gain K</button>
+        <button type="button" data-kip="polinom" data-i18n="kip_polinom" aria-pressed="false">Polynomial</button>
+      </div></div>
+      <form id="dn-form" autocomplete="off">
+        <div id="alan-sistem">
+          <div class="alan"><label class="grup-ad" for="g-N" data-i18n="et_N">Plant numerator N(s)</label><input id="g-N" type="text" spellcheck="false"></div>
+          <div class="alan"><label class="grup-ad" for="g-D" data-i18n="et_D">Plant denominator D(s)</label><textarea id="g-D" rows="2" spellcheck="false"></textarea></div>
+        </div>
+        <div class="alan" id="alan-K" hidden><label class="grup-ad" for="g-K" data-i18n="et_K">Gain K</label><input id="g-K" type="text" spellcheck="false"></div>
+        <div class="kazanclar alan" id="alan-pid">
+          <div><label class="grup-ad" for="g-Kp">Kp</label><input id="g-Kp" type="text" spellcheck="false" inputmode="decimal"></div>
+          <div><label class="grup-ad" for="g-Ki">Ki</label><input id="g-Ki" type="text" spellcheck="false" inputmode="decimal"></div>
+          <div><label class="grup-ad" for="g-Kd">Kd</label><input id="g-Kd" type="text" spellcheck="false" inputmode="decimal"></div>
+        </div>
+        <div class="alan" id="alan-p" hidden><label class="grup-ad" for="g-p" data-i18n="et_p">Characteristic polynomial p(s)</label><textarea id="g-p" rows="3" spellcheck="false"></textarea></div>
+        <p class="dongu" id="dn-dongu"></p>
+        <div class="dugmeler" style="align-items:center"><button class="btn btn-primary btn-kucuk" type="submit" id="dn-dugme" data-i18n="dugme">Certify</button><span class="durum" id="dn-durum" aria-live="polite"></span></div>
+      </form>
+      <div class="kontrol" style="margin-top:18px"><span class="grup-ad" data-i18n="ornekler">Examples</span><div class="secenek" id="dn-ornekler"></div></div>
+      <p class="aciklama" id="dn-aciklama"></p>
+      <p class="hata" id="dn-hata" hidden></p>
+    </div>
+    <div aria-live="polite">
+      <p class="okunan" id="dn-okunan"></p>
+      <div class="hukum" id="dn-hukum"><b>…</b></div>
+      <div class="yongalar" id="dn-yongalar"></div>
+      <div class="yol"><h3 data-i18n="yolA_b">Route 1 · Routh–Hurwitz</h3><p id="yolA-p"></p><div class="pivotlar" id="yolA-isaret"></div></div>
+      <div class="yol"><h3 data-i18n="yolB_b">Route 2 · Stieltjes–Hankel</h3><p data-i18n="yolB_p">…</p>
+        <div class="serit-ad" data-i18n="pv_H">minors of H</div><div class="pivotlar" id="yolB-H"></div>
+        <div class="serit-ad" data-i18n="pv_H1">minors of H₁</div><div class="pivotlar" id="yolB-H1"></div></div>
+      <p class="yol-uyusur" id="yol-uyusur"></p>
+      <div class="satirlar" id="dn-satirlar"></div>
+      <div class="kutup"><figure><canvas id="c-kutup" width="700" height="500" role="img" aria-label="Pole plane"></canvas><figcaption><span data-i18n="dz_alt">…</span><span class="lejant" id="dz-lejant"></span></figcaption></figure></div>
+      <div class="dugmeler" style="margin-top:16px"><button class="btn btn-secondary btn-kucuk" type="button" id="dn-indir" data-i18n="mk_indir" disabled>Download receipt</button><a class="btn btn-secondary btn-kucuk" href="#makbuz" id="dn-denetle" data-i18n="mk_denetle">Check this receipt</a></div>
+    </div>
+  </div>
+  <div class="ek">
+    <div id="ar-kutu">
+      <h3 id="ar-baslik">Stable range</h3>
+      <div class="secenek" id="ar-parametre"></div>
+      <div class="ar-sonuc" id="ar-sonuc" aria-live="polite"></div>
+      <p class="ipucu" data-i18n="ar_not">…</p>
+    </div>
+    <div>
+      <h3 data-i18n="tl_b">If the coefficients drift</h3>
+      <p class="ipucu" data-i18n="tl_p" style="margin:0 0 12px">…</p>
+      <div class="kontrol"><label class="grup-ad" for="tl-t" data-i18n="tl_t">Drift ±t</label>
+        <div class="kaydirici"><input type="range" id="tl-t" min="0" max="1000" step="1" value="100"><output id="tl-t-y">±10.0 %</output></div></div>
+      <div class="hukum" id="tl-hukum" aria-live="polite"></div>
+      <div class="yongalar" id="tl-koseler"></div>
+      <p class="tl-max" id="tl-max"></p>
+    </div>
+  </div>
+  <p class="ek-durum" id="ek-durum" hidden></p>
+</section>
+<div class="divider"></div>
+
+<section id="harita" aria-labelledby="hr-baslik">
+  <span class="section-tag" data-i18n="hr_tag">// GAIN MAP</span>
+  <h2 class="section-title" id="hr-baslik" data-i18n="hr_baslik">Where the PID gains are safe</h2>
+  <p class="section-sub" data-i18n="hr_p">…</p>
+  <p class="aciklama" id="hr-yalniz" data-i18n="hr_yalniz_pid" hidden>…</p>
+  <div id="hr-kutu" class="harita">
+    <div class="harita-ust"><span class="lejant"><span><i style="background:rgba(240,179,90,.55)"></i><span data-i18n="hr_lej_kararli">stable Kp on this row</span></span><span><i style="background:transparent;border:2px solid #fff;border-radius:50%"></i><span data-i18n="hr_lej_sen">your gains</span></span><span><i class="cizgi" style="background:var(--mavi)"></i><span data-i18n="hr_lej_tik">clicked point</span></span></span><span class="durum" id="hr-durum"></span><button class="btn btn-secondary btn-kucuk" type="button" id="hr-yenile">↻</button></div>
+    <canvas id="c-harita" width="1100" height="680" role="img" aria-label="Stable region of Kp and Ki"></canvas>
+    <div class="hr-nokta" id="hr-nokta" aria-live="polite"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="makbuz" aria-labelledby="mk-baslik">
+  <span class="section-tag" data-i18n="mk_tag">// THE RECEIPT</span>
+  <h2 class="section-title" id="mk-baslik" data-i18n="mk_baslik">Check it in your browser</h2>
+  <p class="section-sub" data-i18n="mk_p">…</p>
+  <div class="makbuz">
+    <div>
+      <div class="secili-makbuz" id="mk-secili">…</div>
+      <div class="dugmeler"><button class="btn btn-primary btn-kucuk" id="mk-dugme" type="button" data-i18n="mk_dugme" disabled>Check receipt</button><button class="btn btn-secondary btn-kucuk" id="mk-boz" type="button" data-i18n="mk_boz" disabled>Change 1 digit</button><button class="btn btn-secondary btn-kucuk" id="mk-boz2" type="button" data-i18n="mk_boz2" disabled>Change 1 digit, re-seal</button>
+        <label class="btn btn-secondary btn-kucuk dosya"><span data-i18n="mk_yukle">Load a receipt file</span><input type="file" id="mk-dosya" accept=".json,application/json"></label></div>
+    </div>
+    <div aria-live="polite">
+      <p class="mk-baslik" id="mk-sonuc"></p>
+      <p class="mk-alt" id="mk-sonuc-alt"></p>
+      <ul class="denetim" id="mk-liste"></ul>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="neden" aria-labelledby="nd-baslik">
+  <span class="section-tag" data-i18n="nd_tag">// WHY EXACT</span>
+  <h2 class="section-title" id="nd-baslik" data-i18n="nd_baslik">Rounding can flip the answer</h2>
+  <div class="neden-iki"><p data-i18n="nd_p1">…</p><p data-i18n="nd_p2">…</p></div>
+</section>
+<div class="divider"></div>
+
+<section id="riemann" aria-labelledby="rh-baslik">
+  <span class="section-tag" data-i18n="rh_tag">// THE SAME TEST</span>
+  <h2 class="section-title" id="rh-baslik" data-i18n="rh_baslik">The test that looks at the Riemann zeros</h2>
+  <p class="section-sub" data-i18n="rh_p">…</p>
+  <div class="rh-baglanti"><a class="btn btn-secondary btn-kucuk" href="/kok/" data-i18n="rh_kok">Root certificate</a><a class="btn btn-secondary btn-kucuk" href="https://doi.org/10.5281/zenodo.25556770" rel="noopener" data-i18n="rh_not">The paper (doi:10.5281/zenodo.25556770)</a></div>
+</section>
+<div class="divider"></div>
+
+<section id="anlam" aria-labelledby="anlam-baslik">
+  <span class="section-tag" data-i18n="an_tag">// WHAT IT MEANS</span>
+  <h2 class="section-title" id="anlam-baslik" data-i18n="an_baslik">Stability without finding a single root</h2>
+  <div class="uc">
+    <div><h3 data-i18n="u1_b">What it decides</h3><p data-i18n="u1_p">…</p></div>
+    <div><h3 data-i18n="u2_b">Why anyone can check it</h3><p data-i18n="u2_p">…</p></div>
+    <div><h3 data-i18n="u3_b">Where it helps</h3><p data-i18n="u3_p">…</p></div>
+  </div>
+  <p class="kapsam" data-i18n="kapsam">…</p>
+  <ol class="kaynaklar">
+    <li>E. J. Routh, <i>A Treatise on the Stability of a Given State of Motion</i>, Macmillan, London, 1877.</li>
+    <li>A. Hurwitz, “Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt”, <i>Math. Ann.</i> 46 (1895), 273–284.</li>
+    <li>F. R. Gantmacher, <i>The Theory of Matrices</i>, Vol. II, Chapter XV, Chelsea, New York, 1959.</li>
+    <li>V. L. Kharitonov, “Asymptotic stability of an equilibrium position of a family of systems of linear differential equations”, <i>Differentsial’nye Uravneniya</i> 14 (1978), 2086–2088.</li>
+    <li>J. C. Doyle, B. A. Francis, A. R. Tannenbaum, <i>Feedback Control Theory</i>, Macmillan, 1990, Section 3.2 (internal stability). <a href="https://www.control.utoronto.ca/people/profs/francis/dft.pdf" rel="noopener">PDF</a></li>
+    <li>University of Michigan, <i>Control Tutorials for MATLAB and Simulink</i>: Motor Speed, Cruise Control, Aircraft Pitch, Suspension, Inverted Pendulum (models and gains). <a href="https://ctms.engin.umich.edu/CTMS/index.php?aux=Home" rel="noopener">ctms.engin.umich.edu</a></li>
+    <li>J. H. Wilkinson, “The evaluation of the zeros of ill-conditioned polynomials. Part I”, <i>Numer. Math.</i> 1 (1959), 150–166. <a href="https://doi.org/10.1007/BF01386381" rel="noopener">doi:10.1007/BF01386381</a></li>
+    <li>M. A. Oltulu, “From Distinction to Information · Critical Line to Spectrum”, version 1.1, 2026. <a href="https://doi.org/10.5281/zenodo.25556770" rel="noopener">doi:10.5281/zenodo.25556770</a></li>
+  </ol>
+</section>
+<div class="divider"></div>
+
+<section id="destek" aria-labelledby="destek-baslik">
+  <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
+  <div class="destek"><div><h2 class="section-title" id="destek-baslik" data-i18n="destek_baslik">This page is free</h2><p data-i18n="destek_p">…</p></div>
+    <div class="dugmeler"><a class="btn btn-primary" id="destek-eposta" href="#" rel="nofollow" data-i18n="destek_dugme">Write to support</a><a class="btn btn-secondary" href="https://github.com/sponsors/akifoltu-ui" rel="noopener">GitHub Sponsors</a></div></div>
+</section>
+</main>
+
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
+  <p class="surum" data-i18n="surum">Stability certificate, version 1</p>
+</footer>
+<script src="metin_kararlilik_v1.js"></script>
+<script src="lab_kararlilik_v1.js"></script>
+</body>
+</html>
