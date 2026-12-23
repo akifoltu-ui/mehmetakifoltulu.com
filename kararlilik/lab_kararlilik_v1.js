@@ -244,7 +244,7 @@
         if (x.sol === null && x.sag === null) return `<b>${esc(t("ar_tum", { p: a.parametre }))}</b>`;
         const sb = x.sol === null ? "(" : (x.sol.kapali ? "[" : "("), kb = x.sag === null ? ")" : (x.sag.kapali ? "]" : ")");
         const not = [x.sol, x.sag].filter((u) => u && !u.kesin).length ? ` <small>${esc(t("ar_yakin"))}</small>` : (x.sol || x.sag ? ` <small>${esc(t("ar_kesin"))}</small>` : "");
-        return `<b>${esc(a.parametre)} ∈ ${sb}${esc(ucYaz(x.sol, true))}, ${esc(ucYaz(x.sag, false))}${kb}</b>${not}`;
+        return `<b>${esc(a.parametre)} ∈ ${sb}${esc(ucYaz(x.sol, true))}${dil === "tr" ? "; " : ", "}${esc(ucYaz(x.sag, false))}${kb}</b>${not}`; // TR'de ondalık virgül olduğundan uçlar noktalı virgülle ayrılır
       }).join("<br>");
     } else $("#ar-sonuc").innerHTML = "";
     // tolerans
