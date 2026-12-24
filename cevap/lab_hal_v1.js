@@ -13,7 +13,7 @@
   let sayac = 0, isci = null; const bekleyen = new Map();
   const betikYukle = (ad) => new Promise((coz, red) => { const b = document.createElement("script"); b.src = ad; b.onload = coz; b.onerror = () => red(new Error(ad)); document.head.appendChild(b); });
   let yerelSoz = null;
-  const sayfaIci = () => (yerelSoz = yerelSoz || (window.HAL && window.HAL_DENETCI ? Promise.resolve() : (window.HAL_HEDEF ? Promise.resolve() : betikYukle("veri_hal_v1.js")).then(() => betikYukle("motor_hal_v1_6.js")).then(() => betikYukle("denetci_hal_v1_1.js"))));
+  const sayfaIci = () => (yerelSoz = yerelSoz || (window.HAL && window.HAL_DENETCI ? Promise.resolve() : (window.HAL_HEDEF ? Promise.resolve() : betikYukle("veri_hal_v1.js")).then(() => betikYukle("motor_hal_v1_6_1.js")).then(() => betikYukle("denetci_hal_v1_2.js"))));
   const isciHazir = new Promise((coz) => {
     if (window.HAL_TEK_DOSYA) { coz(false); return; }
     try {
