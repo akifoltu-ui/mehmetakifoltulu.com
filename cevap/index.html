@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Answer auditor: which parts of an AI answer rest on your source? | Mehmet Akif Oltulu</title>
+<meta name="description" content="Paste an AI answer and its source. With exact arithmetic, your browser checks every quote, every number, every reference identifier and traces of random-number generators. Green only when the source holds it, with a receipt anyone can recompute.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/cevap/">
+<meta property="og:title" content="Answer auditor: which parts of an AI answer rest on your source?">
+<meta property="og:description" content="Quotes, numbers, reference identifiers and generator traces, checked exactly in your browser. Green only with proof, every result with a receipt anyone can recompute.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/cevap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Answer auditor: which parts of an AI answer rest on your source?">
+<meta name="twitter:description" content="Quotes, numbers, reference identifiers and generator traces, checked exactly in your browser. Green only with proof.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#07090d; --d2:#0b0e14; --d3:#0e121a;
+  --nc:#f0b35a; --nc2:#ffd08a; --altin:#d28e05; --mavi:#338ced; --turuncu:#e76624;
+  --tx:#c9d2dc; --dim:#6f7f90; --bas:#f1f4f8; --tx2:#97a6b6; --tx3:#7f8fa1;
+  --line:rgba(240,179,90,.12); --line2:rgba(240,179,90,.26);
+  --iyi:#0aac23; --kritik:#dc3c3d;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(240,179,90,.25);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 78% 8%,rgba(240,150,40,.08),transparent 62%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(51,140,237,.04),transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(7,9,13,.66);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#f1f4f8;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover{color:#f1f4f8}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#f1f4f8;border-color:var(--line2)}
+section{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,104px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.2;letter-spacing:.01em;color:#f3f5f8;margin-bottom:14px}
+.section-sub{font-size:clamp(.9rem,2vw,1rem);color:var(--tx2);max-width:72ch;margin-bottom:clamp(26px,4vh,40px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:14px 24px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1)}
+.btn-primary{color:#0b0703;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:var(--nc2);border-color:var(--nc2)}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(240,179,90,.03)}
+.btn-secondary:hover{color:#fff;border-color:rgba(255,208,138,.6);background:rgba(240,179,90,.08)}
+.btn-kucuk{padding:11px 16px;letter-spacing:.2em}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px) 20px clamp(40px,6vh,60px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#e6ebf1;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:560px){nav .nav-link{display:none}}
+
+/* giriş */
+.giris{position:relative;z-index:3;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(108px,15vh,148px) clamp(18px,5vw,40px) clamp(36px,6vh,64px)}
+@media (max-width:880px){.giris{grid-template-columns:1fr}}
+h1.baslik{font-weight:300;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;letter-spacing:-.012em;color:#f6f7f9;margin:0 0 .5em}
+.on{font-size:1.04rem;max-width:37em;margin:0 0 1.5em;color:var(--tx)}
+.kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.8em;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kartlar div{padding:14px 14px 14px 0}
+.kartlar div+div{padding-left:14px;border-left:1px solid var(--line)}
+.kartlar span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--dim)}
+.kartlar b{display:block;white-space:nowrap;font-weight:300;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2;color:var(--nc2);font-variant-numeric:tabular-nums;margin-top:4px}
+.kartlar small{display:block;color:var(--tx2);font-size:.82rem;line-height:1.4}
+@media (max-width:560px){.kartlar div{padding:10px 8px 10px 0}.kartlar div+div{padding-left:8px}.kartlar b{font-size:1.2rem}.kartlar small{font-size:.74rem}.kartlar span{font-size:.56rem;letter-spacing:.04em}}
+.sahne{margin:0;border:1px solid var(--line);background:rgba(11,14,20,.7);padding:clamp(16px,2.4vw,24px)}
+.sahne .grup-ad{margin-bottom:10px}
+.sahne figcaption{color:var(--tx3);font-size:.86rem;margin:14px 0 0;line-height:1.55}
+
+/* ortak */
+.kontrol{margin-bottom:16px}
+.grup-ad{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.secenek{display:flex;flex-wrap:wrap;gap:7px}
+.secenek button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding:.6em .85em;cursor:pointer;transition:border-color .25s,color .25s,background .25s;line-height:1.25}
+.secenek button:hover{color:#fff;border-color:rgba(255,208,138,.55)}
+.secenek button[aria-pressed="true"]{border-color:var(--nc);color:#fff;background:rgba(240,179,90,.12)}
+.ipucu{color:var(--tx3);font-size:.86rem;margin:8px 0 0;max-width:62ch;line-height:1.55}
+.hukum{border-left:3px solid var(--line2);padding:6px 0 6px 14px;margin:0 0 12px}
+.hukum b{display:block;font-weight:400;font-size:1.08rem;color:var(--bas);line-height:1.4}
+.hukum small{display:block;color:var(--tx3);font-size:.84rem;margin-top:2px}
+.hukum.iyi{border-color:var(--iyi)}.hukum.uyari{border-color:var(--altin)}.hukum.kotu{border-color:var(--kritik)}
+.yongalar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.yongalar span{border:1px solid var(--line2);padding:5px 10px;font-size:.84rem;color:var(--tx2);display:inline-flex;align-items:center;gap:6px}
+.yongalar span b{font-weight:400;color:var(--bas);font-variant-numeric:tabular-nums}
+.yongalar span.sifirsay{opacity:.5}
+.lejant{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.78rem;color:var(--tx3);align-items:center}
+.lejant i,.yongalar i{display:inline-block;width:12px;height:12px;border-radius:2px;flex:0 0 auto}
+.lejant i{margin-right:6px;vertical-align:-1px}
+details.ayrinti{margin-top:10px}
+details.ayrinti summary{cursor:pointer;color:var(--tx2);font-size:.86rem;width:max-content;max-width:100%}
+details.ayrinti .kutu{font-family:var(--mono);font-size:.72rem;color:var(--tx);border:1px solid var(--line);padding:10px 12px;margin-top:8px;max-height:300px;overflow:auto;word-break:break-all;line-height:1.55;white-space:pre-wrap}
+.hata{color:#ff8a8a;font-size:.88rem;margin-top:8px}
+.mono{font-family:var(--mono);font-size:.8rem;color:var(--nc2);word-break:break-all}
+
+/* renkler: yeşil yalnız kanıtla */
+.r-y{--r:var(--iyi)}.r-s{--r:var(--altin)}.r-t{--r:var(--turuncu)}.r-k{--r:var(--kritik)}.r-m{--r:var(--mavi)}.r-g{--r:#4a5563}
+i.r-y,i.r-s,i.r-t,i.r-k,i.r-m,i.r-g{background:var(--r)}
+
+/* dene */
+.dene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:900px){.dene{grid-template-columns:1fr}}
+textarea.alan{display:block;width:100%;min-height:9.5em;resize:vertical;background:var(--d2);border:1px solid var(--line2);padding:12px 14px;font-family:var(--mono);font-size:.8rem;line-height:1.6;color:var(--bas);margin-bottom:14px}
+textarea.alan:focus{outline:none;border-color:var(--nc)}
+.isaretli{font-size:.95rem;line-height:1.85;color:var(--tx);border:1px solid var(--line);background:rgba(11,14,20,.6);padding:12px 14px;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+.isaretli span[data-oge]{cursor:pointer}
+.isaretli .r-y,.isaretli .r-s,.isaretli .r-t,.isaretli .r-k,.isaretli .r-m{background:color-mix(in srgb,var(--r) 20%,transparent);border-bottom:2px solid var(--r);border-radius:2px;color:#fff}
+.isaretli .r-g{border-bottom:1px dashed #66717f}
+.grup-baslik{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px}
+.oge{border-left:3px solid var(--r);background:rgba(11,14,20,.55);padding:8px 12px;margin-bottom:8px;font-size:.88rem;scroll-margin-top:90px}
+.oge.vurgu{outline:1px solid var(--r)}
+.oge .ust{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.oge .ust b{font-weight:400;color:var(--bas);word-break:break-word}
+.oge .ust em{font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--r)}
+.oge p{margin:3px 0 0;color:var(--tx2);font-size:.85rem;line-height:1.55}
+.oge .baglam{font-family:var(--mono);font-size:.72rem;color:var(--tx3);margin-top:4px;word-break:break-word}
+.oge .baglam mark{background:color-mix(in srgb,var(--r) 28%,transparent);color:#fff;padding:0 2px}
+.oge .sorgu{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oge .sorgu button{background:transparent;border:1px solid var(--line2);color:var(--tx2);font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;padding:.45em .8em;cursor:pointer}
+.oge .sorgu button:hover{color:#fff;border-color:rgba(255,208,138,.55)}
+.oge .sorgu span{font-size:.8rem;color:var(--tx2)}
+.oge .sorgu span b{font-weight:400}
+.oge .sorgu .s-y{color:#4fd66a}.oge .sorgu .s-k{color:#ff7b7b}.oge .sorgu .s-s{color:var(--nc2)}.oge .sorgu .s-g{color:var(--tx3)}
+
+/* denklem */
+.dk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:900px){.dk{grid-template-columns:1fr}}
+table.pt{border-collapse:collapse;font-size:.86rem;color:var(--tx);font-variant-numeric:tabular-nums;width:100%}
+table.pt th,table.pt td{padding:7px 12px 7px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.pt th{font-weight:400;color:var(--tx3);font-size:.8rem}
+table.pt td small{display:block;color:var(--tx3);font-size:.78rem;line-height:1.45}
+table.pt td.say{white-space:nowrap;color:var(--nc2)}
+@media (max-width:560px){table.pt td.say .yz{display:block}}
+.etk{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--r);color:var(--r);padding:1px 6px;white-space:nowrap}
+
+/* makbuz */
+.makbuz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,48px);align-items:start}
+@media (max-width:860px){.makbuz{grid-template-columns:1fr}}
+.secili-makbuz{font-family:var(--mono);font-size:.74rem;color:var(--tx);border:1px solid var(--line);padding:12px 14px;margin-bottom:16px;word-break:break-word;line-height:1.6}
+.denetim{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.denetim li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-size:.9rem;color:var(--tx)}
+.denetim li svg{width:18px;height:18px;margin-top:3px}
+.denetim li small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--dim);word-break:break-all;line-height:1.45}
+.mk-baslik{font-weight:400;font-size:1.15rem;color:var(--bas);margin:0 0 4px;min-height:1.4em}
+.mk-baslik.iyi{color:#3fd25a}.mk-baslik.kotu{color:#ff6b6b}
+.mk-alt{color:var(--tx2);font-size:.9rem;margin:0 0 14px;min-height:1.4em;max-width:60ch}
+.dosya{position:relative;overflow:hidden}
+.dosya input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* anlam, destek */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+.uc div{border-top:1px solid var(--line2);padding-top:14px}
+.uc h3{font-weight:400;font-size:1.08rem;color:var(--bas);margin:0 0 .35em}
+.uc p{margin:0;color:var(--tx2);font-size:.95rem}
+.kapsam{margin-top:clamp(28px,4vh,40px);color:var(--tx2);max-width:78ch;font-size:.93rem}
+.kaynaklar{margin-top:22px;padding-left:1.2em;color:var(--tx3);font-size:.84rem;display:grid;gap:6px;max-width:92ch}
+.kaynaklar a,.kapsam a{color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.destek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1px solid var(--line);background:rgba(14,18,26,.5);padding:clamp(22px,3vw,34px)}
+@media (max-width:760px){.destek{grid-template-columns:1fr}}
+.destek p{color:var(--tx2);max-width:52ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="#dene" class="nav-link" data-i18n="nav_dene">TRY</a>
+    <a href="#denklem" class="nav-link" data-i18n="nav_denklem">EQUATIONS</a>
+    <a href="#makbuz" class="nav-link" data-i18n="nav_makbuz">RECEIPT</a>
+    <a href="#sinav" class="nav-link" data-i18n="nav_sinav">TESTS</a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Türkçe">&#127760; TR</button>
+  </div>
+</nav>
+<main>
+<header class="giris">
+  <div>
+    <span class="section-tag" data-i18n="etiket">// ANSWER AUDITOR · EXACT ARITHMETIC</span>
+    <h1 class="baslik" data-i18n="baslik">Which parts of an AI answer rest on your source?</h1>
+    <p class="on" data-i18n="on">…</p>
+    <div class="kartlar">
+      <div><span data-i18n="k1_ad">Twin engine</span><b id="k1">…</b><small data-i18n="k1_alt">identical receipts</small></div>
+      <div><span data-i18n="k2_ad">Altered receipts</span><b id="k2">…</b><small data-i18n="k2_alt">caught by the checker</small></div>
+      <div><span data-i18n="k3_ad">Negative controls</span><b id="k3">…</b><small data-i18n="k3_alt">right passes, wrong fails</small></div>
+    </div>
+    <div class="dugmeler"><a class="btn btn-primary" href="#dene" data-i18n="cta">Audit an answer</a><a class="btn btn-secondary" href="#makbuz" data-i18n="cta2">Check a receipt</a></div>
+  </div>
+  <figure class="sahne">
+    <span class="grup-ad" data-i18n="sahne_ad">A two-sentence answer, audited when this page opened</span>
+    <div class="isaretli" id="giris-isaret" aria-live="polite">…</div>
+    <div class="lejant" id="giris-lejant"></div>
+    <figcaption data-i18n="giris_alt">…</figcaption>
+  </figure>
+</header>
+<div class="divider"></div>
+
+<section id="dene" aria-labelledby="dn-baslik">
+  <span class="section-tag" data-i18n="dn_tag">// TRY IT</span>
+  <h2 class="section-title" id="dn-baslik" data-i18n="dn_baslik">Paste an answer and its source</h2>
+  <p class="section-sub" data-i18n="dn_p">…</p>
+  <div class="dene">
+    <div>
+      <div class="kontrol"><span class="grup-ad" data-i18n="dn_ornekler">Examples</span><div class="secenek" id="dn-ornekler"></div></div>
+      <label class="grup-ad" for="dn-cevap" data-i18n="dn_cevap">AI answer</label>
+      <textarea class="alan" id="dn-cevap" spellcheck="false" rows="8"></textarea>
+      <label class="grup-ad" for="dn-kaynak" data-i18n="dn_kaynak">Source text</label>
+      <textarea class="alan" id="dn-kaynak" spellcheck="false" rows="8"></textarea>
+      <div class="kontrol"><span class="grup-ad" data-i18n="dn_bicim">Number format</span><div class="secenek" id="dn-bicim"><button type="button" data-b="en">1,234.5</button><button type="button" data-b="tr">1.234,5</button></div></div>
+      <div class="dugmeler"><button class="btn btn-primary btn-kucuk" type="button" id="dn-dugme" data-i18n="dn_dugme">Audit</button></div>
+      <p class="ipucu" data-i18n="dn_ipucu">…</p>
+    </div>
+    <div aria-live="polite">
+      <div class="hukum" id="dn-hukum"><b>…</b><small></small></div>
+      <div class="yongalar" id="dn-yongalar"></div>
+      <div class="isaretli" id="dn-isaret"></div>
+      <div class="lejant" id="dn-lejant"></div>
+      <div id="dn-liste"></div>
+      <div class="dugmeler" style="margin-top:16px"><button class="btn btn-secondary btn-kucuk" type="button" id="dn-indir" data-i18n="dn_indir">Download receipt</button><a class="btn btn-secondary btn-kucuk" href="#makbuz" id="dn-denetle" data-i18n="dn_denetle">Check this receipt</a></div>
+      <p class="hata" id="dn-hata" hidden></p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="denklem" aria-labelledby="dk-baslik">
+  <span class="section-tag" data-i18n="dk_tag">// WHEN A NUMBER IS COMPUTED</span>
+  <h2 class="section-title" id="dk-baslik" data-i18n="dk_baslik">Does the data fix this number?</h2>
+  <p class="section-sub" data-i18n="dk_p">…</p>
+  <div class="dk">
+    <div>
+      <div class="kontrol"><span class="grup-ad" data-i18n="dn_ornekler">Examples</span><div class="secenek" id="dk-ornekler"></div></div>
+      <label class="grup-ad" for="dk-girdi" data-i18n="dk_girdi">Data and claims, one per line</label>
+      <textarea class="alan" id="dk-girdi" spellcheck="false" rows="7"></textarea>
+      <div class="dugmeler"><button class="btn btn-primary btn-kucuk" type="button" id="dk-dugme" data-i18n="dk_dugme">Decide</button><button class="btn btn-secondary btn-kucuk" type="button" id="dk-indir" data-i18n="dn_indir">Download receipt</button></div>
+      <p class="ipucu" data-i18n="dk_ipucu">…</p>
+    </div>
+    <div aria-live="polite">
+      <div class="hukum" id="dk-hukum"><b>…</b><small></small></div>
+      <table class="pt" id="dk-tablo"><thead><tr><th data-i18n="dk_iddia">Claim</th><th data-i18n="dk_hukum">Verdict</th><th data-i18n="dk_tanik">Witness</th></tr></thead><tbody></tbody></table>
+      <p class="hata" id="dk-hata" hidden></p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="makbuz" aria-labelledby="mk-baslik">
+  <span class="section-tag" data-i18n="mk_tag">// THE RECEIPT</span>
+  <h2 class="section-title" id="mk-baslik" data-i18n="mk_baslik">Recompute it in your browser</h2>
+  <p class="section-sub" data-i18n="mk_p">…</p>
+  <div class="makbuz">
+    <div>
+      <div class="secili-makbuz" id="mk-secili">…</div>
+      <div class="dugmeler"><button class="btn btn-primary btn-kucuk" id="mk-dugme" type="button" data-i18n="mk_dugme">Check receipt</button><button class="btn btn-secondary btn-kucuk" id="mk-boz" type="button" data-i18n="mk_boz">Change one digit</button><button class="btn btn-secondary btn-kucuk" id="mk-boz2" type="button" data-i18n="mk_boz2">Change a verdict and reseal</button>
+        <label class="btn btn-secondary btn-kucuk dosya"><span data-i18n="mk_yukle">Load a receipt file</span><input type="file" id="mk-dosya" accept=".json,application/json"></label></div>
+    </div>
+    <div aria-live="polite">
+      <p class="mk-baslik" id="mk-sonuc"></p>
+      <p class="mk-alt" id="mk-sonuc-alt"></p>
+      <ul class="denetim" id="mk-liste"></ul>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="sinav" aria-labelledby="sn-baslik">
+  <span class="section-tag" data-i18n="sn_tag">// MEASURED</span>
+  <h2 class="section-title" id="sn-baslik" data-i18n="sn_baslik">How the tool itself was tested</h2>
+  <p class="section-sub" data-i18n="sn_p">…</p>
+  <table class="pt" id="sn-tablo"><thead><tr><th data-i18n="sn_sinav">Test</th><th data-i18n="sn_sonuc">Result</th></tr></thead><tbody></tbody></table>
+  <h3 style="font-weight:400;font-size:1.05rem;color:var(--bas);margin:28px 0 .4em" data-i18n="sn_b6_b">Real answers with human hallucination labels</h3>
+  <p class="ipucu" style="margin:0 0 10px" id="sn-b6-p">…</p>
+  <table class="pt" id="sn-b6"><thead><tr><th data-i18n="sn_olcum">Measurement</th><th data-i18n="sn_sonuc">Result</th></tr></thead><tbody></tbody></table>
+  <h3 style="font-weight:400;font-size:1.05rem;color:var(--bas);margin:28px 0 .4em" data-i18n="sn_b4_b">False-alarm rate of the generator scan: exact sum and simulation</h3>
+  <p class="ipucu" style="margin:0 0 10px" data-i18n="sn_b4_p">…</p>
+  <table class="pt" id="sn-b4" style="max-width:560px"><thead><tr><th>k</th><th>n</th><th data-i18n="sn_kesin">exact</th><th data-i18n="sn_mc">simulation</th></tr></thead><tbody></tbody></table>
+  <details class="ayrinti"><summary data-i18n="sn_md5">Record files and their MD5</summary><div class="kutu" id="sn-md5"></div></details>
+</section>
+<div class="divider"></div>
+
+<section id="anlam" aria-labelledby="anlam-baslik">
+  <span class="section-tag" data-i18n="an_tag">// WHAT IT MEANS</span>
+  <h2 class="section-title" id="anlam-baslik" data-i18n="an_baslik">Green comes only with proof</h2>
+  <div class="uc">
+    <div><h3 data-i18n="u1_b">What it decides</h3><p data-i18n="u1_p">…</p></div>
+    <div><h3 data-i18n="u2_b">Why anyone can check it</h3><p data-i18n="u2_p">…</p></div>
+    <div><h3 data-i18n="u3_b">Where it is used</h3><p data-i18n="u3_p">…</p></div>
+  </div>
+  <p class="kapsam" data-i18n="kapsam">…</p>
+  <p class="kapsam" data-i18n="onceki">…</p>
+  <ol class="kaynaklar">
+    <li>A. V. Solatorio, “Proof-Carrying Numbers (PCN): A Protocol for Trustworthy Numeric Answers from LLMs via Claim Verification”, arXiv:2509.06902 (2025). <a href="https://arxiv.org/abs/2509.06902" rel="noopener">arXiv:2509.06902</a></li>
+    <li>D. Abbonato, “CheckIfExist: Detecting Citation Hallucinations in the Era of AI-Generated Content”, arXiv:2602.15871 (2026). <a href="https://arxiv.org/abs/2602.15871" rel="noopener">arXiv:2602.15871</a></li>
+    <li>K. Khajavi, S. Sadeghi, R. Adhikari, A. Tessier, “CiteCheck: Retrieval-Grounded Detection of LLM Citation Hallucinations in Scientific Text”, arXiv:2605.27700 (2026). <a href="https://arxiv.org/abs/2605.27700" rel="noopener">arXiv:2605.27700</a></li>
+    <li>Blacklight, “Hundreds of papers report randomly generated numbers as data”, 10 December 2026. <a href="https://blacklight.science/posts/papers-report-rng-data/" rel="noopener">blacklight.science</a></li>
+    <li>V. I. Levenshtein, “Binary codes capable of correcting deletions, insertions, and reversals”, <i>Soviet Physics Doklady</i> 10 (1966), 707–710; Russian original <i>Dokl. Akad. Nauk SSSR</i> 163 (1965), 845–848.</li>
+  </ol>
+</section>
+<div class="divider"></div>
+
+<section id="destek" aria-labelledby="destek-baslik">
+  <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
+  <div class="destek"><div><h2 class="section-title" id="destek-baslik" data-i18n="destek_baslik">This page is free</h2><p data-i18n="destek_p">…</p></div>
+    <div class="dugmeler"><a class="btn btn-primary" id="destek-eposta" href="#" rel="nofollow" data-i18n="destek_dugme">Write to support</a><a class="btn btn-secondary" href="https://github.com/sponsors/akifoltu-ui" rel="noopener">GitHub Sponsors</a></div></div>
+</section>
+</main>
+
+<footer>
+  <span class="footer-logo">OLTULU</span>
+  <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_lisans">NONCOMMERCIAL USE FREE &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; COMMERCIAL LICENCE ON REQUEST</p>
+  <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
+  <p class="surum" data-i18n="surum">Answer auditor, version 1 · engine 1.6</p>
+</footer>
+<script src="veri_hal_v1.js"></script>
+<script src="metin_hal_v1.js"></script>
+<script src="lab_hal_v1.js"></script>
+</body>
+</html>

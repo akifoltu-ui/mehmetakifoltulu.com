@@ -1,0 +1,122 @@
+{
+ "ikiz": {
+  "vaka": 437,
+  "ayni": 437,
+  "kayit": "KOSUM7_ikiz_v1_6.txt",
+  "kayit_ek": "KOSUM7b_ikiz_ek_v1_6.txt"
+ },
+ "denklem": {
+  "gecti": true,
+  "vaka": 6,
+  "kayit": "DENKLEM_v1_6.txt"
+ },
+ "negatif": {
+  "tuttu": 11,
+  "toplam": 11,
+  "kayit": "SINAMA_v1_6.txt"
+ },
+ "b4": [
+  {
+   "k": 2,
+   "n": 15,
+   "kesin": "0.000393",
+   "mc": "0.000450"
+  },
+  {
+   "k": 2,
+   "n": 40,
+   "kesin": "0.002832",
+   "mc": "0.002600"
+  },
+  {
+   "k": 2,
+   "n": 258,
+   "kesin": "0.092944",
+   "mc": "0.090100"
+  },
+  {
+   "k": 3,
+   "n": 40,
+   "kesin": "0.000064",
+   "mc": "0.000050"
+  },
+  {
+   "k": 3,
+   "n": 258,
+   "kesin": "0.013985",
+   "mc": "0.014500"
+  },
+  {
+   "k": 4,
+   "n": 258,
+   "kesin": "0.001514",
+   "mc": "0.001450"
+  }
+ ],
+ "b4_ayar": "Monte Carlo (20000 deneme, tohum 31337), hedef 20",
+ "denetci": {
+  "gecti": 443,
+  "toplam": 443,
+  "bozma_tuttu": 26,
+  "bozma_toplam": 26,
+  "kayit": "DENETCI_v1_1.txt"
+ },
+ "denetlenmeyen": {
+  "tuttu": 3,
+  "toplam": 3,
+  "kayit": "DENETLENMEYEN_v1_6.txt"
+ },
+ "b6": {
+  "yanit": 2700,
+  "denetci_gecti": 2700,
+  "ikiz_ayni": 2700,
+  "kirmizi_etiketli": 80,
+  "kirmizi": 102,
+  "kirmizi_etiketsiz": 22,
+  "el_kaynakta_yok": 17,
+  "el_incelenen": 20,
+  "yesil": 3486,
+  "yesil_etiketsiz": 3397,
+  "bozuk": 4727,
+  "bozuk_cikan": 4294,
+  "sayi": 5518,
+  "dogru_yesil": 3486,
+  "karisik_yesil": 368,
+  "kayitlar": [
+   "B6v16_kosum_denetim.txt",
+   "B6v16_negatif.txt",
+   "B6v16_analiz.txt",
+   "B6v16_analiz_c.txt",
+   "B6_el_incelemesi.txt",
+   "B6v16_el_incelemesi_eslesme.txt"
+  ],
+  "kirmizi_etiketli_y": "78.4",
+  "yesil_etiketsiz_y": "97.4",
+  "bozuk_cikan_y": "90.8",
+  "karisik_yesil_y": "6.7",
+  "dogru_yesil_y": "63.2"
+ },
+ "md5": {
+  "B6_el_incelemesi.txt": "5129c14fa13d79a29055ea6cff057212",
+  "B6v16_analiz.txt": "ef41f8895aee6ff33e296de415f69707",
+  "B6v16_analiz_c.txt": "f958869e96a625cc40dc206e17e0bccc",
+  "B6v16_el_incelemesi_eslesme.txt": "383e5deadf9ea408c31237797bf26b56",
+  "B6v16_kosum_denetim.txt": "01914c870a623d4ed1c7741594958ec5",
+  "B6v16_negatif.txt": "5ae70e92ea2fa1406131fc77acd9d3c9",
+  "DENETCI_v1_1.txt": "05607ee43cf3a6d2feaae3ca4fa9d4a4",
+  "DENETLENMEYEN_v1_6.txt": "b6ef3db84a855f6d87bfb2af5c65be36",
+  "DENKLEM_v1_6.txt": "9c000d8a36defed01cda174764cbc6ae",
+  "KOSUM7_ikiz_v1_6.txt": "4f44b67aca6b9953074eceffed089bda",
+  "KOSUM7b_ikiz_ek_v1_6.txt": "71cb1cd87e71850628be241ea716d43f",
+  "SINAMA_v1_6.txt": "4fbb5dfd07d8fcebcae52b35d3f7eba1",
+  "motor_hal_v1_6.js": "7b2ad176b7271cf8a329ae8d35336458",
+  "denetci_hal_v1_1.js": "c9ea1fae7a2357ecb9438a1636093506",
+  "veri_hal_v1.js": "cea9c50f073012f84fed268fa362f4cb",
+  "hal_ikiz_v1_6.py": "e3e3d0572cc55de22c65a77d14c964f6",
+  "ONKAYIT_HALUSINASYON_v1.md": "3100662352a48cd9168eca052c03b40f",
+  "ONKAYIT_v1_6_kosum_oncesi.md": "247def3fac93be3756d39473d12f6dc9",
+  "ONKAYIT_v1_6.md": "2a063c0bc9bb66864c6f7f62b7973ded",
+  "ONKAYIT_B6_v1.md": "8f9bd78bcfafa9cb9cdff6b7ecaa282b"
+ },
+ "tarih": "2026-12-24"
+}
