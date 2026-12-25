@@ -13,7 +13,7 @@
   let sayac = 0, isci = null; const bekleyen = new Map();
   const betikYukle = (ad) => new Promise((coz, red) => { const b = document.createElement("script"); b.src = ad; b.onload = coz; b.onerror = () => red(new Error(ad)); document.head.appendChild(b); });
   let yerelSoz = null;
-  const sayfaIci = () => (yerelSoz = yerelSoz || (window.HAL && window.HAL_DENETCI ? Promise.resolve() : (window.HAL_HEDEF ? Promise.resolve() : betikYukle("veri_hal_v1.js")).then(() => betikYukle("motor_hal_v1_6_1.js")).then(() => betikYukle("denetci_hal_v1_2.js"))));
+  const sayfaIci = () => (yerelSoz = yerelSoz || (window.HAL && window.HAL_DENETCI ? Promise.resolve() : (window.HAL_HEDEF ? Promise.resolve() : betikYukle("veri_hal_v1.js")).then(() => betikYukle("denetci_hal_v1_2.js")).then(() => { window.HAL_DENETCI_1_2 = window.HAL_DENETCI; }).then(() => betikYukle("motor_hal_v1_7.js")).then(() => betikYukle("denetci_hal_v1_3.js"))));
   const isciHazir = new Promise((coz) => {
     if (window.HAL_TEK_DOSYA) { coz(false); return; }
     try {
@@ -34,7 +34,7 @@
     try {
       await sayfaIci();
       if (is === "denetle") return { sonuc: await window.HAL.denetle(veri.cevap, veri.kaynak, veri.ayar) };
-      if (is === "sina") return { sonuc: await window.HAL_DENETCI.denetle(veri.makbuz, window.HAL_HEDEF) };
+      if (is === "sina") { const m = veri.makbuz, D = m && m.govde && m.govde.arac === "motor_hal_v1.6.1" && window.HAL_DENETCI_1_2 ? window.HAL_DENETCI_1_2 : window.HAL_DENETCI; return { sonuc: await D.denetle(m, window.HAL_HEDEF) }; }
       return { hata: "is" };
     } catch (e) { return { hata: String((e && e.message) || e) }; }
   }
@@ -92,6 +92,7 @@
     g.sayi.forEach((x) => o.push({ tur: "sayi", x, konum: x.konum, renk: RENK[x.hukum] }));
     g.kimlik.forEach((x) => o.push({ tur: "kimlik", x, konum: x.konum, renk: kimlikRenk(x) }));
     g.denetlenmeyen.forEach((x) => o.push({ tur: "den", x, konum: x.konum, renk: "g" }));
+    (g.denetlenmeyen_oge || []).forEach((x) => o.push({ tur: "doge", x, konum: x.konum, renk: "g" }));
     return o;
   }
   function isaretle(cevap, liste, onek) {
@@ -143,13 +144,13 @@
   function dnCiz() {
     if (!dn.makbuz) return;
     const g = dn.makbuz.govde, liste = ogeListesi(g);
-    const say = { y: 0, s: 0, k: 0, t: 0, m: 0, g: 0 }; liste.filter((o) => o.tur !== "den").forEach((o) => say[o.renk]++);
+    const say = { y: 0, s: 0, k: 0, t: 0, m: 0, g: 0 }; liste.filter((o) => o.tur !== "den" && o.tur !== "doge").forEach((o) => say[o.renk]++);
     const yt = g.yer_tutucu, ytRenk = RENK[yt.hukum];
-    const n = liste.filter((o) => o.tur !== "den").length, kotu = say.k, gri = g.denetlenmeyen.length;
+    const n = liste.filter((o) => o.tur !== "den" && o.tur !== "doge").length, kotu = say.k, gri = g.denetlenmeyen.length, goge = (g.denetlenmeyen_oge || []).length;
     const h = $("#dn-hukum");
-    h.className = "hukum " + (kotu || yt.hukum === "YER_TUTUCU_SIRALI" ? "kotu" : say.s || say.m || say.g || gri ? "uyari" : "iyi");
+    h.className = "hukum " + (kotu || yt.hukum === "YER_TUTUCU_SIRALI" ? "kotu" : say.s || say.m || say.g || gri || goge ? "uyari" : "iyi");
     $("#dn-hukum b").textContent = n ? t("ozet", { n, y: say.y, s: say.s, k: say.k }) : t("ozet_hic", { g: gri });
-    $("#dn-hukum small").textContent = n ? (gri ? t("ozet_den", { g: gri }) : t("ozet_den0")) : "";
+    $("#dn-hukum small").textContent = (n ? (gri ? t("ozet_den", { g: gri }) : t("ozet_den0")) : "") + (goge ? (n ? " " : "") + t("ozet_oge", { o: goge }) : "");
     $("#dn-yongalar").innerHTML = ["y", "s", "k", "m", "g"].map((r) => `<span class="${say[r] ? "" : "sifirsay"}"><i class="r-${r}"></i><b>${say[r]}</b>${esc(t("l_" + r))}</span>`).join("") +
       (yt.hukum !== "YER_TUTUCU_YOK" ? `<span><i class="r-${ytRenk}"></i>${esc(t("g_yt"))}: <b>${esc(t("h_" + yt.hukum))}</b></span>` : "");
     $("#dn-isaret").innerHTML = isaretle(dn.cevap, liste, "dn-");
@@ -159,9 +160,9 @@
     $$("#dn-liste button[data-sorgu]").forEach((b) => b.addEventListener("click", () => kayitSor(+b.dataset.sorgu)));
   }
   function kartlar(g, liste) {
-    const S = kp(dn.kaynak), NS = kp(normal(dn.kaynak)), gruplar = { alinti: [], sayi: [], kimlik: [], den: [] };
+    const S = kp(dn.kaynak), NS = kp(normal(dn.kaynak)), gruplar = { alinti: [], sayi: [], kimlik: [], den: [], doge: [] };
     liste.forEach((o, j) => gruplar[o.tur].push([o, j]));
-    const kart = (o, j, ust, govde) => `<div class="oge r-${o.renk}" id="oge-${j}"><div class="ust"><b>${ust}</b><em>${esc(o.tur === "den" ? t("h_DEN") : t("h_" + o.x.hukum))}</em></div>${govde}</div>`;
+    const kart = (o, j, ust, govde) => `<div class="oge r-${o.renk}" id="oge-${j}"><div class="ust"><b>${ust}</b><em>${esc(o.tur === "den" ? t("h_DEN") : o.tur === "doge" ? t("h_DOGE") : t("h_" + o.x.hukum))}</em></div>${govde}</div>`;
     let html = "";
     if (gruplar.alinti.length) {
       html += `<div class="grup-baslik">${esc(t("g_alinti"))}</div>`;
@@ -180,8 +181,8 @@
         const x = o.x; let gv = "";
         const kaynakMetin = (p) => S.slice(p, sayiSonu(S, p)).join("");
         const bg = x.dayanak && x.dayanak.baglam;
-        if (x.hukum === "SAYI_KAYNAKTA") { const p = x.dayanak.kaynak[0]; gv = `<p>${esc(t("a_SAYI_KAYNAKTA", { w: bg.sozcuk, k: bg.kok }))}</p><div class="baglam">${esc(t("kaynakta"))} ${baglam(S, p, sayiSonu(S, p))}</div>`; }
-        else if (x.hukum === "SAYI_DEGER_VAR") { const p = x.dayanak.kaynak[0]; gv = `<p>${esc(bg ? t("a_SAYI_DEGER_VAR", { w: bg.sozcuk, k: bg.kok }) : t("a_SAYI_DEGER_VAR0"))}</p><div class="baglam">${esc(t("kaynakta"))} ${baglam(S, p, sayiSonu(S, p))}</div>`; }
+        if (x.hukum === "SAYI_KAYNAKTA") { const p = x.dayanak.kaynak[0]; gv = `<p>${esc(t("a_SAYI_KAYNAKTA", { w: bg.sozcuk, k: bg.kok, p: bg.pencere || 60 }))}</p><div class="baglam">${esc(t("kaynakta"))} ${baglam(S, p, sayiSonu(S, p))}</div>`; }
+        else if (x.hukum === "SAYI_DEGER_VAR") { const p = x.dayanak.kaynak[0]; gv = `<p>${esc(bg ? t(bg.pencere === 30 ? "a_SAYI_DEGER_VAR30" : "a_SAYI_DEGER_VAR", { w: bg.sozcuk, k: bg.kok }) : t("a_SAYI_DEGER_VAR0"))}</p><div class="baglam">${esc(t("kaynakta"))} ${baglam(S, p, sayiSonu(S, p))}</div>`; }
         else if (x.hukum === "SAYI_BICIM_FARKI") { const d = x.dayanak, p = d.kaynak[0], son = d.alt === "yazi_sayi" ? p + kp(d.sozcuk).length : d.alt === "saat" ? p + (S.slice(p, p + 8).join("").match(/^[0-9]{1,2}:[0-9]{1,2}/u) || [""])[0].length : sayiSonu(S, p); gv = `<p>${esc(t("a_BF_" + d.alt, { w: d.sozcuk || "", s: d.saat }))}</p><div class="baglam">${esc(t("kaynakta"))} ${baglam(S, p, son)}</div>`; }
         else if (x.hukum === "SAYI_META") gv = `<p>${esc(t(x.dayanak.alt === "olcek" ? "a_META_olcek" : "a_META_sozcuk"))}</p>`;
         else if (x.hukum === "SAYI_ZAYIF") gv = `<p>${esc(t("a_SAYI_ZAYIF", { p: olasilik(x.p) }))}</p>`;
@@ -216,6 +217,10 @@
     if (gruplar.den.length) {
       html += `<div class="grup-baslik">${esc(t("g_den"))}</div>`;
       for (const [o, j] of gruplar.den) html += kart(o, j, esc(o.x.metin), `<p>${esc(t("a_DEN"))}</p>`);
+    }
+    if (gruplar.doge.length) {
+      html += `<div class="grup-baslik">${esc(t("g_doge"))}</div>`;
+      for (const [o, j] of gruplar.doge) html += kart(o, j, esc(o.x.metin), `<p>${esc(t(o.x.tur === "tek_tirnak" ? "a_DOGE_tek" : "a_DOGE_yazi"))}</p>`);
     }
     if (gruplar.kimlik.length) html += `<p class="ipucu">${esc(t("s_not"))}</p>`;
     return html;
@@ -336,7 +341,12 @@
     $("#mk-sonuc").textContent = s.gecti ? t("mk_gecti", { n }) : t("mk_dustu", { k, n });
     $("#mk-sonuc").className = "mk-baslik " + (s.gecti ? "iyi" : "kotu");
     $("#mk-sonuc-alt").textContent = not ? t(not) : s.gecti ? t("mk_gecti_alt") : t("mk_dustu_alt");
-    $("#mk-liste").innerHTML = s.kalem.map((x) => `<li>${IKON[x.durum]}<div>${esc(t("c_" + x.ad))} · ${esc(t("durum_" + x.durum))}<small>${esc(x.ayrinti)}</small></div></li>`).join("");
+    $("#mk-liste").innerHTML = s.kalem.map((x) => `<li>${IKON[x.durum]}<div>${esc(t("c_" + x.ad))} · ${esc(t("durum_" + x.durum))}<small>${esc(ayrintiDil(x.ayrinti))}</small></div></li>`).join("");
+  }
+  function ayrintiDil(a) { // denetci ayrintilari Turkce yazilir; Ingilizce sayfada sabit kaliplar cevrilir
+    if (dil !== "en" || typeof a !== "string") return a;
+    let s = a; for (const [tr, en] of METIN.en.ayrinti_en) s = s.split(tr).join(en);
+    return s;
   }
   function kopya(x) { return JSON.parse(JSON.stringify(x)); }
   async function mkBoz(yeniden) {
@@ -380,6 +390,20 @@
         sat("sn_b6_r5", yz(b.yesil_etiketsiz, b.yesil, b.yesil_etiketsiz_y)) + sat("sn_b6_r6", yz(b.bozuk_cikan, b.bozuk, b.bozuk_cikan_y)) +
         sat("sn_b6_r7", yz(b.karisik_yesil, b.sayi, b.karisik_yesil_y)) + sat("sn_b6_r8", yz(b.dogru_yesil, b.sayi, b.dogru_yesil_y));
     }
+    if (s.b6e) {
+      const b = s.b6e, o = (x) => esc(dil === "tr" ? String(x).replace(".", ",") : String(x));
+      const sat = (k, v) => `<tr><td>${esc(t(k))}</td><td class="say">${v}</td></tr>`, oran = (a, v) => esc(t("sn_v_oran", { a, v }));
+      const yz = (a, v, y) => t("sn_v_yuzde", { a: esc(String(a)), v: esc(String(v)), y: o(y) });
+      $("#sn-b6e-p").innerHTML = t("sn_b6e_p", { n: esc(String(b.yanit)) });
+      $("#sn-b6e tbody").innerHTML = sat("sn_b6_r1", oran(b.denetci_gecti, b.yanit)) + sat("sn_b6_r2", oran(b.ikiz_ayni, b.yanit)) +
+        sat("sn_b6_r3", yz(b.kirmizi_etiketli, b.kirmizi, b.kirmizi_etiketli_y)) + sat("sn_b6_r5", yz(b.yesil_etiketsiz, b.yesil, b.yesil_etiketsiz_y)) +
+        sat("sn_b6_r6", yz(b.bozuk_cikan, b.bozuk, b.bozuk_cikan_y)) + sat("sn_b6_r7", yz(b.karisik_yesil, b.sayi, b.karisik_yesil_y)) + sat("sn_b6_r8", yz(b.dogru_yesil, b.sayi, b.dogru_yesil_y));
+      if (s.b6 && s.b6.olcut && b.olcut) {
+        const deger = (k, x) => (k === "T1" || k === "T5" ? o(x.deger) : t("sn_ok_yuzde", { y: o(x.deger) }));
+        const hucre = (k, x) => `<td class="say">${deger(k, x)} <span class="${x.tuttu ? "ok-t" : "ok-d"}">${esc(t(x.tuttu ? "sn_ok_tuttu" : "sn_ok_dustu"))}</span></td>`;
+        $("#sn-ok tbody").innerHTML = ["T1", "T2", "T3", "T4", "T5"].map((k) => `<tr><td>${esc(t("sn_ok_" + k))}</td><td>${esc(t("sn_ok_e" + k))}</td>${hucre(k, s.b6.olcut[k])}${hucre(k, b.olcut[k])}</tr>`).join("");
+      }
+    }
     const ayr = (s.b4_ayar || "").match(/\((\d+) deneme, tohum (\d+)\), hedef (\d+)/) || [];
     $("#sn-b4").previousElementSibling.textContent = t("sn_b4_p", { d: ayr[1] || "…", s: ayr[2] || "…", h: ayr[3] || "…" });
     const ond = (x) => (dil === "tr" ? x.replace(".", ",") : x);
@@ -405,7 +429,6 @@
     $("#langBtn").setAttribute("aria-label", t("dil_dugme"));
     const adres = ["Akifoltu", String.fromCharCode(64), "gmail", ".", "com"].join("");
     $("#eposta").textContent = adres; $("#eposta").href = "mail" + "to:" + adres;
-    $("#destek-eposta").href = "mail" + "to:" + adres + "?subject=" + encodeURIComponent(t("destek_konu"));
     try { localStorage.setItem("mao-lang", dil); } catch (e) {}
     sinavCiz(); mkSecili(); girisCiz();
     if ((onceki !== dil || !dn.makbuz) && dn.ornek >= 0) ornekYukle(dn.ornek); else dnCiz();

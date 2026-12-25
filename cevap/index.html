@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Answer auditor: which parts of an AI answer rest on your source? | Mehmet Akif Oltulu</title>
-<meta name="description" content="Paste an AI answer and its source. With exact arithmetic, your browser checks every quote, every number, every reference identifier and traces of random-number generators. Green only when the source holds it, with a receipt anyone can recompute.">
+<meta name="description" content="Paste an AI answer and its source. With exact arithmetic, your browser checks quotations in double quotation marks, numbers written in digits, DOI, arXiv, ISBN and URL identifiers and traces of random-number generators. Green only when the source holds it, with a receipt anyone can recompute.">
 <meta name="theme-color" content="#07090d">
 <link rel="canonical" href="https://www.mehmetakifoltulu.com/cevap/">
 <meta property="og:title" content="Answer auditor: which parts of an AI answer rest on your source?">
-<meta property="og:description" content="Quotes, numbers, reference identifiers and generator traces, checked exactly in your browser. Green only with proof, every result with a receipt anyone can recompute.">
+<meta property="og:description" content="Double-quoted quotations, numbers in digits, DOI, arXiv, ISBN and URL identifiers and generator traces, checked exactly in your browser. Green only with proof, every result with a receipt anyone can recompute.">
 <meta property="og:url" content="https://www.mehmetakifoltulu.com/cevap/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mehmet Akif Oltulu">
@@ -16,7 +16,7 @@
 <meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Answer auditor: which parts of an AI answer rest on your source?">
-<meta name="twitter:description" content="Quotes, numbers, reference identifiers and generator traces, checked exactly in your browser. Green only with proof.">
+<meta name="twitter:description" content="Double-quoted quotations, numbers in digits, DOI, arXiv, ISBN and URL identifiers and generator traces, checked exactly in your browser. Green only with proof.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,8 @@ table.pt th{font-weight:400;color:var(--tx3);font-size:.8rem}
 table.pt td small{display:block;color:var(--tx3);font-size:.78rem;line-height:1.45}
 table.pt td.say{white-space:nowrap;color:var(--nc2)}
 @media (max-width:560px){table.pt td.say .yz{display:block}}
+.tablo-kap{overflow-x:auto}.tablo-kap table.pt td.say{white-space:normal}
+.ok-t,.ok-d{font-size:.74rem;letter-spacing:.04em;margin-left:4px}.ok-t{color:var(--iyi)}.ok-d{color:var(--altin)}
 .etk{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--r);color:var(--r);padding:1px 6px;white-space:nowrap}
 
 /* makbuz */
@@ -289,6 +291,12 @@ table.pt td.say{white-space:nowrap;color:var(--nc2)}
   <h3 style="font-weight:400;font-size:1.05rem;color:var(--bas);margin:28px 0 .4em" data-i18n="sn_b6_b">Real answers with human hallucination labels</h3>
   <p class="ipucu" style="margin:0 0 10px" id="sn-b6-p">…</p>
   <table class="pt" id="sn-b6"><thead><tr><th data-i18n="sn_olcum">Measurement</th><th data-i18n="sn_sonuc">Result</th></tr></thead><tbody></tbody></table>
+  <h3 style="font-weight:400;font-size:1.05rem;color:var(--bas);margin:28px 0 .4em" data-i18n="sn_b6e_b">A fresh sample the rules were never tuned on</h3>
+  <p class="ipucu" style="margin:0 0 10px" id="sn-b6e-p">…</p>
+  <table class="pt" id="sn-b6e"><thead><tr><th data-i18n="sn_olcum">Measurement</th><th data-i18n="sn_sonuc">Result</th></tr></thead><tbody></tbody></table>
+  <h3 style="font-weight:400;font-size:1.05rem;color:var(--bas);margin:28px 0 .4em" data-i18n="sn_ok_b">Criteria written before the run</h3>
+  <p class="ipucu" style="margin:0 0 10px" data-i18n="sn_ok_p">…</p>
+  <div class="tablo-kap"><table class="pt" id="sn-ok"><thead><tr><th data-i18n="sn_ok_olcut">Criterion</th><th data-i18n="sn_ok_esik">Threshold</th><th data-i18n="sn_ok_test">Test split</th><th data-i18n="sn_ok_egitim">Fresh sample</th></tr></thead><tbody></tbody></table></div>
   <h3 style="font-weight:400;font-size:1.05rem;color:var(--bas);margin:28px 0 .4em" data-i18n="sn_b4_b">False-alarm rate of the generator scan: exact sum and simulation</h3>
   <p class="ipucu" style="margin:0 0 10px" data-i18n="sn_b4_p">…</p>
   <table class="pt" id="sn-b4" style="max-width:560px"><thead><tr><th>k</th><th>n</th><th data-i18n="sn_kesin">exact</th><th data-i18n="sn_mc">simulation</th></tr></thead><tbody></tbody></table>
@@ -319,7 +327,7 @@ table.pt td.say{white-space:nowrap;color:var(--nc2)}
 <section id="destek" aria-labelledby="destek-baslik">
   <span class="section-tag" data-i18n="destek_tag">// SUPPORT</span>
   <div class="destek"><div><h2 class="section-title" id="destek-baslik" data-i18n="destek_baslik">This page is free</h2><p data-i18n="destek_p">…</p></div>
-    <div class="dugmeler"><a class="btn btn-primary" id="destek-eposta" href="#" rel="nofollow" data-i18n="destek_dugme">Write to support</a><a class="btn btn-secondary" href="https://github.com/sponsors/akifoltu-ui" rel="noopener">GitHub Sponsors</a></div></div>
+    <div class="dugmeler"><a class="btn btn-primary" href="/lisans/" data-i18n="destek_dugme">Commercial licence</a><a class="btn btn-secondary" href="https://github.com/sponsors/akifoltu-ui" rel="noopener">GitHub Sponsors</a></div></div>
 </section>
 </main>
 
@@ -327,9 +335,9 @@ table.pt td.say{white-space:nowrap;color:var(--nc2)}
   <span class="footer-logo">OLTULU</span>
   <p class="footer-sub">&copy; 2026 MEHMET AK&#304;F OLTULU &middot; ISTANBUL &middot; T&Uuml;RK&#304;YE</p>
   <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_rights">WWW.MEHMETAKIFOLTULU.COM &middot; INDEPENDENT RESEARCHER</p>
-  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_lisans">NONCOMMERCIAL USE FREE &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; COMMERCIAL LICENCE ON REQUEST</p>
+  <p class="footer-sub" style="margin-top:6px;" data-i18n="footer_lisans">NONCOMMERCIAL USE FREE &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; <a href="/lisans/">COMMERCIAL LICENCE AND 7-DAY TRIAL</a></p>
   <p class="iletisim"><span data-i18n="iletisim_et">GET IN TOUCH</span> &middot; <a id="eposta" href="#">&#8230;</a></p>
-  <p class="surum" data-i18n="surum">Answer auditor, version 1 · engine 1.6.1</p>
+  <p class="surum" data-i18n="surum">Answer auditor, version 1 · engine 1.7 · checker 1.3</p>
 </footer>
 <script src="veri_hal_v1.js"></script>
 <script src="metin_hal_v1.js"></script>

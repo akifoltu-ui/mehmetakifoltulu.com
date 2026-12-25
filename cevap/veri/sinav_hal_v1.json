@@ -1,19 +1,20 @@
 {
  "ikiz": {
-  "vaka": 437,
-  "ayni": 437,
-  "kayit": "KOSUM8_ikiz_v1_6_1.txt",
-  "kayit_ek": "KOSUM8b_ikiz_ek_v1_6_1.txt"
+  "vaka": 449,
+  "ayni": 449,
+  "kayit": "KOSUM9_ikiz_v1_7.txt",
+  "kayit_ek": "KOSUM9b_ikiz_ek_v1_7.txt",
+  "kayit_ek2": "KOSUM9c_ikiz_ek17_v1_7.txt"
  },
  "denklem": {
   "gecti": true,
   "vaka": 6,
-  "kayit": "DENKLEM_v1_6_1.txt"
+  "kayit": "DENKLEM_v1_7.txt"
  },
  "negatif": {
   "tuttu": 11,
   "toplam": 11,
-  "kayit": "SINAMA_v1_6_1.txt"
+  "kayit": "SINAMA_v1_7.txt"
  },
  "b4": [
   {
@@ -55,76 +56,152 @@
  ],
  "b4_ayar": "Monte Carlo (20000 deneme, tohum 31337), hedef 20",
  "denetci": {
-  "gecti": 443,
-  "toplam": 443,
-  "bozma_tuttu": 33,
-  "bozma_toplam": 33,
-  "kayit": "DENETCI_v1_2.txt"
+  "gecti": 455,
+  "toplam": 455,
+  "bozma_tuttu": 43,
+  "bozma_toplam": 43,
+  "kayit": "DENETCI_v1_3.txt"
  },
  "denetlenmeyen": {
   "tuttu": 3,
   "toplam": 3,
-  "kayit": "DENETLENMEYEN_v1_6_1.txt"
+  "kayit": "DENETLENMEYEN_v1_7.txt"
  },
  "b6": {
   "yanit": 2700,
   "denetci_gecti": 2700,
   "ikiz_ayni": 2700,
-  "kirmizi_etiketli": 80,
-  "kirmizi": 102,
-  "kirmizi_etiketsiz": 22,
-  "el_kaynakta_yok": 17,
-  "el_incelenen": 20,
-  "yesil": 3486,
-  "yesil_etiketsiz": 3397,
+  "kirmizi_etiketli": 84,
+  "kirmizi": 111,
+  "kirmizi_etiketsiz": 27,
+  "yesil": 3773,
+  "yesil_etiketsiz": 3687,
   "bozuk": 4727,
-  "bozuk_cikan": 4294,
+  "bozuk_cikan": 4332,
   "sayi": 5518,
-  "dogru_yesil": 3486,
-  "karisik_yesil": 368,
+  "dogru_yesil": 3773,
+  "karisik_yesil": 355,
   "kayitlar": [
-   "B6v161_kosum_denetim.txt",
-   "B6v161_negatif.txt",
-   "B6v161_analiz.txt",
-   "B6v161_ikiz.txt",
-   "B6_el_incelemesi.txt",
-   "B6v16_el_incelemesi_eslesme.txt",
-   "SURUM_KIYAS_v1_6_1_b6.txt",
-   "SURUM_KIYAS_v1_6_1_vaka.txt",
-   "P_SINIR_v1_6.txt"
+   "B6v17_kosum_denetim.txt",
+   "B6v17_negatif.txt",
+   "B6v17_analiz.txt",
+   "B6v17_ikiz.txt",
+   "B6v17_el_incelemesi.txt",
+   "B6v17_el_incelemesi_eslesme.txt"
   ],
-  "kirmizi_etiketli_y": "78.4",
-  "yesil_etiketsiz_y": "97.4",
-  "bozuk_cikan_y": "90.8",
-  "karisik_yesil_y": "6.7",
-  "dogru_yesil_y": "63.2"
+  "el_incelenen": 25,
+  "el_kaynakta_yok": 19,
+  "kirmizi_etiketli_y": "75.7",
+  "yesil_etiketsiz_y": "97.7",
+  "bozuk_cikan_y": "91.6",
+  "karisik_yesil_y": "6.4",
+  "dogru_yesil_y": "68.4",
+  "olcut": {
+   "T1": {
+    "deger": "27",
+    "tuttu": true
+   },
+   "T2": {
+    "deger": "8.4",
+    "tuttu": true
+   },
+   "T3": {
+    "deger": "0.1",
+    "tuttu": true
+   },
+   "T4": {
+    "deger": "77.8",
+    "tuttu": true
+   },
+   "T5": {
+    "deger": "47",
+    "tuttu": true
+   }
+  }
+ },
+ "b6e": {
+  "yanit": 2700,
+  "denetci_gecti": 2700,
+  "ikiz_ayni": 2700,
+  "kirmizi_etiketli": 113,
+  "kirmizi": 164,
+  "kirmizi_etiketsiz": 51,
+  "yesil": 4630,
+  "yesil_etiketsiz": 4451,
+  "bozuk": 5806,
+  "bozuk_cikan": 5124,
+  "sayi": 6864,
+  "dogru_yesil": 4630,
+  "karisik_yesil": 366,
+  "kayitlar": [
+   "B6egitim_v17_kosum_denetim.txt",
+   "B6egitim_v17_negatif.txt",
+   "B6egitim_v17_analiz.txt",
+   "B6egitim_v17_ikiz.txt"
+  ],
+  "kirmizi_etiketli_y": "68.9",
+  "yesil_etiketsiz_y": "96.1",
+  "bozuk_cikan_y": "88.3",
+  "karisik_yesil_y": "5.3",
+  "dogru_yesil_y": "67.5",
+  "olcut": {
+   "T1": {
+    "deger": "51",
+    "tuttu": false
+   },
+   "T2": {
+    "deger": "11.7",
+    "tuttu": false
+   },
+   "T3": {
+    "deger": "0.3",
+    "tuttu": true
+   },
+   "T4": {
+    "deger": "76.5",
+    "tuttu": true
+   },
+   "T5": {
+    "deger": "32",
+    "tuttu": true
+   }
+  }
  },
  "md5": {
-  "B6_el_incelemesi.txt": "5129c14fa13d79a29055ea6cff057212",
-  "B6v161_analiz.txt": "69301b9e4b55864539eca8cbf9765017",
-  "B6v161_ikiz.txt": "a9ec18895d63ed1bc1645d55770ce619",
-  "B6v161_kosum_denetim.txt": "682dca3ccf5045202e657bc0490c285b",
-  "B6v161_negatif.txt": "e1bf43693ece46766ba767495faff47e",
-  "B6v16_el_incelemesi_eslesme.txt": "383e5deadf9ea408c31237797bf26b56",
-  "DENETCI_v1_2.txt": "bfdc251bbe4583fca4a476c3654faa76",
-  "DENETLENMEYEN_v1_6_1.txt": "b6ef3db84a855f6d87bfb2af5c65be36",
-  "DENKLEM_v1_6_1.txt": "b3c411a35fa568dbeadf0dd689bccd6d",
-  "KOSUM8_ikiz_v1_6_1.txt": "4f44b67aca6b9953074eceffed089bda",
-  "KOSUM8b_ikiz_ek_v1_6_1.txt": "71cb1cd87e71850628be241ea716d43f",
-  "P_SINIR_v1_6.txt": "f45f3866c7259f387969838a8b50f2d8",
-  "SINAMA_v1_6_1.txt": "41e1adf84e7f742911edb11ef86876eb",
-  "SURUM_KIYAS_v1_6_1_b6.txt": "00a34862c9e583b56528d4d802280c21",
-  "SURUM_KIYAS_v1_6_1_vaka.txt": "c61a436b4e3a09e47666b722a81a36a1",
-  "motor_hal_v1_6_1.js": "8b5f6a8a0270ab60f12a4c19b07b76b6",
-  "denetci_hal_v1_2.js": "cae9787769cedc5428d1e1f60d43596f",
+  "B6egitim_v17_analiz.txt": "e158814d7bf4ee074bbeb35f9850a51e",
+  "B6egitim_v17_ikiz.txt": "b1f902d4f55c04ff99af368d2bacaf1a",
+  "B6egitim_v17_kosum_denetim.txt": "9b334436dc78af775c3fc8cbd82e5fc8",
+  "B6egitim_v17_negatif.txt": "4b9b98b4b218156bb0436761ce47fd13",
+  "B6v17_analiz.txt": "97f98540492f2f2e840336eeabb15844",
+  "B6v17_el_incelemesi.txt": "2bad4807a1706fca90fb88a1dc5dcd88",
+  "B6v17_el_incelemesi_eslesme.txt": "e6e6d1b6d4770196cf16d26dbeee7531",
+  "B6v17_ikiz.txt": "a3b33936ec4a3f1ae15508a8629a0f36",
+  "B6v17_kosum_denetim.txt": "20e2a120eeab6b0eab0648484e75a894",
+  "B6v17_negatif.txt": "ab61e95f543026b59df822cead8becbc",
+  "DENETCI_v1_3.txt": "bf8683086100b44edcd226a3910108c7",
+  "DENETLENMEYEN_v1_7.txt": "b6ef3db84a855f6d87bfb2af5c65be36",
+  "DENKLEM_v1_7.txt": "a0297b39830ac311147bd0d25f71f4dc",
+  "KOSUM9_ikiz_v1_7.txt": "99777ecd6c0d91756f212b1e4b21f4d4",
+  "KOSUM9b_ikiz_ek_v1_7.txt": "a0bfad21588e4a37e43b49f94cba6c6f",
+  "KOSUM9c_ikiz_ek17_v1_7.txt": "679944bcf0e6b8b3669c8cf9a8ec72ef",
+  "KOSUM_v1_7_egitim.txt": "4168ad95950ed7a26311f59332adec3b",
+  "SINAMA_v1_7.txt": "f62c7f2885633b93d65bc5891f789302",
+  "SURUM_KIYAS_v1_7_egitim.txt": "23534b59e3d7be9b3f7d2b720d5599ee",
+  "SURUM_KIYAS_v1_7_test.txt": "193c418c01d62fa515ecf5c0cbc09c1c",
+  "SURUM_KIYAS_v1_7_vaka.txt": "2f08688a19bad2f5eb2b82711c5831f4",
+  "YENIDEN_KOSUM_v1_7.txt": "2eb138102b703498c1f830895eb8ddf8",
+  "motor_hal_v1_7.js": "07a433968565fcbb13624630aae331de",
+  "denetci_hal_v1_3.js": "c2fda6323022e94724ab3d9a7ab950f8",
   "veri_hal_v1.js": "cea9c50f073012f84fed268fa362f4cb",
-  "hal_ikiz_v1_6_1.py": "bb93b786a4ccfe701d34d362748b1591",
+  "hal_ikiz_v1_7.py": "131724b2397a2a980912e219670c17f8",
   "ONKAYIT_HALUSINASYON_v1.md": "3100662352a48cd9168eca052c03b40f",
   "ONKAYIT_B6_v1.md": "8f9bd78bcfafa9cb9cdff6b7ecaa282b",
   "ONKAYIT_v1_6_kosum_oncesi.md": "247def3fac93be3756d39473d12f6dc9",
   "ONKAYIT_v1_6.md": "2a063c0bc9bb66864c6f7f62b7973ded",
   "ONKAYIT_v1_6_1_kosum_oncesi.md": "bc22ac73e268f90851eaa67265b389fc",
-  "ONKAYIT_v1_6_1.md": "e3bacab6aa570bc32b952d5fb499d899"
+  "ONKAYIT_v1_6_1.md": "e3bacab6aa570bc32b952d5fb499d899",
+  "ONKAYIT_v1_7.md": "4cedf96d3d3ffd419128cab98fa5a84b",
+  "ONKAYIT_v1_7_EK1.md": "927e928291471276d47104cc29651801"
  },
  "tarih": "2026-12-24"
 }

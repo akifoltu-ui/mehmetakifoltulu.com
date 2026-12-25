@@ -117,7 +117,7 @@ footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px
         <li data-i18n="k1_1">one company or one self-employed person</li>
         <li data-i18n="k1_2">up to 5 named users</li>
         <li data-i18n="k1_3">internal work and work for clients</li>
-        <li data-i18n="k1_4">perpetual for the releases with engine 1.6.x</li>
+        <li data-i18n="k1_4">perpetual for the engine version current at payment (now 1.7.x)</li>
       </ul>
       <a class="dug" href="https://github.com/sponsors/akifoltu-ui/sponsorships?tier_id=702234" rel="noopener" data-i18n="sec">CHOOSE &#8594;</a>
     </div>
@@ -156,13 +156,13 @@ footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px
 <section id="ne">
   <h2 data-i18n="w_h">What you get</h2>
   <table class="pt">
-    <tr><th data-i18n="w_t1">ENGINE</th><td data-i18n="w_d1">motor_hal_v1.6.1, the same file that <a href="/cevap/">/cevap/</a> serves; its SHA-256 is in Table 11 of the method note, <a href="https://doi.org/10.5281/zenodo.25607911" rel="noopener">doi:10.5281/zenodo.25607911</a>.</td></tr>
-    <tr><th data-i18n="w_t2">CHECKER</th><td data-i18n="w_d2">denetci_hal_v1.2, written separately: it rebuilds every verdict from the texts inside the receipt.</td></tr>
+    <tr><th data-i18n="w_t1">ENGINE</th><td data-i18n="w_d1">motor_hal_v1.7, the same file that <a href="/cevap/">/cevap/</a> serves; its SHA-256 is in Table 11 of version 2 of the method note, <a href="https://doi.org/10.5281/zenodo.25607910" rel="noopener">doi:10.5281/zenodo.25607910</a> (all versions).</td></tr>
+    <tr><th data-i18n="w_t2">CHECKER</th><td data-i18n="w_d2">denetci_hal_v1.3, written separately: it rebuilds every verdict from the texts inside the receipt; receipts of engine 1.6.1 are checked with denetci_hal_v1.2.</td></tr>
     <tr><th data-i18n="w_t3">INTERFACES</th><td data-i18n="w_d3">command line; REST API (<code>POST /audit</code>, <code>POST /verify</code>); lists of retrieved chunks; Dockerfile.</td></tr>
     <tr><th data-i18n="w_t4">RUNS</th><td data-i18n="w_d4">offline, with no model calls: texts stay on your machine.</td></tr>
-    <tr><th data-i18n="w_t5">MEASURED</th><td data-i18n="w_d5">on the 2700 answers of the RAGTruth test split, 2700 of 2700 receipts are byte for byte those of the record of the method note; median 0.5 ms per audit in the build environment.</td></tr>
+    <tr><th data-i18n="w_t5">MEASURED</th><td data-i18n="w_d5">on the 2700 answers of the RAGTruth test split, 2700 of 2700 receipts are byte for byte those of the record of the method note; median 0.6 ms per audit in the build environment.</td></tr>
   </table>
-  <p class="not" data-i18n="w_not">Green certifies a stated property: the normalised quotation occurs in the normalised source, or the source holds a number of the same value and unit with the stem of the answer's context word within 60 code points of it. Sentence-level meaning is read by opening the position recorded in the receipt.</p>
+  <p class="not" data-i18n="w_not">Green certifies a stated property: the normalised quotation occurs in the normalised source, or the source holds a number of the same value and unit with the stem of a word beside it in the answer within 60 code points of it (30 for whole numbers from 0 to 10). Text in single quotation marks and numbers written in words are listed as unchecked items. Sentence-level meaning is read by opening the position recorded in the receipt.</p>
 </section>
 <div class="divider"></div>
 <section id="kosullar">
@@ -175,7 +175,7 @@ footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px
     <p>Sponsor one of the tiers at https://github.com/sponsors/akifoltu-ui. The licence starts when the payment is completed. Your GitHub Sponsors receipt is your proof of licence; no e-mail, signature or key is needed.</p>
     <h3>Tiers</h3>
     <ol>
-      <li>Pro Commercial, USD 79, one-time: commercial use by one company or one self-employed person, for up to 5 named users, in internal work and in work done for clients. Perpetual for the releases with engine 1.6.x.</li>
+      <li>Pro Commercial, USD 79, one-time: commercial use by one company or one self-employed person, for up to 5 named users, in internal work and in work done for clients. Perpetual for the releases of the engine version current on the payment date and their patch releases (engine 1.7.x from 24 December 2026).</li>
       <li>Company / OEM, USD 199 per month: commercial use by one company with any number of users and servers, including embedding in the company's own products and services, for as long as the monthly sponsorship is active. Includes new releases published while it is active.</li>
       <li>Enterprise / OEM, 12 months, USD 2,400, one-time: the rights of tier 2 for 12 months from the payment, including the releases published in that period.</li>
     </ol>
@@ -184,7 +184,7 @@ footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px
     <h3>Restrictions</h3>
     <p>The licensee may not sell, sublicense or redistribute the software on its own, or offer it as a stand-alone verification library or API. Embedding it inside a larger product or service is allowed under tiers 2 and 3. All intellectual property rights remain with the licensor.</p>
     <h3>What the software certifies</h3>
-    <p>A normalised quotation occurs in the normalised source; the source holds a number of the same value and unit with the stem of the answer's context word within 60 code points of it; identifiers have a valid form; traces of common random-number generators; linear entailment of a claimed value. The certification covers exactly these forms: quotations in double quotation marks (" ", “ ”, „ “, « »), numbers written in digits, and DOI, arXiv, ISBN and URL identifiers. It does not certify the meaning of sentences.</p>
+    <p>A normalised quotation occurs in the normalised source; the source holds a number of the same value and unit, and the stem of a word beside it in the answer occurs within 60 code points of it there (the word after the number is tried first, then the word before; for whole numbers from 0 to 10 only the word after, or the word before when there is none, within 30 code points); identifiers have a valid form; traces of common random-number generators; linear entailment of a claimed value. The certification covers exactly these forms: quotations in double quotation marks (" ", “ ”, „ “, « »), numbers written in digits, and DOI, arXiv, ISBN and URL identifiers. Text in single quotation marks and numbers written in words are listed in the receipt as unchecked items. It does not certify the meaning of sentences.</p>
     <h3>Defects and remedy</h3>
     <p>A defect is a receipt whose verdict does not follow the rules under &quot;What the software certifies&quot;. Report it as an issue at https://github.com/akifoltu-ui/cevap-audit/issues, with a receipt that shows it; a short example made of non-confidential text is enough. The licensor fixes reproducible defects in a new release. If a reproducible defect is not fixed within 30 days of the report, the licensee may ask for a refund of the fee paid for the affected tier (for tier 2, the fee of the month of the report; for tier 3, the part of the fee for the months left), and the licensor refunds it. This is the licensee's only remedy for defects.</p>
     <h3>Warranty and liability</h3>
@@ -213,7 +213,7 @@ footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px
     dug_al: 'GITHUB SPONSORS\'TA SATIN AL &#8594;', dug_dene: 'ARACI DENE &#8594;',
     k_h: '\u00dc\u00e7 kademe',
     k1_ad: 'PRO T\u0130CAR\u0130', k1_alt: 'tek seferlik',
-    k1_1: 'bir \u015firket ya da serbest \u00e7al\u0131\u015fan bir ki\u015fi', k1_2: 'en \u00e7ok 5 ki\u015fi', k1_3: '\u015firket i\u00e7i i\u015f ve m\u00fc\u015fteri i\u00e7in yap\u0131lan i\u015f', k1_4: 'motoru 1.6.x olan s\u00fcr\u00fcmler i\u00e7in s\u00fcresiz',
+    k1_1: 'bir \u015firket ya da serbest \u00e7al\u0131\u015fan bir ki\u015fi', k1_2: 'en \u00e7ok 5 ki\u015fi', k1_3: '\u015firket i\u00e7i i\u015f ve m\u00fc\u015fteri i\u00e7in yap\u0131lan i\u015f', k1_4: '\u00f6deme g\u00fcn\u00fcndeki motor s\u00fcr\u00fcm\u00fc i\u00e7in s\u00fcresiz (\u015fimdi 1.7.x)',
     k2_ad: '\u015e\u0130RKET / OEM', k2_alt: 'ayl\u0131k',
     k2_1: 's\u0131n\u0131rs\u0131z kullan\u0131c\u0131 ve sunucu', k2_2: 'kendi \u00fcr\u00fcn ve hizmetlerinize g\u00f6mme', k2_3: 'sponsorluk s\u00fcrd\u00fck\u00e7e yeni s\u00fcr\u00fcmler', k2_4: 'ayl\u0131k sponsorluk bitince sona erer',
     k3_ad: 'KURUMSAL / OEM', k3_alt: 'tek seferlik, 12 ay',
@@ -225,12 +225,12 @@ footer{position:relative;z-index:3;text-align:center;padding:clamp(54px,8vh,80px
     n_2: '<b>Makbuzu saklay\u0131n.</b> GitHub\'\u0131n o kademe i\u00e7in verdi\u011fi makbuz lisans\u0131n\u0131zd\u0131r.',
     n_3: '<b>\u0130ndirip \u00e7al\u0131\u015ft\u0131r\u0131n.</b> <a href="https://github.com/akifoltu-ui/cevap-audit" rel="noopener">github.com/akifoltu-ui/cevap-audit</a>: komut sat\u0131r\u0131, \u00e7evrimd\u0131\u015f\u0131 REST API, Docker. \u0130lk komut: <code>node cevap_audit_v1_0.js selftest</code>.',
     w_h: 'Ne al\u0131rs\u0131n\u0131z',
-    w_t1: 'MOTOR', w_d1: 'motor_hal_v1.6.1, <a href="/cevap/">/cevap/</a> sayfas\u0131n\u0131n sundu\u011fu dosyan\u0131n ayn\u0131s\u0131; SHA-256 de\u011feri y\u00f6ntem notunun Tablo 11\'inde: <a href="https://doi.org/10.5281/zenodo.25607911" rel="noopener">doi:10.5281/zenodo.25607911</a>.',
-    w_t2: 'DENET\u00c7\u0130', w_d2: 'denetci_hal_v1.2, ayr\u0131 yaz\u0131ld\u0131: her h\u00fckm\u00fc makbuzun i\u00e7indeki metinlerden yeniden kurar.',
+    w_t1: 'MOTOR', w_d1: 'motor_hal_v1.7, <a href="/cevap/">/cevap/</a> sayfas\u0131n\u0131n sundu\u011fu dosyan\u0131n ayn\u0131s\u0131; SHA-256 de\u011feri y\u00f6ntem notunun 2. s\u00fcr\u00fcm\u00fcn\u00fcn Tablo 11\'inde: <a href="https://doi.org/10.5281/zenodo.25607910" rel="noopener">doi:10.5281/zenodo.25607910</a> (b\u00fct\u00fcn s\u00fcr\u00fcmler).',
+    w_t2: 'DENET\u00c7\u0130', w_d2: 'denetci_hal_v1.3, ayr\u0131 yaz\u0131ld\u0131: her h\u00fckm\u00fc makbuzun i\u00e7indeki metinlerden yeniden kurar; motor 1.6.1 makbuzlar\u0131 denetci_hal_v1.2 ile denetlenir.',
     w_t3: 'ARAY\u00dcZLER', w_d3: 'komut sat\u0131r\u0131; REST API (<code>POST /audit</code>, <code>POST /verify</code>); getirilen par\u00e7a listeleri; Dockerfile.',
     w_t4: '\u00c7ALI\u015eMA', w_d4: '\u00e7evrimd\u0131\u015f\u0131, model \u00e7a\u011fr\u0131s\u0131 olmadan: metinler sizin makinenizde kal\u0131r.',
-    w_t5: '\u00d6L\u00c7\u00dcLEN', w_d5: 'RAGTruth test b\u00f6l\u00fcm\u00fcn\u00fcn 2700 cevab\u0131nda 2700 makbuzun 2700\'\u00fc y\u00f6ntem notunun kayd\u0131yla bayt bayt ayn\u0131; derleme ortam\u0131nda denetim ba\u015f\u0131na medyan 0,5 ms.',
-    w_not: 'Ye\u015fil, tan\u0131ml\u0131 bir \u00f6zelli\u011fi onaylar: normalle\u015ftirilmi\u015f al\u0131nt\u0131 normalle\u015ftirilmi\u015f kaynakta ge\u00e7er ya da kaynakta ayn\u0131 de\u011fer ve birimde bir say\u0131 vard\u0131r ve cevab\u0131n ba\u011flam s\u00f6zc\u00fc\u011f\u00fcn\u00fcn k\u00f6k\u00fc ona 60 kod noktas\u0131ndan yak\u0131nd\u0131r. C\u00fcmle d\u00fczeyindeki anlam, makbuzdaki konum a\u00e7\u0131larak okunur.',
+    w_t5: '\u00d6L\u00c7\u00dcLEN', w_d5: 'RAGTruth test b\u00f6l\u00fcm\u00fcn\u00fcn 2700 cevab\u0131nda 2700 makbuzun 2700\'\u00fc y\u00f6ntem notunun kayd\u0131yla bayt bayt ayn\u0131; derleme ortam\u0131nda denetim ba\u015f\u0131na medyan 0,6 ms.',
+    w_not: 'Ye\u015fil, tan\u0131ml\u0131 bir \u00f6zelli\u011fi onaylar: normalle\u015ftirilmi\u015f al\u0131nt\u0131 normalle\u015ftirilmi\u015f kaynakta ge\u00e7er ya da kaynakta ayn\u0131 de\u011fer ve birimde bir say\u0131 vard\u0131r ve cevapta yan\u0131ndaki bir s\u00f6zc\u00fc\u011f\u00fcn k\u00f6k\u00fc ona 60 kod noktas\u0131ndan yak\u0131nd\u0131r (0 ile 10 aras\u0131ndaki tam say\u0131larda 30). Tek t\u0131rnak i\u00e7indeki metinler ve yaz\u0131yla yaz\u0131lm\u0131\u015f say\u0131lar denetlenmeyen \u00f6\u011fe olarak listelenir. C\u00fcmle d\u00fczeyindeki anlam, makbuzdaki konum a\u00e7\u0131larak okunur.',
     t_h: 'Lisans ko\u015fullar\u0131',
     t_not: 'A\u015fa\u011f\u0131daki ko\u015fullar\u0131n ba\u011flay\u0131c\u0131 metni \u0130ngilizcedir; depodaki COMMERCIAL-LICENSE.md dosyas\u0131nda da durur.',
     footer_lisans: 'T\u0130CAR\u0130 OLMAYAN KULLANIM SERBEST &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; T\u0130CAR\u0130 L\u0130SANS BU SAYFADA'
