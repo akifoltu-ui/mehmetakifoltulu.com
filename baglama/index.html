@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source-binding receipt checker | Mehmet Akif Oltulu</title>
+<meta name="description" content="Checks a source-binding receipt in your browser: how every sentence of an answer binds to its source, rebuilt from the texts in the receipt.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#07090d; --d2:#0b0e14; --d3:#0f141c; --d4:#131a24;
+  --nc:#f0b35a; --nc2:#ffd08a;
+  --tx:#c9d2dc; --dim:#6f7f90; --bas:#f1f4f8; --tx2:#97a6b6;
+  --line:rgba(240,179,90,.12); --line2:rgba(240,179,90,.26); --cizgi:rgba(151,166,182,.14);
+  --iyi:#18c23a; --iyi-z:rgba(24,194,58,.1); --kritik:#e5484d; --kritik-z:rgba(229,72,77,.1); --gri:#7f8fa1; --gri-z:rgba(127,143,161,.1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:12px;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 78% 0%,rgba(240,150,40,.07),transparent 62%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(24,194,58,.035),transparent 60%)}
+nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(7,9,13,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:var(--bas);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px)}
+.nav-link{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--dim);text-decoration:none}
+.nav-link:hover{color:var(--bas)}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.lang-btn:hover{color:var(--bas);border-color:var(--line2)}
+main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(22px,4vh,40px) clamp(14px,3.5vw,36px) 40px}
+.ust{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.etiket{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.32em;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
+h1{font-weight:300;font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.2;color:var(--bas);margin-bottom:8px}
+.alt{color:var(--tx2);max-width:68ch;font-size:.96rem}
+.rozetler{display:flex;flex-wrap:wrap;gap:10px}
+.rozet{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--iyi);border:1px solid rgba(24,194,58,.35);background:var(--iyi-z);border-radius:10px;padding:9px 12px}
+.rozet.ikinci{color:var(--tx2);border-color:var(--cizgi);background:var(--d2)}
+.rozet svg{width:15px;height:15px;flex:none}
+.kart{background:linear-gradient(180deg,var(--d3),var(--d2));border:1px solid var(--cizgi);border-radius:var(--r)}
+/* adimlar */
+.adimlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:10px;padding:16px;margin-bottom:16px;align-items:center}
+.adim{display:flex;align-items:center;gap:12px;min-width:0;position:relative}
+.adim > div{min-width:0}
+.adim:not(.genel)::after{content:'';position:absolute;right:-6px;top:50%;width:10px;height:1px;background:var(--cizgi)}
+.ikon{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cizgi);color:var(--dim);font-family:var(--mono);font-size:.8rem;background:var(--d2)}
+.adim.ok .ikon{background:var(--iyi);border-color:var(--iyi);color:#04150a}
+.adim.dus .ikon{background:var(--kritik);border-color:var(--kritik);color:#1a0405}
+.adim b{display:block;font-weight:400;font-size:.9rem;color:var(--bas);line-height:1.25}
+.adim small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--dim);margin-top:3px;overflow-wrap:anywhere}
+.adim.ok small{color:var(--iyi)} .adim.dus small{color:var(--kritik)}
+.genel{justify-content:center;text-align:center;border:1px solid var(--cizgi);border-radius:10px;padding:10px 12px;flex-direction:column;gap:2px}
+.genel b{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--tx2)}
+.genel small{white-space:normal}
+.genel.ok{border-color:rgba(24,194,58,.45);background:var(--iyi-z)} .genel.ok b{color:var(--iyi)}
+.genel.dus{border-color:rgba(229,72,77,.5);background:var(--kritik-z)} .genel.dus b{color:var(--kritik)}
+/* ozet satiri */
+.ozet{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:12px;margin-bottom:16px}
+.hukum{padding:18px;display:flex;gap:14px;align-items:flex-start;border-radius:var(--r)}
+.hukum .kalkan{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--gri-z);color:var(--dim)}
+.hukum .kalkan svg{width:24px;height:24px}
+.hukum .ik-ok,.hukum .ik-dus{display:none} .hukum.iyi .ik-bos,.hukum.kotu .ik-bos{display:none} .hukum.iyi .ik-ok{display:block} .hukum.kotu .ik-dus{display:block}
+.hukum b{display:block;font-weight:400;font-size:1.45rem;line-height:1.2;color:var(--bas)}
+.hukum > div{min-width:0}
+.hukum span{display:block;font-size:.84rem;color:var(--tx2);margin-top:8px}
+#hukumKod{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--tx2);border:1px solid var(--cizgi);border-radius:6px;padding:3px 8px;margin-top:8px;overflow-wrap:anywhere}
+.hukum.iyi #hukumKod{color:var(--iyi);border-color:rgba(24,194,58,.4)} .hukum.kotu #hukumKod{color:var(--kritik);border-color:rgba(229,72,77,.45)}
+.hukum code{display:inline-block;margin-top:8px}
+.hukum.iyi{border-color:rgba(24,194,58,.5);background:linear-gradient(180deg,rgba(24,194,58,.09),var(--d2))}
+.hukum.iyi .kalkan{background:var(--iyi);color:#04150a} .hukum.iyi b{color:var(--iyi)}
+.hukum.kotu{border-color:rgba(229,72,77,.55);background:linear-gradient(180deg,rgba(229,72,77,.09),var(--d2))}
+.hukum.kotu .kalkan{background:var(--kritik);color:#1a0405} .hukum.kotu b{color:var(--kritik)}
+.sayi{padding:16px}
+.sayi b{display:block;font-weight:400;font-size:1.55rem;color:var(--bas);line-height:1.1}
+.sayi span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--tx2);margin-top:6px;text-transform:uppercase}
+.sayi small{display:block;font-size:.74rem;color:var(--dim);margin-top:4px}
+.sayi.ok b{color:var(--iyi)} .sayi.dus b{color:var(--kritik)}
+.nasil{padding:16px}
+.nasil b{display:block;font-weight:400;color:var(--bas);font-size:.9rem;margin-bottom:6px}
+.nasil p{font-size:.8rem;color:var(--tx2)}
+/* govde */
+.izgara{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px;align-items:start}
+.panel{padding:18px}
+.panel h2{font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.16em;color:var(--bas);text-transform:uppercase;margin-bottom:14px}
+.panel h2 em{font-style:normal;color:var(--iyi)} .panel h2 em.dus{color:var(--kritik)}
+.birak{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1.5px dashed var(--line2);border-radius:10px;padding:22px 14px;cursor:pointer;background:rgba(240,179,90,.02);transition:.25s}
+.birak:hover,.birak.uzerinde{border-color:var(--nc);background:rgba(240,179,90,.06)}
+.birak svg{width:26px;height:26px;color:var(--nc)}
+.birak b{font-weight:400;color:var(--bas)}
+.birak span{font-size:.78rem;color:var(--tx2)}
+.birak u{color:var(--nc);text-decoration:none}
+#dosyaAdi{font-family:var(--mono);font-size:.64rem;color:var(--dim);margin:8px 0 12px;min-height:1em;word-break:break-all}
+textarea{width:100%;background:var(--d1);border:1px solid var(--cizgi);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.7rem;line-height:1.5;resize:vertical;color:var(--tx2)}
+textarea:focus{border-color:var(--line2)}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:1 1 auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--nc);border-radius:10px;background:var(--nc);color:#0b0703;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--nc2);border-color:var(--nc2)}
+.btn[disabled]{opacity:.45;cursor:wait}
+.btn svg{width:16px;height:16px}
+#hazir{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.64rem;color:var(--tx2);border:1px solid var(--cizgi);border-radius:20px;padding:6px 12px}
+#hazir::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dim)}
+#hazir.ok::before{background:var(--iyi)} #hazir.dus::before{background:var(--kritik)}
+.yerel{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--tx2);border:1px solid rgba(240,179,90,.3);background:rgba(240,179,90,.05);border-radius:10px;padding:11px 13px}
+.yerel svg{flex:none;width:16px;height:16px;color:var(--nc);margin-top:2px}
+.yerel b{font-weight:400;color:var(--nc)}
+.kalemler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.kalem{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--cizgi);border-radius:9px;padding:9px 11px;background:var(--d1);min-width:0}
+.kalem i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--dim)}
+.kalem.gecti{border-color:rgba(24,194,58,.25)} .kalem.gecti i{background:var(--iyi)}
+.kalem.dustu{border-color:rgba(229,72,77,.45);background:var(--kritik-z)} .kalem.dustu i{background:var(--kritik)}
+.kalem div{min-width:0;font-size:.74rem;line-height:1.45}
+.kalem strong{font-family:var(--mono);font-weight:400;color:var(--bas)}
+.kalem .d{font-family:var(--mono);font-size:.66rem;margin-left:6px}
+.kalem.gecti .d{color:var(--iyi)} .kalem.dustu .d{color:var(--kritik)}
+.kalem p{color:var(--dim);font-size:.7rem;word-break:break-word}
+.bos{color:var(--dim);font-size:.82rem;border:1px dashed var(--cizgi);border-radius:10px;padding:18px;text-align:center}
+.tablo{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--cizgi)}
+th{font-family:var(--mono);font-weight:400;font-size:.6rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;background:var(--d1)}
+td.no{font-family:var(--mono);color:var(--dim);width:2.2em}
+td.cumle{color:var(--tx)}
+.etk{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;border-radius:6px;padding:4px 8px;white-space:nowrap;border:1px solid}
+.etk.kabul{color:var(--iyi);border-color:rgba(24,194,58,.4);background:var(--iyi-z)}
+.etk.ret{color:var(--kritik);border-color:rgba(229,72,77,.45);background:var(--kritik-z)}
+.etk.capasiz{color:var(--gri);border-color:rgba(127,143,161,.35);background:var(--gri-z)}
+.dayanak{display:inline-block;font-size:.72rem;border-radius:7px;padding:4px 8px;margin:0 4px 4px 0;border:1px solid var(--cizgi);color:var(--tx2);background:var(--d1);word-break:break-word}
+.dayanak.kabul{border-color:rgba(24,194,58,.3)}
+.dayanak.ret{border-color:rgba(229,72,77,.4);color:#f2a7a9}
+.dayanak.gri{color:var(--dim)}
+footer{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:18px clamp(14px,3.5vw,36px) 36px;border-top:1px solid var(--line);font-size:.74rem;color:var(--dim);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer p{max-width:72ch}
+code{font-family:var(--mono);font-size:.68rem;color:var(--tx2);word-break:break-all}
+.fark{display:block;font-family:var(--mono);font-size:.6rem;color:var(--kritik);margin-top:5px}
+.not{font-size:.78rem;color:var(--tx2);border-left:3px solid var(--kritik);padding:6px 10px;margin:-4px 0 12px;background:var(--kritik-z);border-radius:0 8px 8px 0}
+@media (max-width:1100px){
+  .ozet{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hukum{grid-column:1/-1} .nasil{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .adimlar{grid-template-columns:1fr 1fr}
+  .adim::after{display:none}
+  .genel{grid-column:1/-1}
+  .izgara{grid-template-columns:1fr}
+  .nav-link.genis{display:none}
+}
+@media (max-width:560px){
+  .adimlar{grid-template-columns:1fr}
+  .ozet{grid-template-columns:1fr 1fr}
+  .kalemler{grid-template-columns:1fr}
+  #cumleler thead{display:none}
+  #cumleler,#cumleler tbody,#cumleler tr,#cumleler td{display:block}
+  #cumleler tr{border-bottom:1px solid var(--cizgi);padding:10px 0}
+  #cumleler td{border:0;padding:3px 0}
+  #cumleler td.no{display:inline-block;width:auto;margin-right:8px}
+  #cumleler td:nth-child(2){display:inline-block}
+  .rozetler{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+<nav>
+  <a href="/" class="logo">M.A.<span>OLTULU</span></a>
+  <div class="nav-links">
+    <a href="#ozet" class="nav-link genis" data-i18n="nav_ozet">SUMMARY</a>
+    <a href="#kalemlerBolum" class="nav-link genis" data-i18n="nav_kalem">CHECKS</a>
+    <a href="#cumleBolum" class="nav-link genis" data-i18n="nav_cumle">SENTENCES</a>
+    <a href="/cevap/" class="nav-link" data-i18n="nav_cevap">ANSWER AUDITOR</a>
+    <button class="lang-btn" id="langBtn" type="button">&#127760; TR</button>
+  </div>
+</nav>
+<main>
+  <div class="ust">
+    <div>
+      <span class="etiket" data-i18n="etiket">// SOURCE-BINDING RECEIPT CHECKER</span>
+      <h1 data-i18n="baslik">Verify a source-binding receipt in one click</h1>
+      <p class="alt" data-i18n="alt">Drop the receipt. This page rebuilds how every sentence binds to its source and checks the seal, right in your browser.</p>
+    </div>
+    <div class="rozetler">
+      <span class="rozet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="rozet_yerel">LOCAL PROCESSING · DATA STAYS IN YOUR BROWSER</span></span>
+      <span class="rozet ikinci" data-i18n="rozet_muhur">SHA-256 SEALED</span>
+    </div>
+  </div>
+
+  <section class="kart adimlar" id="adimlar" aria-label="steps">
+    <div class="adim" id="a1"><span class="ikon">1</span><div><b data-i18n="a1">Receipt read</b><small data-i18n="bekliyor">Waiting</small></div></div>
+    <div class="adim" id="a2"><span class="ikon">2</span><div><b data-i18n="a2">Seal</b><small data-i18n="bekliyor">Waiting</small></div></div>
+    <div class="adim" id="a3"><span class="ikon">3</span><div><b data-i18n="a3">Source binding</b><small data-i18n="bekliyor">Waiting</small></div></div>
+    <div class="adim genel" id="a4"><b data-i18n="a4_bekliyor">OVERALL: WAITING</b><small></small></div>
+  </section>
+
+  <section class="ozet" id="ozet">
+    <div class="kart hukum" id="hukum" aria-live="polite">
+      <span class="kalkan" aria-hidden="true"><svg class="ik-bos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><svg class="ik-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><svg class="ik-dus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></span>
+      <div><b id="hukumBas" data-i18n="hukum_bos">Waiting for a receipt</b><code id="hukumKod" hidden></code><span id="hukumAlt" data-i18n="hukum_bos_alt">Load a receipt file or paste its JSON, then press Check.</span></div>
+    </div>
+    <div class="kart sayi" id="s1"><b>—</b><span data-i18n="k_kalem">Checks</span><small data-i18n="k_kalem_alt">passed</small></div>
+    <div class="kart sayi" id="s2"><b>—</b><span data-i18n="k_bagli">In source</span><small data-i18n="k_bagli_alt">sentences bound</small></div>
+    <div class="kart sayi" id="s3"><b>—</b><span data-i18n="k_cumle">Sentences</span><small data-i18n="k_cumle_alt">rebuilt from scratch</small></div>
+    <div class="kart sayi" id="s4"><b>—</b><span data-i18n="k_birim">Source units</span><small data-i18n="k_birim_alt">rebuilt from scratch</small></div>
+    <div class="kart nasil"><b data-i18n="nasil_baslik">How does it work?</b><p data-i18n="nasil">Each sentence's support in the source is computed again from the texts in the receipt; the receipt passes when the result matches the receipt exactly and its SHA-256 seal holds.</p></div>
+  </section>
+
+  <div class="izgara">
+    <section class="kart panel">
+      <h2 data-i18n="yukle_baslik">Receipt record (JSON)</h2>
+      <label class="birak" id="birak" for="dosya" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>
+        <b data-i18n="dosya_yukle">Upload a file</b>
+        <span><span data-i18n="surukle">Drag a JSON receipt here or</span> <u data-i18n="sec">browse</u></span>
+      </label>
+      <input type="file" id="dosya" accept=".json,.jsonl,application/json" hidden>
+      <div id="dosyaAdi"></div>
+      <textarea id="makbuz" rows="8" spellcheck="false" data-i18n-ph="yapistir_ph"></textarea>
+      <div class="satir">
+        <button id="denetle" class="btn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-i18n="denetle">Check</span></button>
+        <span id="hazir" role="status"></span>
+      </div>
+      <p class="yerel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span><b data-i18n="yerel_b">Local computation:</b> <span data-i18n="yerel">the data is processed on this page and stays in your browser.</span></span></p>
+    </section>
+
+    <section class="kart panel">
+      <div id="kalemlerBolum">
+        <h2><span data-i18n="kalemler_baslik">Checks</span> <em id="kalemSayac"></em></h2>
+        <div class="kalemler" id="kalemler"><div class="bos" data-i18n="bos_kalem">The checks appear here after a receipt is checked.</div></div>
+      </div>
+      <div id="cumleBolum">
+        <h2 data-i18n="cumleler_baslik">Sentences and their support in the source</h2>
+        <p class="not" id="farkNot" hidden></p>
+        <div class="tablo"><table id="cumleler"><thead><tr><th>#</th><th data-i18n="th_karar">Decision</th><th data-i18n="th_cumle">Sentence</th><th class="dayanak-th" data-i18n="th_dayanak">Support in the source</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p><span data-i18n="yontem">Method note:</span> <a href="https://doi.org/10.5281/zenodo.25607910">doi:10.5281/zenodo.25607910</a> · <span data-i18n="kurallar">Rules: pre-registration A3 · checker</span> <a href="baglama_denetci_v1.js">baglama_denetci_v1.js</a></p>
+  <p><span data-i18n="sozluk">Dictionary: SCOWL / hunspell en_US (Kevin Atkinson and others). Full copyright notices:</span> <a href="en_US_LISANS.txt">en_US_LISANS.txt</a>. The UK Advanced Cryptics Dictionary: Copyright (c) J Ross Beresford 1993-1999. All Rights Reserved.</p>
+  <p>© 2026 Mehmet Akif Oltulu</p>
+</footer>
+<script src="veri_hal_v1.js"></script>
+<script src="denetci_hal_v1_3.js"></script>
+<script src="baglama_denetci_v1.js"></script>
+<script src="baglama_tarayici_v1.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const B = globalThis.BAGLAMA_DENETCI, BT = globalThis.BAGLAMA_TARAYICI, $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+  const METIN = {
+    en: {
+      nav_ozet: 'SUMMARY', nav_kalem: 'CHECKS', nav_cumle: 'SENTENCES', nav_cevap: 'ANSWER AUDITOR', dil_dugme: 'Türkçe',
+      etiket: '// SOURCE-BINDING RECEIPT CHECKER', baslik: 'Verify a source-binding receipt in one click',
+      alt: 'Drop the receipt. This page rebuilds how every sentence binds to its source and checks the seal, right in your browser.',
+      rozet_yerel: 'LOCAL PROCESSING · DATA STAYS IN YOUR BROWSER', rozet_muhur: 'SHA-256 SEALED',
+      a1: 'Receipt read', a2: 'Seal', a3: 'Source binding',
+      bekliyor: 'Waiting', sinanmadi: 'Not reached', dustu: 'Failed',
+      a1_ok: 'Format and inputs consistent', a2_ok: 'SHA-256 matches', a3_ok: '{c} sentences, {b} units rebuilt',
+      a4_bekliyor: 'OVERALL: WAITING', a4_gecti: 'OVERALL: PASSED', a4_dustu: 'OVERALL: FAILED',
+      hukum_bos: 'Waiting for a receipt', hukum_bos_alt: 'Load a receipt file or paste its JSON, then press Check.',
+      gecti_buyuk: 'PASSED', dustu_buyuk: 'FAILED',
+      gecti_alt: 'The body was rebuilt from scratch and matches the receipt exactly; the seal holds.', dusen_kalem: 'Failed check: {k}.',
+      k_kalem: 'Checks', k_kalem_alt: 'passed', k_bagli: 'In source', k_bagli_alt: 'sentences bound',
+      k_cumle: 'Sentences', k_cumle_alt: 'rebuilt from scratch', k_birim: 'Source units', k_birim_alt: 'rebuilt from scratch', k_makbuz: 'Receipts', k_gecen: 'Passed', k_dusen: 'Failed', k_coklu_alt: 'in this file',
+      nasil_baslik: 'How does it work?',
+      nasil: 'Each sentence\u2019s support in the source is computed again from the texts in the receipt; the receipt passes when the result matches the receipt exactly and its SHA-256 seal holds.',
+      d_VERIFIED_CONDITIONAL: 'Every checked sentence is bound to the source.',
+      d_UNSUPPORTED_PRIOR: 'At least one sentence has no support in the source.',
+      d_PARTIAL_BLIND_SPOT: 'Some sentences have nothing to check; the rest are bound to the source.',
+      d_MODEL_MISMATCH_RISK: 'The rules were measured on structured data (Data2txt); this receipt\u2019s task type is different.',
+      d_TAMPERED_OR_INVALID: 'The receipt was altered or does not match its texts.',
+      yukle_baslik: 'Receipt record (JSON)', dosya_yukle: 'Upload a file', surukle: 'Drag a JSON receipt here or', sec: 'browse',
+      yapistir_ph: 'or paste the receipt JSON here (several lines: JSONL)', denetle: 'Check',
+      hazirlaniyor: 'Loading the dictionary…', hazir: 'Ready', denetleniyor: 'Checking…', bitti: 'Done', okunamadi: 'Could not read: {e}', yuklenemedi: 'Could not load: {e}', secilen: 'Selected: {a} ({b} KB)',
+      yerel_b: 'Local computation:', yerel: 'the data is processed on this page and stays in your browser.',
+      kalemler_baslik: 'Checks', kalem_sayac: '· {g}/{n} passed', bos_kalem: 'The checks appear here after a receipt is checked.',
+      gecti_k: 'passed', dustu_k: 'failed', kalem_s: 'checks', fark_not: 'The receipt failed, so the decisions below were recomputed from its texts; rows that differ from the receipt are marked.', makbuzda: 'receipt says: {k}',
+      cumleler_baslik: 'Sentences and their support in the source', th_karar: 'Decision', th_cumle: 'Sentence', th_dayanak: 'Support in the source',
+      karar_kabul: 'IN SOURCE', karar_capasiz: 'NOTHING TO CHECK', karar_ret_yok: 'NOT IN SOURCE', karar_ret_daginik: 'SCATTERED', karar_ret_esleme: 'MISMATCH',
+      dayanak_birim: 'unit {u}', yok: 'Not in the source: {x}', daginik: 'The anchors do not fit within three source units', esleme: 'The number and the name do not match in one unit', capa_yok: 'No name, number or quote to check',
+      coklu: '{g}/{n} receipts passed', coklu_cumle: 'Sentence details are shown for a single receipt.',
+      yontem: 'Method note:', kurallar: 'Rules: pre-registration A3 · checker', sozluk: 'Dictionary: SCOWL / hunspell en_US (Kevin Atkinson and others). Full copyright notices:'
+    },
+    tr: {
+      nav_ozet: 'ÖZET', nav_kalem: 'KALEMLER', nav_cumle: 'CÜMLELER', nav_cevap: 'CEVAP DENETÇİSİ', dil_dugme: 'English',
+      etiket: '// BAĞLAMA MAKBUZU DENETÇİSİ', baslik: 'Kaynak bağlama makbuzunu tek tıkla doğrulayın',
+      alt: 'Makbuzu bırakın. Sayfa her cümlenin kaynağa bağlanışını baştan kurar ve mührü sınar; hepsi bu tarayıcıda.',
+      rozet_yerel: 'YEREL İŞLEM · VERİ TARAYICIDA KALIR', rozet_muhur: 'SHA-256 MÜHÜRLÜ',
+      a1: 'Makbuz okundu', a2: 'Mühür', a3: 'Kaynak bağlaması',
+      bekliyor: 'Bekliyor', sinanmadi: 'Sınanmadı', dustu: 'Düştü',
+      a1_ok: 'Biçim ve girdiler tutarlı', a2_ok: 'SHA-256 tutuyor', a3_ok: '{c} cümle, {b} birim baştan kuruldu',
+      a4_bekliyor: 'GENEL DURUM: BEKLİYOR', a4_gecti: 'GENEL DURUM: GEÇTİ', a4_dustu: 'GENEL DURUM: DÜŞTÜ',
+      hukum_bos: 'Makbuz bekleniyor', hukum_bos_alt: 'Makbuz dosyasını yükleyin ya da JSON metnini yapıştırın, sonra Denetle\u2019ye basın.',
+      gecti_buyuk: 'GEÇTİ', dustu_buyuk: 'DÜŞTÜ',
+      gecti_alt: 'Gövde baştan kuruldu ve makbuzla birebir aynı; mühür tutuyor.', dusen_kalem: 'Düşen kalem: {k}.',
+      k_kalem: 'Kalem', k_kalem_alt: 'geçti', k_bagli: 'Kaynakta var', k_bagli_alt: 'cümle bağlandı',
+      k_cumle: 'Cümle', k_cumle_alt: 'baştan kuruldu', k_birim: 'Kaynak birimi', k_birim_alt: 'baştan kuruldu', k_makbuz: 'Makbuz', k_gecen: 'Geçen', k_dusen: 'Düşen', k_coklu_alt: 'bu dosyada',
+      nasil_baslik: 'Nasıl çalışır?',
+      nasil: 'Her cümlenin kaynaktaki dayanağı makbuzdaki metinlerden yeniden hesaplanır; sonuç makbuzla birebir aynıysa ve SHA-256 mührü tutuyorsa makbuz geçer.',
+      d_VERIFIED_CONDITIONAL: 'Kontrol edilen her cümle kaynağa bağlandı.',
+      d_UNSUPPORTED_PRIOR: 'En az bir cümlenin kaynakta dayanağı yok.',
+      d_PARTIAL_BLIND_SPOT: 'Bazı cümlelerde kontrol edilecek öğe yok; kalanlar kaynağa bağlandı.',
+      d_MODEL_MISMATCH_RISK: 'Kurallar yapılandırılmış veride (Data2txt) ölçüldü; bu makbuzun görev türü farklı.',
+      d_TAMPERED_OR_INVALID: 'Makbuz bozulmuş ya da metinleriyle uyuşmuyor.',
+      yukle_baslik: 'Makbuz kaydı (JSON)', dosya_yukle: 'Dosya yükle', surukle: 'JSON makbuz dosyasını buraya sürükleyin ya da', sec: 'seçin',
+      yapistir_ph: 'ya da makbuz JSON metnini buraya yapıştırın (birden çok satır: JSONL)', denetle: 'Denetle',
+      hazirlaniyor: 'Sözlük yükleniyor…', hazir: 'Hazır', denetleniyor: 'Denetleniyor…', bitti: 'Bitti', okunamadi: 'Okunamadı: {e}', yuklenemedi: 'Yüklenemedi: {e}', secilen: 'Seçilen: {a} ({b} KB)',
+      yerel_b: 'Yerel hesap:', yerel: 'veriler bu sayfada işlenir ve tarayıcınızda kalır.',
+      kalemler_baslik: 'Denetim kalemleri', kalem_sayac: '· {g}/{n} geçti', bos_kalem: 'Kalemler, bir makbuz denetlendikten sonra burada görünür.',
+      gecti_k: 'geçti', dustu_k: 'düştü', kalem_s: 'kalem', fark_not: 'Makbuz düştüğü için aşağıdaki kararlar metinlerinden baştan hesaplandı; makbuzdakinden farklı satırlar işaretli.', makbuzda: 'makbuzda: {k}',
+      cumleler_baslik: 'Cümleler ve kaynaktaki dayanakları', th_karar: 'Karar', th_cumle: 'Cümle', th_dayanak: 'Kaynaktaki dayanak',
+      karar_kabul: 'KAYNAKTA VAR', karar_capasiz: 'ÇAPA YOK', karar_ret_yok: 'KAYNAKTA YOK', karar_ret_daginik: 'DAĞINIK', karar_ret_esleme: 'EŞLEŞMİYOR',
+      dayanak_birim: 'birim {u}', yok: 'Kaynakta yok: {x}', daginik: 'Çapalar en çok 3 birimde toplanamıyor', esleme: 'Sayı ile ad aynı birimde eşleşmiyor', capa_yok: 'Kontrol edilecek ad, sayı ya da alıntı yok',
+      coklu: '{g}/{n} makbuz geçti', coklu_cumle: 'Cümle ayrıntısı tek makbuzda gösterilir.',
+      yontem: 'Yöntem notu:', kurallar: 'Kurallar: ön-kayıt A3 · denetçi', sozluk: 'Sözlük: SCOWL / hunspell en_US (Kevin Atkinson ve diğerleri). Telif bildirimlerinin tamamı:'
+    }
+  };
+  let dil = 'en';
+  try { const q = localStorage.getItem('mao-lang'); if (q === 'tr' || q === 'en') dil = q; else if ((navigator.language || '').toLowerCase().startsWith('tr')) dil = 'tr'; } catch (e) {}
+  const t = (k, v) => { let s = METIN[dil][k]; if (s === undefined) s = METIN.en[k] !== undefined ? METIN.en[k] : k; if (v) for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(String(b)); return s; };
+  const el = (ad, sinif, metin) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (metin !== undefined) e.textContent = metin; return e; };
+
+  const ADIMLAR = [
+    { id: 'a1', kalem: ['surum', 'girdi'] },
+    { id: 'a2', kalem: ['muhur'] },
+    { id: 'a3', kalem: ['yeniden', 'tanik', 'govde'] },
+  ];
+  let O = null, son = null, durumAnahtar = 'hazirlaniyor', durumEk = {};
+
+  function durumYaz(k, ek, sinif) { durumAnahtar = k; durumEk = ek || {}; const h = $('#hazir'); h.textContent = t(k, durumEk); h.className = sinif || ''; }
+
+  function adimSifirla() {
+    for (const a of ADIMLAR) { const e = $('#' + a.id); e.className = 'adim'; e.querySelector('.ikon').textContent = a.id.slice(1); e.querySelector('small').textContent = t('bekliyor'); }
+    const g = $('#a4'); g.className = 'adim genel'; g.querySelector('b').textContent = t('a4_bekliyor'); g.querySelector('small').textContent = '';
+  }
+  function sayiKart(id, deger, durum) { const e = $('#' + id); e.className = 'kart sayi' + (durum ? ' ' + durum : ''); e.querySelector('b').textContent = deger; }
+
+  function tekGoster(kayit, d, kurulan) {
+    const kalem = d.kalem, bul = (ad) => kalem.find((k) => k.ad === ad);
+    const g = kayit && kayit.makbuz && kayit.makbuz.govde;
+    const govdeDustu = !d.gecti, gt = govdeDustu ? kurulan : g;   // gt: tabloda ve sayilarda gosterilen; makbuz dustuyse metinlerinden bastan kurulan govde (girdi tutmuyorsa yok)
+    const cumleSay = gt && Array.isArray(gt.cumleler) ? gt.cumleler.length : 0, birimSay = gt && Array.isArray(gt.birimler) ? gt.birimler.length : 0;
+    for (const a of ADIMLAR) {
+      const e = $('#' + a.id), ks = kalem.filter((k) => a.kalem.includes(k.ad)), ikon = e.querySelector('.ikon'), alt = e.querySelector('small');
+      if (!ks.length) { e.className = 'adim'; ikon.textContent = a.id.slice(1); alt.textContent = t('sinanmadi'); continue; }
+      const dus = ks.filter((k) => k.durum !== 'gecti');
+      if (dus.length) { e.className = 'adim dus'; ikon.textContent = '\u2715'; alt.textContent = dus.length === 1 ? t('dustu') + ': ' + dus[0].ad : t('dustu') + ' · ' + dus.length + ' ' + t('kalem_s'); alt.title = dus.map((k) => k.ad).join(', '); }
+      else {
+        e.className = 'adim ok'; ikon.textContent = '\u2713';
+        alt.textContent = a.id === 'a1' ? t('a1_ok') : a.id === 'a2' ? t('a2_ok') : t('a3_ok', { c: cumleSay, b: birimSay });
+      }
+    }
+    const ge = $('#a4'); ge.className = 'adim genel ' + (d.gecti ? 'ok' : 'dus');
+    ge.querySelector('b').textContent = (d.gecti ? t('a4_gecti') : t('a4_dustu')); ge.querySelector('small').textContent = d.durum;
+    const h = $('#hukum'); h.className = 'kart hukum ' + (d.gecti ? 'iyi' : 'kotu');
+    const dusenler = kalem.filter((k) => k.durum !== 'gecti').map((k) => k.ad);
+    $('#hukumBas').textContent = d.gecti ? t('gecti_buyuk') : t('dustu_buyuk'); const kod = $('#hukumKod'); kod.textContent = d.durum; kod.hidden = false;
+    const aciklama = METIN.en['d_' + d.durum] !== undefined ? ' ' + t('d_' + d.durum) : ''; $('#hukumAlt').textContent = (d.gecti ? t('gecti_alt') : t('dusen_kalem', { k: dusenler.join(', ') })) + aciklama;
+    const gecenK = kalem.filter((k) => k.durum === 'gecti').length, bagli = gt && Array.isArray(gt.cumleler) ? gt.cumleler.filter((c) => c.karar === 'kabul').length : null;
+    sayiKart('s1', gecenK + '/' + kalem.length, gecenK === kalem.length ? 'ok' : 'dus');
+    sayiKart('s2', bagli === null ? '—' : String(bagli), '');
+    sayiKart('s3', gt ? String(cumleSay) : '—', ''); sayiKart('s4', gt ? String(birimSay) : '—', '');
+    $('#s1 span').textContent = t('k_kalem'); $('#s1 small').textContent = t('k_kalem_alt'); $('#s2 span').textContent = t('k_bagli'); $('#s2 small').textContent = t('k_bagli_alt');
+    $('#s3 span').textContent = t('k_cumle'); $('#s3 small').textContent = t('k_cumle_alt'); $('#s4 span').textContent = t('k_birim'); $('#s4 small').textContent = t('k_birim_alt');
+    kalemYaz(kalem);
+    const cb = $('#cumleler tbody'); cb.textContent = '';
+    const cevap = kayit && kayit.girdi_metin && Array.from(String(kayit.girdi_metin.cevap || '')), kaynak = kayit && kayit.girdi_metin && Array.from(String(kayit.girdi_metin.kaynak || ''));
+    $('#farkNot').hidden = !(govdeDustu && gt); $('#farkNot').textContent = t('fark_not');
+    if (gt && Array.isArray(gt.cumleler) && cevap) {
+      const parca = (x) => { const s = kaynak.slice(x[0], x[1]).join('').replace(/\s+/g, ' ').trim(); return Array.from(s).length > 64 ? Array.from(s).slice(0, 64).join('') + '…' : s; };
+      gt.cumleler.forEach((c, i) => {
+        const mk = g && Array.isArray(g.cumleler) ? g.cumleler[i] : null, farkli = govdeDustu && (!mk || mk.karar !== c.karar || B.kanonik(mk.konum) !== B.kanonik(c.konum));
+        const tr = el('tr'); tr.appendChild(el('td', 'no', String(i)));
+        const ret = String(c.karar).startsWith('ret'), sinif = c.karar === 'kabul' ? 'kabul' : ret ? 'ret' : 'capasiz';
+        const td1 = el('td'); const etk = el('span', 'etk ' + sinif, t('karar_' + c.karar)); etk.title = c.karar; td1.appendChild(etk); if (farkli) td1.appendChild(el('span', 'fark', t('makbuzda', { k: mk ? t('karar_' + mk.karar) : '—' }))); tr.appendChild(td1);
+        tr.appendChild(el('td', 'cumle', cevap.slice(c.konum[0], c.konum[1]).join('')));
+        const td3 = el('td', 'dayanak-td');
+        const capa = (j) => { const a = c.capalar[j]; return '\u00ab' + cevap.slice(a.konum[0], a.konum[1]).join('') + '\u00bb'; };
+        if (c.tanik && Array.isArray(c.tanik.birimler)) for (const u of c.tanik.birimler) td3.appendChild(el('span', 'dayanak kabul', t('dayanak_birim', { u }) + ': ' + parca(gt.birimler[u])));
+        else if (c.eksik) td3.appendChild(el('span', 'dayanak ret', t('yok', { x: c.eksik.map(capa).join(', ') })));
+        else if (c.karar === 'ret_daginik') td3.appendChild(el('span', 'dayanak ret', t('daginik')));
+        else if (c.karar === 'ret_esleme') td3.appendChild(el('span', 'dayanak ret', t('esleme')));
+        else td3.appendChild(el('span', 'dayanak gri', t('capa_yok')));
+        tr.appendChild(td3); cb.appendChild(tr);
+      });
+      $('#cumleBolum').hidden = false;
+    } else $('#cumleBolum').hidden = true;
+  }
+  function kalemYaz(kalem) {
+    const kb = $('#kalemler'); kb.textContent = '';
+    const gecen = kalem.filter((k) => k.durum === 'gecti').length, say = $('#kalemSayac');
+    say.textContent = t('kalem_sayac', { g: gecen, n: kalem.length }); say.className = gecen === kalem.length ? '' : 'dus';
+    for (const k of kalem) {
+      const d = el('div', 'kalem ' + (k.durum === 'gecti' ? 'gecti' : 'dustu')); d.appendChild(el('i'));
+      const ic = el('div'); const st = el('strong', '', k.ad); ic.appendChild(st); ic.appendChild(el('span', 'd', k.durum === 'gecti' ? t('gecti_k') : t('dustu_k')));
+      ic.appendChild(el('p', '', String(k.ayrinti))); d.appendChild(ic); kb.appendChild(d);
+    }
+  }
+  function cokGoster(sonuclar) {
+    const n = sonuclar.length, gecti = sonuclar.filter((x) => x.d.gecti).length, say = {};
+    for (const x of sonuclar) say[x.d.durum] = (say[x.d.durum] || 0) + 1;
+    adimSifirla();
+    const ge = $('#a4'); ge.className = 'adim genel ' + (gecti === n ? 'ok' : 'dus'); ge.querySelector('b').textContent = gecti === n ? t('a4_gecti') : t('a4_dustu'); ge.querySelector('small').textContent = t('coklu', { g: gecti, n });
+    const h = $('#hukum'); h.className = 'kart hukum ' + (gecti === n ? 'iyi' : 'kotu');
+    $('#hukumBas').textContent = t('coklu', { g: gecti, n }); $('#hukumKod').hidden = true; $('#hukumAlt').textContent = Object.entries(say).map(([k, v]) => k + ' ' + v).join(' · ');
+    sayiKart('s1', String(n), ''); $('#s1 span').textContent = t('k_makbuz'); $('#s1 small').textContent = t('k_coklu_alt');
+    sayiKart('s2', String(gecti), gecti ? 'ok' : ''); $('#s2 span').textContent = t('k_gecen'); $('#s2 small').textContent = t('k_coklu_alt');
+    sayiKart('s3', String(n - gecti), n - gecti ? 'dus' : ''); $('#s3 span').textContent = t('k_dusen'); $('#s3 small').textContent = t('k_coklu_alt');
+    sayiKart('s4', '—', ''); $('#s4 span').textContent = t('k_birim'); $('#s4 small').textContent = t('coklu_cumle');
+    const dusen = []; for (const x of sonuclar) if (!x.d.gecti) for (const k of x.d.kalem.filter((y) => y.durum !== 'gecti')) if (dusen.length < 12) dusen.push({ ad: k.ad, durum: 'dustu', ayrinti: (x.id ? x.id + ': ' : '') + k.ayrinti });
+    kalemYaz(dusen.length ? dusen : []); if (!dusen.length) { $('#kalemler').appendChild(el('div', 'bos', t('coklu', { g: gecti, n }))); $('#kalemSayac').textContent = ''; }
+    $('#cumleBolum').hidden = true;
+  }
+  function goster(s) { if (!s) return; if (s.tur === 'tek') tekGoster(s.kayit, s.d, s.kurulan); else cokGoster(s.sonuclar); }
+
+  function setLang(d) {
+    dil = d; document.documentElement.lang = d;
+    $$('[data-i18n]').forEach((e) => { const m = METIN[dil][e.getAttribute('data-i18n')]; if (typeof m === 'string') e.textContent = m; });
+    $$('[data-i18n-ph]').forEach((e) => { e.placeholder = t(e.getAttribute('data-i18n-ph')); });
+    $('#langBtn').innerHTML = '&#127760; ' + (d === 'en' ? 'TR' : 'EN'); $('#langBtn').setAttribute('aria-label', t('dil_dugme'));
+    document.title = (d === 'en' ? 'Source-binding receipt checker' : 'Bağlama makbuzu denetçisi') + ' | Mehmet Akif Oltulu';
+    try { localStorage.setItem('mao-lang', d); } catch (e) {}
+    $('#hazir').textContent = t(durumAnahtar, durumEk);
+    if (son) goster(son); else adimSifirla();
+  }
+  $('#langBtn').addEventListener('click', () => setLang(dil === 'en' ? 'tr' : 'en'));
+  setLang(dil); durumYaz('hazirlaniyor');
+
+  try {
+    const al = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r; };
+    const [aff, dic] = await Promise.all([al('en_US.aff').then((r) => r.arrayBuffer()), al('en_US.dic').then((r) => r.arrayBuffer())]);
+    O = await BT.ortamKur(new Uint8Array(aff), new Uint8Array(dic), globalThis.HAL_DENETCI, globalThis.HAL_HEDEF);
+    globalThis.BAGLAMA_ORTAM = O;
+    durumYaz('hazir', {}, 'ok'); $('#denetle').disabled = false;
+  } catch (e) { durumYaz('yuklenemedi', { e: e.message }, 'dus'); return; }
+
+  const dosyaOku = async (f) => { if (!f) return; $('#makbuz').value = await f.text(); $('#dosyaAdi').textContent = t('secilen', { a: f.name, b: (f.size / 1024).toFixed(1) }); };
+  $('#dosya').addEventListener('change', (ev) => dosyaOku(ev.target.files[0]));
+  const bz = $('#birak');
+  bz.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); $('#dosya').click(); } });
+  bz.addEventListener('dragover', (ev) => { ev.preventDefault(); bz.classList.add('uzerinde'); });
+  bz.addEventListener('dragleave', () => bz.classList.remove('uzerinde'));
+  bz.addEventListener('drop', (ev) => { ev.preventDefault(); bz.classList.remove('uzerinde'); dosyaOku(ev.dataTransfer.files[0]); });
+
+  async function denetleMetin(metin) {
+    const satirlar = metin.split('\n').map((s) => s.trim()).filter(Boolean);
+    if (satirlar.length > 1 && satirlar.every((s) => s.startsWith('{'))) {
+      const sonuclar = [];
+      for (const s of satirlar) { let kayit = null, d; try { kayit = JSON.parse(s); d = await B.denetle(kayit, O); } catch (e) { d = { gecti: false, durum: 'TAMPERED_OR_INVALID', kalem: [{ ad: 'okuma', durum: 'dustu', ayrinti: e.message }] }; } sonuclar.push({ id: kayit && kayit.id, d }); }
+      son = { tur: 'cok', sonuclar };
+    } else {
+      const kayit = JSON.parse(metin), d = await B.denetle(kayit, O); let kurulan = null;
+      const girdiTamam = d.kalem.some((k) => k.ad === 'girdi' && k.durum === 'gecti');
+      if (girdiTamam && !d.gecti) {   // arayuz icin: makbuzdaki metinlerden bastan kurulan gercek kararlar
+        try { kurulan = (await B.yenidenKur(kayit.girdi_metin, kayit.makbuz.govde.girdi.gorev, kayit.v17, O)).govde; } catch (e) { kurulan = null; }
+      }
+      son = { tur: 'tek', kayit, d, kurulan };
+    }
+    goster(son); return son;
+  }
+  globalThis.BAGLAMA_SAYFA = { denetleMetin, setLang };
+  $('#denetle').addEventListener('click', async () => {
+    const btn = $('#denetle'); btn.disabled = true; durumYaz('denetleniyor');
+    try { const s = await denetleMetin($('#makbuz').value.trim()); const ok = s.tur === 'tek' ? s.d.gecti : s.sonuclar.every((x) => x.d.gecti); durumYaz('bitti', {}, ok ? 'ok' : 'dus'); }
+    catch (e) { durumYaz('okunamadi', { e: e.message }, 'dus'); }
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
