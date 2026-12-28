@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break the wall: a bound you cannot cross | Mehmet Akif Oltulu</title>
+<meta name="description" content="Drag points on the complex plane, or release a bot, and try to push a power sum below a certified bound. You cannot. Every attempt ends with an exact, rounding-free receipt that anyone can re-check in their own browser.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/yokluk/">
+<meta property="og:title" content="Break the wall: a bound you cannot cross">
+<meta property="og:description" content='"We looked and did not find" is not a proof. Try to beat a certified lower bound in your browser — every failure is certified, with exact arithmetic.'>
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/yokluk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mehmet Akif Oltulu">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<!-- GIZLILIK: ucuncu taraf yazitipi istegi YOK. Dosyalar yazitipi/ altindan
+     okunur; yoksa tarayici sessizce sistem yazitipine duser. Hicbir istek disariya gitmez. -->
+<!-- YAZITIPI: dosyalar yazitipi/ altina konulunca asagidaki iki satirin
+     yorumunu kaldir (<!-- ve --> isaretlerini sil). Kurulum: yazitipi/kur.ps1
+     Simdiki halde sayfa sistem yazitipini kullanir; konsol temiz, istek sifir. -->
+<!-- YAZITIPI BASLANGIC
+<style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 500;font-display:swap;
+  src:url('yazitipi/space-grotesk.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:200 400;font-display:swap;
+  src:url('yazitipi/jetbrains-mono.woff2') format('woff2')}
+</style>
+YAZITIPI BITIS -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --d1:#07090d; --d2:#0b0e14; --d3:#0e121a;
+  --nc:#f0b35a; --nc2:#ffd08a; --altin:#d28e05; --mavi:#338ced;
+  --tx:#c9d2dc; --dim:#6f7f90; --bas:#f1f4f8; --tx2:#97a6b6; --tx3:#7f8fa1;
+  --line:rgba(240,179,90,.12); --line2:rgba(240,179,90,.26);
+  --iyi:#0aac23; --kritik:#dc3c3d; --muhur:#2ec4b6;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono','Segoe UI Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--d1);color:var(--tx);font-family:'Space Grotesk','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(240,179,90,.25);color:#fff}
+a{color:var(--nc)}
+:focus-visible{outline:2px solid var(--nc);outline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 78% 8%,rgba(240,150,40,.08),transparent 62%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(51,140,237,.04),transparent 60%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,46px);background:rgba(7,9,13,.66);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:.9rem;font-weight:400;letter-spacing:.3em;color:#f1f4f8;text-decoration:none}
+.logo span{color:var(--dim)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-link{font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.24em;color:var(--dim);text-decoration:none;transition:color .35s}
+.nav-link:hover{color:#f1f4f8}
+.lang-btn{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);background:transparent;border:1px solid var(--line);padding:7px 12px;cursor:pointer;transition:.35s}
+.lang-btn:hover{color:#f1f4f8;border-color:var(--line2)}
+section{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(54px,8vh,88px) clamp(18px,5vw,40px)}
+.section-tag{display:block;font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.42em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.section-title{font-weight:300;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.2;color:#f3f5f8;margin-bottom:14px}
+.section-sub{font-size:clamp(.9rem,2vw,1rem);color:var(--tx2);max-width:74ch;margin-bottom:clamp(22px,3.5vh,34px);line-height:1.85}
+.divider{position:relative;z-index:3;height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.btn{display:inline-block;font-family:var(--mono);font-weight:300;font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:1px solid;cursor:pointer;transition:.45s cubic-bezier(.16,1,.3,1);background:none}
+.btn-primary{color:#0b0703;background:var(--nc);border-color:var(--nc)}
+.btn-primary:hover{background:var(--nc2);border-color:var(--nc2)}
+.btn-secondary{color:var(--tx);border-color:var(--line2);background:rgba(240,179,90,.03)}
+.btn-secondary:hover{color:#fff;border-color:rgba(255,208,138,.6);background:rgba(240,179,90,.08)}
+.btn-tehlike{color:#ffd9d9;border-color:rgba(220,60,61,.45);background:rgba(220,60,61,.06)}
+.btn-tehlike:hover{border-color:rgba(220,60,61,.8);background:rgba(220,60,61,.13)}
+.btn-kucuk{padding:10px 15px;letter-spacing:.2em;font-size:.62rem}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer{position:relative;z-index:3;text-align:center;padding:clamp(50px,7vh,74px) 20px clamp(38px,5vh,56px);border-top:1px solid var(--line)}
+.footer-logo{display:block;font-weight:300;font-size:1.2rem;letter-spacing:.34em;color:#e6ebf1;margin-bottom:16px}
+.footer-sub{font-family:var(--mono);font-weight:200;font-size:.58rem;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.iletisim{margin-top:18px;font-family:var(--mono);font-weight:200;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.iletisim a{color:var(--nc);text-decoration:none;text-transform:none;letter-spacing:.09em;font-size:.7rem}
+.surum{margin-top:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+@media(max-width:720px){.nav-links{gap:12px}.nav-link{font-size:.55rem;letter-spacing:.16em}}
+@media(max-width:560px){nav .nav-link{display:none}}
+
+/* giriş */
+.giris{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(104px,14vh,140px) clamp(18px,5vw,40px) clamp(24px,4vh,42px)}
+h1.baslik{font-weight:300;font-size:clamp(2rem,5vw,3.2rem);line-height:1.06;letter-spacing:-.012em;color:#f6f7f9;margin:0 0 .35em}
+.onc{font-family:var(--mono);font-weight:200;font-size:clamp(.74rem,1.7vw,.86rem);line-height:1.75;color:var(--nc2);max-width:60ch;margin:0 0 1.2em;border-left:1px solid var(--line2);padding-left:16px}
+.on{font-size:1.02rem;max-width:60ch;margin:0 0 1.6em;color:var(--tx)}
+
+/* kartlar */
+.kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.6em;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kartlar div{padding:14px 14px 14px 0;min-width:0}
+.kartlar div+div{padding-left:14px;border-left:1px solid var(--line)}
+.kartlar span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--dim)}
+.kartlar b{display:block;font-weight:300;font-size:clamp(1.15rem,2.7vw,1.75rem);line-height:1.25;color:var(--nc2);font-variant-numeric:tabular-nums;margin-top:4px;font-family:var(--mono);overflow-wrap:anywhere}
+.kartlar small{display:block;color:var(--tx3);font-size:.74rem;line-height:1.4;font-family:var(--mono)}
+@media (max-width:560px){.kartlar div{padding:10px 7px 10px 0}.kartlar div+div{padding-left:7px}.kartlar b{font-size:1.05rem}.kartlar span{font-size:.54rem;letter-spacing:.03em}}
+
+/* arena */
+.arena-kutu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(18px,3vw,34px);align-items:start}
+@media (max-width:900px){.arena-kutu{grid-template-columns:1fr}}
+.tuval-sar{position:relative;background:var(--d2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+#tuval{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#tuval.tutuyor{cursor:grabbing}
+.tuval-ust{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--dim);pointer-events:none}
+.yan{display:flex;flex-direction:column;gap:16px}
+.alan{border:1px solid var(--line);background:rgba(11,14,20,.6);padding:14px 15px}
+.alan h3{font-family:var(--mono);font-weight:300;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.satir{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.74rem;padding:4px 0;border-bottom:1px solid rgba(240,179,90,.06)}
+.satir:last-child{border-bottom:0}
+.satir b{font-weight:400;color:var(--nc2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.not{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;color:var(--tx3);line-height:1.6;margin-top:8px}
+.olcek{height:8px;background:rgba(240,179,90,.08);position:relative;margin:10px 0 6px;overflow:hidden}
+.olcek i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--kritik),var(--nc));width:0%;transition:width .18s}
+.olcek u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muhur);left:0}
+label.n-et{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;display:block;margin-bottom:7px}
+select{background:var(--d3);border:1px solid var(--line2);padding:9px 11px;font-family:var(--mono);font-size:.76rem;width:100%}
+
+/* kasa tablosu */
+.tablo-sar{border:1px solid var(--line);max-height:420px;overflow:auto;background:rgba(11,14,20,.5)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.68rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(240,179,90,.07);white-space:nowrap}
+th{position:sticky;top:0;background:#0d1118;color:var(--dim);font-weight:300;letter-spacing:.14em;text-transform:uppercase;font-size:.56rem;z-index:1}
+td.deger{color:var(--nc2);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+tr.secili td{background:rgba(240,179,90,.07)}
+.kimlik{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.kimlik div{border:1px solid var(--line);padding:12px 14px}
+.kimlik span{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.kimlik code{font-family:var(--mono);font-size:.64rem;color:var(--tx);overflow-wrap:anywhere;line-height:1.55}
+
+/* denetçi */
+.birak-alan{border:1px dashed var(--line2);padding:clamp(22px,4vw,34px);text-align:center;background:rgba(11,14,20,.4);transition:.3s;cursor:pointer}
+.birak-alan.uzerinde{border-color:var(--nc);background:rgba(240,179,90,.07)}
+.birak-alan p{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--dim)}
+.karar{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.9rem;letter-spacing:.24em;padding:11px 20px;border:1px solid;margin:16px 0 10px}
+.karar.ok{color:var(--muhur);border-color:rgba(46,196,182,.45);background:rgba(46,196,182,.07)}
+.karar.red{color:#ff8d8d;border-color:rgba(220,60,61,.5);background:rgba(220,60,61,.08)}
+.kapi{display:flex;gap:10px;align-items:flex-start;font-family:var(--mono);font-size:.68rem;padding:5px 0;border-bottom:1px solid rgba(240,179,90,.06)}
+.kapi i{font-style:normal;width:40px;flex:none;letter-spacing:.1em}
+.kapi.ok i{color:var(--muhur)} .kapi.red i{color:#ff8d8d}
+.kapi b{font-weight:400;color:var(--tx);width:110px;flex:none}
+.kapi em{font-style:normal;color:var(--tx3);overflow-wrap:anywhere}
+
+.uyari{border-left:2px solid var(--kritik);padding:10px 14px;background:rgba(220,60,61,.05);font-size:.86rem;color:#ffc9c9;margin-top:14px}
+.muhur-kutu{font-family:var(--mono);font-size:.62rem;color:var(--tx3);overflow-wrap:anywhere;line-height:1.6;margin-top:10px}
+.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,32px)}
+.iki h4{font-weight:400;font-size:.95rem;color:var(--nc2);margin-bottom:8px}
+.iki p{font-size:.92rem;color:var(--tx2);line-height:1.8}
+
+/* ===================================================== GÖRSEL KATMAN v1.1 */
+
+/* --- giriş: duvar sahnesi --- */
+.duvar-sahne{position:relative;margin:4px 0 0;border:1px solid var(--line);background:linear-gradient(180deg,#090c12,#0b0e14);overflow:hidden}
+#tuval-duvar{display:block;width:100%;height:clamp(230px,34vh,360px)}
+.sahne-yazi{position:absolute;top:clamp(16px,3vh,26px);left:clamp(16px,3vw,26px);right:clamp(16px,3vw,26px);pointer-events:none}
+.sahne-yazi b{display:block;font-weight:300;font-size:clamp(1.05rem,2.8vw,1.6rem);color:#f3f5f8;line-height:1.25}
+.sahne-yazi span{display:block;font-family:var(--mono);font-weight:200;font-size:clamp(.68rem,1.6vw,.8rem);letter-spacing:.1em;color:var(--nc2);margin-top:6px}
+.sahne-sayac{position:absolute;top:clamp(16px,3vh,26px);right:clamp(16px,3vw,26px);text-align:right;pointer-events:none}
+.sahne-sayac i{display:block;font-style:normal;font-family:var(--mono);font-weight:300;font-size:clamp(1.1rem,3vw,1.75rem);color:var(--nc2);font-variant-numeric:tabular-nums;line-height:1}
+.sahne-sayac span{display:block;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.sahne-duvar-et{position:absolute;left:clamp(16px,3vw,26px);top:calc(74% - 22px);font-family:var(--mono);font-weight:300;font-size:.58rem;letter-spacing:.42em;color:var(--nc);pointer-events:none}
+.sahne-bos{position:absolute;left:0;right:0;bottom:clamp(10px,2vh,18px);text-align:center;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(111,127,144,.55);pointer-events:none}
+.sahne-not{font-family:var(--mono);font-weight:200;font-size:.6rem;letter-spacing:.06em;line-height:1.7;color:var(--tx3);margin:9px 0 0;max-width:72ch}
+@media (max-width:560px){.sahne-sayac{position:static;text-align:left;padding:0 18px 14px}.sahne-yazi{position:static;padding:18px 18px 0}#tuval-duvar{height:200px}.sahne-duvar-et,.sahne-bos{display:none}}
+
+/* --- arena: büyük hüküm + çarpma göstergesi --- */
+.dev-kutu{display:flex;gap:14px;align-items:stretch;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(240,179,90,.05),rgba(11,14,20,.6));padding:16px 16px 14px}
+.dev-sol{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.dev-sayi{display:block;font-family:var(--mono);font-weight:300;font-size:clamp(2.1rem,7vw,3.1rem);line-height:1;color:var(--nc2);font-variant-numeric:tabular-nums}
+.dev-alt{display:block;font-family:var(--mono);font-weight:200;font-size:.6rem;letter-spacing:.2em;color:var(--dim);margin-top:8px}
+.dev-et{display:block;font-style:normal;font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.14em;color:var(--muhur);margin-top:4px}
+.dev-et.kirildi{color:#ff8d8d;letter-spacing:.2em}
+.carpma-sar{position:relative;flex:0 0 112px;border-left:1px solid var(--line)}
+#tuval-carpma{display:block;width:112px;height:214px}
+.carpma-et{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-family:var(--mono);font-weight:200;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--nc)}
+
+/* ikincil sayılar: varsayılan kapalı değil ama sönük */
+.gizli-sayilar{margin-top:10px;padding-top:9px;border-top:1px solid rgba(240,179,90,.07);opacity:.62}
+.gizli-sayilar .satir{font-size:.64rem}
+.gizli-sayilar .satir b{color:var(--tx2)}
+
+/* ölçüm şeridi */
+.olc-serit{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(18px,3vh,26px);padding-top:clamp(16px,2.5vh,22px);border-top:1px solid var(--line)}
+.olc-serit .not{margin:0}
+
+/* --- mühür / rozet --- */
+.mhr-alan{margin-top:16px;border-color:var(--line2);background:linear-gradient(135deg,rgba(46,196,182,.045),rgba(11,14,20,.72))}
+.mhr{display:flex;gap:clamp(14px,3vw,26px);align-items:flex-start}
+.mhr-rozet{flex:0 0 clamp(62px,11vw,92px);color:var(--muhur)}
+.mhr-rozet svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 10px rgba(46,196,182,.35))}
+.mhr-govde{flex:1 1 auto;min-width:0}
+.mhr-govde .karar{margin-top:0}
+.mhr-satirlar{margin-top:6px}
+.mhr-alan.red{background:linear-gradient(135deg,rgba(220,60,61,.05),rgba(11,14,20,.72))}
+.mhr-alan.red .mhr-rozet{color:#ff8d8d}
+@media (max-width:560px){.mhr{flex-direction:column;align-items:center;text-align:center}.mhr-satirlar .satir{text-align:left}}
+
+/* --- kasa merdiveni --- */
+.merdiven-sar{border:1px solid var(--line);background:rgba(11,14,20,.5);padding:14px 14px 10px}
+.merdiven-ust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-family:var(--mono);font-weight:200;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.merdiven{display:flex;flex-direction:column;gap:2px}
+.basamak{display:grid;grid-template-columns:30px minmax(0,1fr) 72px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:2px;padding:3px 6px;cursor:pointer;transition:background .2s}
+.basamak:hover{background:rgba(240,179,90,.06)}
+.basamak.secili{background:rgba(240,179,90,.12)}
+.bas-n{font-family:var(--mono);font-weight:300;font-size:.66rem;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+.basamak.secili .bas-n{color:var(--nc2)}
+.bas-cubuk{position:relative;height:9px;background:rgba(240,179,90,.05)}
+.bas-cubuk i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(240,179,90,.55),var(--nc));display:block}
+.basamak.secili .bas-cubuk i{background:linear-gradient(90deg,var(--nc),var(--nc2));box-shadow:0 0 8px rgba(240,179,90,.5)}
+.bas-v{font-family:var(--mono);font-weight:200;font-size:.6rem;color:var(--tx3);font-variant-numeric:tabular-nums;text-align:right}
+.basamak.secili .bas-v{color:var(--nc2)}
+@media (max-width:560px){.basamak{grid-template-columns:24px minmax(0,1fr) 60px;gap:7px}}
+
+/* --- matematik katlaması --- */
+details.mat{margin-top:18px;border:1px solid var(--line);background:rgba(11,14,20,.4)}
+details.mat>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-weight:300;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:13px 16px;transition:color .3s}
+details.mat>summary::-webkit-details-marker{display:none}
+details.mat>summary::before{content:'+';display:inline-block;width:16px;color:var(--nc)}
+details.mat[open]>summary::before{content:'\2212'}
+details.mat>summary:hover{color:#f1f4f8}
+details.mat>*:not(summary){margin:0 16px 16px}
+
+/* --- Modül B: ispatlayıcı --- */
+.isp-kutu{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:start}
+@media (max-width:900px){.isp-kutu{grid-template-columns:1fr}}
+.isp-form{display:flex;flex-direction:column;gap:12px}
+.isp-alan{border:1px solid var(--line);background:rgba(11,14,20,.6);padding:13px 14px}
+.isp-alan label{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.isp-alan input[type=text],.isp-alan input[type=number]{width:100%;background:var(--d3);border:1px solid var(--line2);padding:9px 10px;font-family:var(--mono);font-size:.74rem;color:var(--tx)}
+.isp-ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.isp-not{font-family:var(--mono);font-size:.58rem;line-height:1.6;color:var(--tx3);margin-top:7px}
+.isp-tuval-sar{position:relative;border:1px solid var(--line);background:var(--d2);overflow:hidden}
+#i-tuval{display:block;width:100%}
+.isp-ust{position:absolute;top:9px;left:11px;right:11px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--dim);pointer-events:none}
+.isp-efsane{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;color:var(--tx3)}
+.isp-efsane i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px;font-style:normal}
+.karar.belirsiz{color:var(--tx2);border-color:var(--line2);background:rgba(111,127,144,.08)}
+.uyari{border:1px solid rgba(220,60,61,.45);background:rgba(220,60,61,.07);color:#ffd9d9;font-family:var(--mono);font-size:.64rem;padding:10px 12px;margin-top:10px;line-height:1.6}
+
+/* --- Modül C: mühendislik sekmeleri --- */
+.sek-serit{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.sek{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px;cursor:pointer;transition:.3s}
+.sek:hover{color:#f1f4f8}
+.sek.secili{color:var(--nc2);border-bottom-color:var(--nc)}
+.sek-govde{border:1px solid var(--line);background:rgba(11,14,20,.5);padding:clamp(16px,3vw,24px)}
+.sek-govde h3{font-weight:300;font-size:1.05rem;color:#f1f4f8;margin-bottom:8px}
+.sek-govde p{font-size:.92rem;color:var(--tx2);line-height:1.8;max-width:70ch;margin-bottom:12px}
+.sek-model{font-family:var(--mono);font-size:.7rem;color:var(--nc2);background:var(--d3);border:1px solid var(--line2);padding:10px 12px;overflow-wrap:anywhere;margin:10px 0}
+.irtibat{border:1px solid rgba(46,196,182,.3);background:rgba(46,196,182,.05);padding:clamp(14px,2.5vw,20px);margin-top:14px}
+.irtibat b{display:block;font-weight:400;font-size:.9rem;color:var(--muhur);margin-bottom:7px}
+.irtibat p{font-size:.86rem;color:var(--tx2);margin-bottom:10px;max-width:66ch}
+.irtibat a{font-family:var(--mono);font-size:.76rem;color:var(--nc);text-decoration:none;border-bottom:1px solid var(--line2)}
+.irtibat a:hover{color:var(--nc2)}
+
+/* --- CLI doğrulayıcı --- */
+.cli-kutu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.cli{border:1px solid var(--line);background:rgba(11,14,20,.55);padding:14px 15px}
+.cli h4{font-family:var(--mono);font-weight:300;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.cli code{display:block;font-family:var(--mono);font-size:.64rem;color:var(--tx);background:var(--d3);border:1px solid var(--line);padding:9px 10px;overflow-x:auto;white-space:pre;margin-bottom:10px}
+
+/* --- denetçi: kapılar lamba olarak --- */
+.birak-ikon{display:block;width:34px;height:34px;margin:0 auto 10px;color:var(--dim)}
+.birak-alan:hover .birak-ikon{color:var(--nc)}
+.lamba-not{margin:4px 0 14px}
+.kapilar{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:9px}
+.kapi{display:block;padding:12px 13px;border:1px solid;border-bottom:1px solid;position:relative;background:rgba(11,14,20,.55)}
+.kapi.ok{border-color:rgba(46,196,182,.26)}
+.kapi.red{border-color:rgba(220,60,61,.5);background:rgba(220,60,61,.07)}
+.kapi i{display:block;width:auto;font-style:normal;font-family:var(--mono);font-size:.5rem;letter-spacing:.24em;margin-bottom:7px}
+.kapi.ok i{color:var(--muhur)}
+.kapi.red i{color:#ff8d8d}
+.kapi i::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.kapi.ok i::before{background:var(--muhur);box-shadow:0 0 9px rgba(46,196,182,.85)}
+.kapi.red i::before{background:#dc3c3d;box-shadow:0 0 9px rgba(220,60,61,.9)}
+.kapi b{display:block;width:auto;font-weight:400;font-size:.74rem;color:var(--tx);margin-bottom:4px}
+.kapi em{display:block;font-style:normal;font-family:var(--mono);font-size:.58rem;line-height:1.55;color:var(--tx3)}
+@media (prefers-reduced-motion:no-preference){.kapi{animation:lambaGel .4s cubic-bezier(.16,1,.3,1) both}}
+@keyframes lambaGel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bgveil"></div>
+
+<nav>
+  <a href="/" class="logo">M<span>·</span>A<span>·</span>O</a>
+  <div class="nav-links">
+    <a href="#arena" class="nav-link" data-tr="ARENA" data-en="ARENA">ARENA</a>
+    <a href="#kasa" class="nav-link" data-tr="KASA" data-en="VAULT">KASA</a>
+    <a href="#denetci" class="nav-link" data-tr="DENETÇİ" data-en="CHECKER">DENETÇİ</a>
+    <a href="#ispatlayici" class="nav-link" data-tr="İSPATLA" data-en="PROVE">İSPATLA</a>
+    <button id="dil" class="lang-btn" type="button">EN</button>
+  </div>
+</nav>
+
+<!-- ============================================================ GİRİŞ: DUVAR -->
+<div class="giris">
+  <h1 class="baslik" data-m="baslik">Duvarı kır.</h1>
+  <p class="onc" data-m="onc"></p>
+
+  <div class="duvar-sahne">
+    <canvas id="tuval-duvar" aria-hidden="true"></canvas>
+    <div class="sahne-yazi">
+      <b data-tr="Her nokta bir deneme." data-en="Every dot is an attempt."></b>
+      <span data-tr="Hiçbiri duvarın altına inemiyor." data-en="None can get below the wall."></span>
+    </div>
+    <div class="sahne-sayac">
+      <i id="tuval-duvar-sayac">0</i>
+      <span data-tr="deneme duvarda durdu" data-en="attempts stopped at the wall"></span>
+    </div>
+    <div class="sahne-duvar-et" data-tr="DUVAR" data-en="THE WALL"></div>
+    <div class="sahne-bos" data-tr="buraya kimse inemiyor" data-en="nobody gets down here"></div>
+  </div>
+  <p class="sahne-not" data-tr="Yukarısı canlandırma. Gerçek sayılar ve gerçek makbuz aşağıda — kendi denemenle." data-en="The animation above is illustrative. The real numbers and the real receipt are below — with your own attempt."></p>
+
+  <div class="dugmeler" style="margin-top:22px">
+    <a href="#arena" class="btn btn-primary" data-tr="SEN DENE" data-en="YOUR TURN"></a>
+    <a href="#denetci" class="btn btn-secondary" data-tr="MAKBUZU DENETLE" data-en="CHECK A RECEIPT"></a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ ARENA -->
+<section id="arena">
+  <span class="section-tag" data-tr="01 — ARENA" data-en="01 — ARENA"></span>
+  <h2 class="section-title" data-m="arena">Arena</h2>
+  <p class="section-sub" data-m="giris"></p>
+
+  <div class="arena-kutu">
+    <div>
+      <div class="tuval-sar">
+        <canvas id="tuval" width="900" height="620"></canvas>
+        <div class="tuval-ust">
+          <span data-tr="noktayı sürükle" data-en="drag a point"></span>
+          <span id="ust-sag"></span>
+        </div>
+      </div>
+      <p class="not" id="y-not"></p>
+      <div class="uyari" id="ihlal" hidden></div>
+    </div>
+
+    <div class="yan">
+      <!-- BÜYÜK HÜKÜM: duvarın kaç katı -->
+      <div class="dev-kutu">
+        <div class="dev-sol">
+          <b class="dev-sayi" id="k-oran">—</b>
+          <span class="dev-alt" id="k-oran-alt"></span>
+          <em class="dev-et" id="k-hukum"></em>
+        </div>
+        <div class="carpma-sar">
+          <canvas id="tuval-carpma" aria-hidden="true"></canvas>
+                  </div>
+      </div>
+
+      <!-- seçim -->
+      <div class="alan">
+        <label class="n-et" for="n-sec" data-m="n_etiket">Nokta sayısı n</label>
+        <select id="n-sec"></select>
+        <div class="dugmeler" style="margin-top:12px">
+          <button id="d-bot" class="btn btn-secondary btn-kucuk" type="button" data-m="dugme_bot"></button>
+          <button id="d-dur" class="btn btn-secondary btn-kucuk" type="button" data-m="dugme_dur"></button>
+          <button id="d-sifirla" class="btn btn-secondary btn-kucuk" type="button" data-m="dugme_sifirla"></button>
+        </div>
+      </div>
+
+      <!-- canlı sayılar: ikincil, küçük -->
+      <div class="alan">
+        <h3 data-tr="CANLI" data-en="LIVE"></h3>
+        <div class="satir"><span data-tr="senin değerin" data-en="your value"></span><b id="y-F">—</b></div>
+        <div class="satir"><span data-m="en_buyuk_k"></span><b id="y-k">—</b></div>
+        <div class="satir"><span data-m="en_yakin"></span><b id="y-yakin">—</b></div>
+        <div class="satir"><span data-m="deneme"></span><b id="y-deneme">0</b></div>
+        <div class="olcek"><i id="olcek-i"></i><u></u></div>
+        <p class="not" data-m="gosterge_tahmin"></p>
+        <div class="gizli-sayilar">
+          <div class="satir"><span data-m="kart_duvar"></span><b id="k-duvar">—</b></div>
+          <div class="satir"><span data-tr="bu duvar hangi n için" data-en="this wall is for"></span><b id="k-duvar-alt">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÖLÇÜM VE MÜHÜR -->
+  <div class="olc-serit">
+    <button id="d-olc" class="btn btn-primary" type="button" data-m="dugme_olc"></button>
+    <p class="not" data-m="gosterge_olcum"></p>
+  </div>
+
+  <div class="alan mhr-alan" id="makbuz-alan" hidden>
+    <div class="mhr">
+      <div class="mhr-rozet">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50,3 91,26 91,74 50,97 9,74 9,26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/>
+          <path d="M34 50l11 11 21-22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="mhr-govde">
+        <div class="karar ok" id="m-karar"></div>
+        <div class="mhr-satirlar">
+          <div class="satir"><span data-tr="ölçülen değer" data-en="measured value"></span><b id="m-F2">—</b></div>
+          <div class="satir"><span data-tr="eleyen kuvvet" data-en="deciding power"></span><b id="m-k">—</b></div>
+          <div class="satir"><span data-tr="duvarın kaç katı" data-en="times the wall"></span><b id="m-oran">—</b></div>
+        </div>
+        <div class="muhur-kutu" id="m-muhur"></div>
+        <div class="dugmeler" style="margin-top:14px">
+          <button id="d-indir" class="btn btn-secondary btn-kucuk" type="button" data-m="dugme_indir"></button>
+          <button id="d-boz" class="btn btn-tehlike btn-kucuk" type="button" data-m="dugme_boz"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================ KASA -->
+<section id="kasa">
+  <span class="section-tag" data-tr="02 — KASA" data-en="02 — VAULT"></span>
+  <h2 class="section-title" data-m="kasa">Kasa</h2>
+  <p class="section-sub" data-m="kasa_alt"></p>
+
+  <div class="merdiven-sar">
+    <div class="merdiven-ust">
+      <span data-tr="n = 8 → 30, her basamak bir duvar" data-en="n = 8 → 30, each step is a wall"></span>
+      <span data-tr="basamağa tıkla → arenada o n açılır" data-en="click a step → that n opens in the arena"></span>
+    </div>
+    <div id="kasa-merdiven" class="merdiven"></div>
+  </div>
+
+  <details class="mat">
+    <summary data-tr="Elli hanenin tamamı ve kayıt kimliği" data-en="All fifty digits and the record identity"></summary>
+    <div class="tablo-sar">
+      <table>
+        <thead><tr>
+          <th>n</th>
+          <th data-tr="duvar Δ*ₙ (50 hane)" data-en="wall Δ*ₙ (50 digits)">duvar</th>
+        </tr></thead>
+        <tbody id="kasa-govde"></tbody>
+      </table>
+    </div>
+    <div class="kimlik">
+      <div><span data-tr="DOI" data-en="DOI"></span><code id="kasa-doi"></code></div>
+      <div><span data-m="kasa_arsiv"></span><code id="kasa-arsiv"></code></div>
+      <div><span data-m="kasa_blok"></span><code id="kasa-blok"></code></div>
+    </div>
+  </details>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================ DENETÇİ -->
+<section id="denetci">
+  <span class="section-tag" data-tr="03 — DENETÇİ" data-en="03 — CHECKER"></span>
+  <h2 class="section-title" data-m="denetci">Denetçi</h2>
+  <p class="section-sub" data-m="denetci_alt"></p>
+
+  <div class="birak-alan" id="birak">
+    <svg class="birak-ikon" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 32V10m0 0l-8 8m8-8l8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 32v4a4 4 0 004 4h24a4 4 0 004-4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p data-m="birak"></p>
+    <input type="file" id="dosya" accept="application/json,.json" hidden>
+  </div>
+
+  <div id="sonuc" hidden>
+    <div class="karar" id="s-karar"></div>
+    <p class="not lamba-not" data-tr="Her kapı tek tek sınanır. Biri bile kırmızıysa makbuz geçerli sayılmaz." data-en="Every gate is checked on its own. If even one is red, the receipt is not valid."></p>
+    <div id="s-kapilar" class="kapilar"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================ İSPATLAYICI (Modül B) -->
+<section id="ispatlayici">
+  <span class="section-tag" data-tr="04 — İSPATLAYICI" data-en="04 — PROVER"></span>
+  <h2 class="section-title" data-tr="Kendi yokluğunu ispatla" data-en="Prove your own impossibility"></h2>
+  <p class="section-sub" data-tr="Bir alan ve bir koşul yaz. Motor alanı kutulara böler ve her kutuda koşulun kesinlikle sağlandığını gösterir — yani çözümün YOK olduğunu. Hesap senin tarayıcında, dışa yuvarlamalı aralık aritmetiğiyle yapılır: yuvarlama hatası lehimize değil, aleyhimize çalışır." data-en="Write a domain and a condition. The engine splits the domain into boxes and shows the condition certainly holds in every one — that no solution exists. It runs in your own browser with outward-rounded interval arithmetic: rounding error works against us, never for us."></p>
+
+  <div class="isp-kutu">
+    <div class="isp-form">
+      <div class="isp-alan">
+        <label for="i-sablon" data-tr="Hazır senaryo" data-en="Ready scenario"></label>
+        <select id="i-sablon"></select>
+        <p class="isp-not" id="i-sablon-not"></p>
+      </div>
+      <div class="isp-alan">
+        <label for="i-ifade" data-tr="Koşul: bu ifade alanın her yerinde eşiğin üstünde mi?" data-en="Condition: is this expression above the threshold everywhere?"></label>
+        <input type="text" id="i-ifade" spellcheck="false" autocomplete="off">
+        <p class="isp-not" data-tr="İzinli: + − * / ^ (tam üs), sin cos exp sqrt abs, pi e, değişkenler x ve y. İfaden asla çalıştırılmaz — ayrıştırılır." data-en="Allowed: + − * / ^ (integer power), sin cos exp sqrt abs, pi e, variables x and y. Your expression is never executed — it is parsed."></p>
+      </div>
+      <div class="isp-alan">
+        <label data-tr="Alan" data-en="Domain"></label>
+        <div class="isp-ikili">
+          <input type="number" id="i-xa" step="any" aria-label="x alt"><input type="number" id="i-xb" step="any" aria-label="x ust">
+          <input type="number" id="i-ya" step="any" aria-label="y alt"><input type="number" id="i-yb" step="any" aria-label="y ust">
+        </div>
+        <label for="i-esik" style="margin-top:10px" data-tr="Eşik" data-en="Threshold"></label>
+        <input type="number" id="i-esik" step="any">
+      </div>
+      <div class="dugmeler">
+        <button id="i-basla" class="btn btn-primary btn-kucuk" type="button" data-tr="İSPATLA" data-en="PROVE"></button>
+        <button id="i-dur" class="btn btn-secondary btn-kucuk" type="button" data-tr="DURDUR" data-en="STOP"></button>
+        <button id="i-link" class="btn btn-secondary btn-kucuk" type="button" data-tr="BAĞLANTIYI KUR" data-en="BUILD LINK"></button>
+      </div>
+        <label class="isp-not" id="i-link-etiket" hidden style="display:block;margin-top:10px">
+          <span data-tr="Bu bağlantı yalnız modeli taşır — sonuç taşımaz; açan kişi kendi tarayıcısında yeniden ispatlar." data-en="This link carries only the model, never the result; whoever opens it re-proves it in their own browser."></span>
+          <input id="i-link-kutu" type="text" readonly class="girdi" style="width:100%;margin-top:6px;font-family:var(--mono);font-size:12px">
+        </label>
+      <div class="uyari" id="i-uyari" hidden></div>
+    </div>
+
+    <div>
+      <div class="isp-tuval-sar">
+        <canvas id="i-tuval"></canvas>
+        <div class="isp-ust">
+          <span data-tr="kapanan kutular" data-en="boxes closed"></span>
+          <span id="i-sayac">0</span>
+        </div>
+      </div>
+      <div class="isp-efsane">
+        <span><i style="background:rgba(240,179,90,.6)"></i><span data-tr="mühürlendi — burada çözüm yok" data-en="sealed — no solution here"></span></span>
+        <span><i style="background:rgba(220,60,61,.9)"></i><span data-tr="karşı örnek — çözüm var" data-en="counterexample — a solution exists"></span></span>
+        <span><i style="background:rgba(111,127,144,.4)"></i><span data-tr="karar verilemedi" data-en="undecided"></span></span>
+      </div>
+
+      <div class="alan" id="i-sonuc" hidden style="margin-top:14px">
+        <div class="karar ok" id="i-karar"></div>
+        <div id="i-ozet"></div>
+        <div class="muhur-kutu" id="i-muhur"></div>
+        <div class="dugmeler" style="margin-top:12px">
+          <button id="i-indir" class="btn btn-secondary btn-kucuk" type="button" data-tr="SERTİFİKAYI İNDİR" data-en="DOWNLOAD CERTIFICATE"></button>
+          <button id="i-png" class="btn btn-secondary btn-kucuk" type="button" data-tr="MAKBUZ KARTI (PNG)" data-en="RECEIPT CARD (PNG)"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="mat">
+    <summary data-tr="Tarayıcıya güvenme: kendi makinende doğrula" data-en="Don't trust the browser: verify on your own machine"></summary>
+    <p class="section-sub" style="margin-bottom:12px" data-tr="Buradaki her sertifika — arenadaki makbuz da, ispat sertifikası da — tek dosyalık, sıfır bağımlılıklı bir doğrulayıcıyla kendi bilgisayarında yeniden denetlenebilir. Doğrulayıcı motoru hiç çağırmaz; her sayıyı kendi aritmetiğiyle baştan kurar." data-en="Every certificate here — the arena receipt and the proof certificate alike — can be re-checked on your own machine with a single-file, zero-dependency verifier. It never calls the engine; it rebuilds every number with its own arithmetic."></p>
+    <div class="cli-kutu">
+      <div class="cli">
+        <h4>Python 3.9+</h4>
+        <code>python3 dogrula_yokluk_v1.py makbuz.json</code>
+        <a class="btn btn-secondary btn-kucuk" href="dogrula_yokluk_v1.py" download data-tr="PYTHON DOĞRULAYICI" data-en="PYTHON VERIFIER"></a>
+      </div>
+      <div class="cli">
+        <h4>Rust (std)</h4>
+        <code>rustc -O dogrula_yokluk_v1.rs -o dogrula
+./dogrula makbuz.json</code>
+        <a class="btn btn-secondary btn-kucuk" href="dogrula_yokluk_v1.rs" download data-tr="RUST DOĞRULAYICI" data-en="RUST VERIFIER"></a>
+      </div>
+      <div class="cli">
+        <h4 data-tr="Çıkış kodu" data-en="Exit code"></h4>
+        <code>0 = GEÇERLİ    1 = RED    2 = okuma hatası</code>
+        <p class="isp-not" data-tr="İkisi de motoru hiç çağırmaz; SHA-256, büyük sayı aritmetiği ve aralık aritmetiği her birinde baştan yazılmıştır. Aynı makbuzu ikisine birden verip karşılaştırabilirsin." data-en="Neither calls the engine; SHA-256, big-number arithmetic and interval arithmetic are written from scratch in each. Feed the same receipt to both and compare."></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================ MÜHENDİSLİK (Modül C) -->
+<section id="muhendislik">
+  <span class="section-tag" data-tr="05 — MÜHENDİSLİK" data-en="05 — ENGINEERING"></span>
+  <h2 class="section-title" data-tr="Mühendislik imkânsızlık çevirisi" data-en="Engineering impossibility translation"></h2>
+  <p class="section-sub" data-tr="&quot;Bu tasarım daha iyi olabilir mi?&quot; sorusunun bir de alt tarafı vardır: altına inilemeyecek bir taban. Aşağıdaki sekmeler aynı ispatlayıcıyı mühendislik diline çevirir. ÖNEMLİ: model senindir — buraya yazdığın modeli sertifikalarız, senin yerine bir fizik modeli uydurmayız." data-en="&quot;Can this design be better?&quot; has a floor beneath it. These tabs translate the same prover into engineering language. IMPORTANT: the model is yours — we certify the model you write, we do not invent a physical model on your behalf."></p>
+
+  <div class="sek-serit" id="sek-serit"></div>
+  <div class="sek-govde" id="sek-govde"></div>
+</section>
+
+<!-- ============================================================ KAPSAM -->
+<section id="kapsam">
+  <span class="section-tag" data-tr="06 — KAPSAM" data-en="06 — SCOPE"></span>
+  <h2 class="section-title" data-m="kapsam">Kapsam</h2>
+  <p class="section-sub" data-m="kapsam_alt"></p>
+  <div class="iki">
+    <div><h3 data-m="sinir_baslik"></h3><p data-m="sinir"></p></div>
+    <div><h3 data-m="yontem_baslik"></h3><p data-m="yontem"></p></div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">M · A · O</span>
+  <span class="footer-sub">Mehmet Akif Oltulu — Independent researcher, Istanbul</span>
+  <div class="iletisim"><a href="mailto:Akifoltu@gmail.com">Akifoltu@gmail.com</a></div>
+  <div class="surum" id="surum-yazi"></div>
+</footer>
+
+<script src="motor_yokluk_v1.js"></script>
+<script src="denetci_yokluk_v1.js"></script>
+<script src="metin_yokluk_v1.js"></script>
+<script src="gorsel_yokluk_v1.js"></script>
+<script src="aralik_yokluk_v1.js"></script>
+<script src="ayristirici_yokluk_v1.js"></script>
+<script src="ispat_yokluk_v1.js"></script>
+<script src="paylas_yokluk_v1.js"></script>
+<script src="lab_yokluk_v1.js"></script>
+<script src="lab_ispat_v1.js"></script>
+<script src="lab_muhendislik_v1.js"></script>
+<script>
+(function () {
+  function kur() {
+    if (!window.YoklukGorsel) return;
+    YoklukGorsel.devHukum();
+    YoklukGorsel.duvarCanlandirmasi('tuval-duvar');
+    YoklukGorsel.carpmaGostergesi('tuval-carpma');
+    fetch('veri/kesin_v1.json').then(function (r) { return r.json(); }).then(function (d) {
+      YoklukGorsel.merdiven('kasa-merdiven', d.degerler, 'n-sec');
+    }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur);
+  else kur();
+})();
+</script>
+</body>
+</html>
