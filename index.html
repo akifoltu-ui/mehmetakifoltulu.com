@@ -382,6 +382,30 @@ html.nis .slide{cursor:ew-resize;}
 #nisan.bas .hale{transform:scale(.70);}
 @media (hover:none),(pointer:coarse){ #nisan{display:none;} html.nis,html.nis body{cursor:auto;} }
 @media(prefers-reduced-motion:reduce){ #nisan .sicak{opacity:0;} }
+
+/* HIZLI ERISIM CUBUGU (2026-12-28): ustte testler ve videolar */
+.hizli{position:relative;z-index:5;margin-top:68px;padding:12px clamp(18px,4vw,46px) 11px;
+  background:rgba(4,6,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.hizli-satir{display:flex;align-items:center;gap:14px;min-width:0;}
+.hizli-satir + .hizli-satir{margin-top:8px;}
+.hizli-etiket{flex:0 0 auto;min-width:11em;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.58rem;letter-spacing:.22em;color:var(--ny);}
+.hizli-ciplar{display:flex;flex-wrap:wrap;gap:6px 8px;min-width:0;flex:1 1 auto;}
+.hizli-cip{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:.6rem;letter-spacing:.14em;color:var(--tx);text-decoration:none;
+  border:1px solid var(--line);padding:6px 10px;white-space:nowrap;transition:color .3s,border-color .3s,background .3s;}
+.hizli-cip:hover,.hizli-cip:focus-visible{color:#e8f0fa;border-color:var(--line2);background:rgba(188,214,240,.06);outline:none;}
+.hizli-vid{color:var(--np);letter-spacing:.06em;max-width:52ch;overflow:hidden;text-overflow:ellipsis;}
+.hizli + .hero{padding-top:56px;min-height:calc(100vh - var(--hizli-h,150px));}
+.vid-kart.hizli-isaret{animation:hizliIsaret 1.8s ease;}
+@keyframes hizliIsaret{0%{box-shadow:0 0 0 0 rgba(217,202,169,0)}25%{box-shadow:0 0 0 2px rgba(217,202,169,.6)}100%{box-shadow:0 0 0 0 rgba(217,202,169,0)}}
+@media(max-width:720px){
+  .hizli-satir{flex-direction:column;align-items:flex-start;gap:6px;}
+  .hizli-etiket{min-width:0;}
+  .hizli-ciplar{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);}
+  .hizli-ciplar::-webkit-scrollbar{display:none;}
+  /* telefonda menunun son ogeleri ve dil dugmesi ekran disina tasiyordu: menude yalniz dil dugmesi kalir, testler ve videolar bu cubukta */
+  nav .nav-link{display:none;}
+}
 </style>
 </head>
 <body>
@@ -410,6 +434,34 @@ html.nis .slide{cursor:ew-resize;}
     </div>
   </div>
 </nav>
+<!-- HIZLI ERISIM CUBUGU (2026-12-28): testler ve videolar, sayfanin ustunde -->
+<div class="hizli" id="hizli" role="navigation" aria-label="Tests and videos">
+  <div class="hizli-satir">
+    <span class="hizli-etiket" data-i18n="hz_test">FREE TESTS</span>
+    <div class="hizli-ciplar">
+      <a class="hizli-cip" href="/baglama/" data-i18n="hz_baglama">SOURCE-BINDING RECEIPT CHECKER</a>
+      <a class="hizli-cip" href="/cevap/" data-i18n="hz_cevap">ANSWER AUDITOR</a>
+      <a class="hizli-cip" href="/kule/" data-i18n="hz_kule">CONSTANT-TOWER AUDITOR</a>
+      <a class="hizli-cip" href="/kararlilik/" data-i18n="hz_kararlilik">STABILITY CERTIFICATE</a>
+      <a class="hizli-cip" href="/kok/" data-i18n="hz_kok">ROOT CERTIFICATE</a>
+      <a class="hizli-cip" href="/m87/" data-i18n="hz_m87">M87* BLACK HOLE</a>
+      <a class="hizli-cip" href="/pcat-test/fantom/hizli-mr/" data-i18n="hz_hizlimr">FAST MRI MAP</a>
+      <a class="hizli-cip" href="/pcat-test/fantom/sor/" data-i18n="hz_sor">ASK THE SCAN</a>
+      <a class="hizli-cip" href="/pcat-test/fantom/klinik/" data-i18n="hz_klinik">TWO LUNGS, ONE ANSWER</a>
+      <a class="hizli-cip" href="/pcat-test/fantom/mr/" data-i18n="hz_mr">MRI PHANTOM LAB</a>
+      <a class="hizli-cip" href="/pcat-test/fantom/" data-i18n="hz_fantom">PHANTOM LAB</a>
+      <a class="hizli-cip" href="/pcat-test/kor-nokta/" data-i18n="hz_kornokta">BLIND-SPOT AUDITOR</a>
+      <a class="hizli-cip" href="/pcat-test/" data-i18n="hz_pcat">PCAT FREE TEST</a>
+    </div>
+  </div>
+  <div class="hizli-satir" id="hizliVideo" style="display:none">
+    <span class="hizli-etiket" data-i18n="hz_video">VIDEOS</span>
+    <div class="hizli-ciplar" id="hizliVideoCip">
+      <a class="hizli-cip" id="hizliYt" href="https://www.youtube.com/@DeepStructureLab" target="_blank" rel="noopener" data-i18n="hz_yt">ALL ON YOUTUBE &#8599;</a>
+    </div>
+  </div>
+</div>
+
 
 <!-- HERO -->
 <div class="hero">
@@ -1996,7 +2048,9 @@ tr:{
  c2_desc:'İndeks yasası ve rezolvent kilidi, Lean 4&#8217;te biçimselleştirilmiş; imzalı sürüm etiketleri ve yayımlanmış aksiyom denetimiyle.',
  c3_desc:'Kalıcı kayıt. Buradaki herhangi bir sonucun bağımsız olarak denetlenmesine açığım; en hızlı yol LinkedIn.',
  iletisim_et:'İLETİŞİM',
- footer_rights:'WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI', footer_lisans:'TİCARİ OLMAYAN KULLANIM SERBEST &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; <a href="/lisans/">LİSANS VE DESTEK</a>'
+ footer_rights:'WWW.MEHMETAKIFOLTULU.COM &middot; BAĞIMSIZ ARAŞTIRMACI', footer_lisans:'TİCARİ OLMAYAN KULLANIM SERBEST &middot; <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="noopener">POLYFORM NC 1.0.0</a> &middot; <a href="/lisans/">LİSANS VE DESTEK</a>',
+ hz_test:'ÜCRETSİZ TESTLER', hz_video:'VİDEOLAR', hz_yt:'YOUTUBE&#8217;DA HEPSİ &#8599;',
+ hz_baglama:'BAĞLAMA MAKBUZU DENETÇİSİ', hz_cevap:'CEVAP DENETÇİSİ', hz_kule:'SABİT KULESİ DENETÇİSİ', hz_kararlilik:'KARARLILIK SERTİFİKASI', hz_kok:'KÖK SERTİFİKASI', hz_m87:'M87* KARA DELİĞİ', hz_hizlimr:'HIZLI MR HARİTASI', hz_sor:'TARAMAYA SOR', hz_klinik:'İKİ AKCİĞER, TEK CEVAP', hz_mr:'MR FANTOM LABORATUVARI', hz_fantom:'FANTOM LABORATUVARI', hz_kornokta:'KÖR NOKTA DENETÇİSİ', hz_pcat:'PCAT ÜCRETSİZ TEST'
 }};
 
 (function(){
@@ -2072,5 +2126,31 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "49155f94328640b7a9ded244818bb2de"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// HIZLI ERISIM CUBUGU (2026-12-28): video cipleri VIDEOS listesinden kurulur, yeni video eklenince cubuk da guncellenir.
+// Cipe basilinca sayfa o videonun kartina iner ve kart bir an parlar; video YouTube'dan ancak kartta oynat'a basilinca yuklenir.
+(function(){
+  var cubuk = document.getElementById('hizli'); if (!cubuk) return;
+  function yer(){ var n = document.querySelector('nav'); if (!n) return; cubuk.style.marginTop = n.offsetHeight + 'px';
+    document.documentElement.style.setProperty('--hizli-h', (n.offsetHeight + cubuk.offsetHeight) + 'px'); }
+  yer(); window.addEventListener('resize', yer);
+  var liste = (typeof VIDEOS !== 'undefined' ? VIDEOS : []).filter(function(v){ return v.url && v.url.indexOf('http') === 0; });
+  var satir = document.getElementById('hizliVideo'), kutu = document.getElementById('hizliVideoCip'), yt = document.getElementById('hizliYt');
+  if (!liste.length || !satir || !kutu) return;
+  if (yt) { if (typeof YOUTUBE_CHANNEL !== 'undefined' && YOUTUBE_CHANNEL) yt.href = YOUTUBE_CHANNEL; else yt.style.display = 'none'; }
+  liste.forEach(function(v){
+    var a = document.createElement('a'); a.className = 'hizli-cip hizli-vid'; a.href = '#video'; a._v = v;
+    a.addEventListener('click', function(e){
+      var kart = [].slice.call(document.querySelectorAll('#vidGrid .vid-kart')).filter(function(k){ return k._v === v; })[0];
+      if (!kart) return; e.preventDefault(); kart.scrollIntoView({behavior: 'smooth', block: 'center'});
+      kart.classList.remove('hizli-isaret'); void kart.offsetWidth; kart.classList.add('hizli-isaret'); });
+    kutu.insertBefore(a, yt || null); });
+  function dil(l){ [].forEach.call(kutu.querySelectorAll('.hizli-vid'), function(a){ var v = a._v;
+    var b = (l === 'tr' ? v.baslik_tr : v.baslik_en) || v.baslik_en || 'video'; a.textContent = b + (v.sure ? ' \u00b7 ' + v.sure : ''); a.title = b; }); }
+  dil(document.documentElement.lang === 'tr' ? 'tr' : 'en');
+  satir.style.display = ''; yer();
+  if (typeof videoDili === 'function') { var eski = videoDili; videoDili = function(l){ eski(l); dil(l); }; }
+})();
+</script>
 </body>
 </html>
