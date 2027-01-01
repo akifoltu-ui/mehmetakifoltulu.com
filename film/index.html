@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified Film | Mehmet Akif Oltulu</title>
+<meta name="description" content="A film whose numbers carry receipts. Check the copy you have, or make a receipt for your own video and see what was cut, added or changed in a copy of it.">
+<link rel="canonical" href="https://www.mehmetakifoltulu.com/film/">
+<meta property="og:title" content="Verified Film">
+<meta property="og:description" content="Every number in this film has a receipt. Make one for your own video, too, and see what was cut, added or changed in a copy.">
+<meta property="og:url" content="https://www.mehmetakifoltulu.com/film/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.mehmetakifoltulu.com/film/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preload" href="yazi/filmbaslik.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="yazi/filmduz.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="yazi/filmfis.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:'Film Baslik';src:url(yazi/filmbaslik.woff) format('woff');font-display:swap}
+@font-face{font-family:'Film Roman';src:url(yazi/filmroman.woff) format('woff');font-display:swap}
+@font-face{font-family:'Film Duz';src:url(yazi/filmduz.woff) format('woff');font-display:swap;font-weight:400}
+@font-face{font-family:'Film Duz';src:url(yazi/filmduzkoyu.woff) format('woff');font-display:swap;font-weight:600}
+@font-face{font-family:'Film Fis';src:url(yazi/filmfis.woff) format('woff');font-display:swap}
+@font-face{font-family:'Film Mat';src:url(yazi/filmmat.woff) format('woff');font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--salon:#000;--altin:#ffcc78;--krem:#f2ebd9;--soluk:#a4a8b2;--kagit:#fafbfb;--murekkep:#15181c;--gri:#5b636c;--kirmizi:#c8102e;--delik:rgba(21,24,28,.3);--genis:max(1000px,calc((100svh - 300px)*16/9 + 402px));
+  --bas:'Film Baslik','Film Mat',Georgia,serif;--rom:'Film Roman','Film Mat',Georgia,serif;--duz:'Film Duz','Film Mat',system-ui,sans-serif;--fis:'Film Fis','Film Mat',ui-monospace,Menlo,Consolas,monospace;--yan:clamp(18px,3.2vw,48px)}
+html{background:var(--salon);-webkit-text-size-adjust:100%}
+body{font-family:var(--duz);font-size:1.09rem;line-height:1.58;color:var(--murekkep);background:var(--kagit);overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--altin);outline-offset:3px}main :focus-visible{outline-color:var(--murekkep)}
+[hidden]{display:none!important}
+
+/* ---- salon ---- */
+.salon{background:var(--salon);color:var(--krem);padding:0 var(--yan) 46px;--fisen:356px}
+nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{text-decoration:none;letter-spacing:.26em;font-size:.95rem;color:var(--krem);white-space:nowrap}.logo span{color:var(--altin)}
+.dil{border:1px solid rgba(242,235,217,.35);padding:6px 14px;font-size:.98rem}.dil:hover{border-color:var(--altin);color:var(--altin)}
+.sahne{display:grid;grid-template-columns:minmax(0,1fr) var(--fisen);column-gap:clamp(24px,3vw,46px);justify-content:center;grid-template-rows:auto auto;max-width:var(--genis);margin:0 auto}
+.giris{padding:10px 0 24px;max-width:46rem;position:relative;z-index:2}
+h1{font:400 clamp(2.25rem,4.3vw,4rem)/1.06 var(--bas);letter-spacing:-.012em;color:#fff;text-wrap:balance}
+.giris p{margin-top:.7em;max-width:39rem;color:var(--krem)}
+.perde{min-width:0}
+.ekran{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden}
+.ekran.dik{aspect-ratio:4/5}
+@media(min-width:901px){.ekran:not(.dik){margin:-6% 0 -5.4%}}
+.ekran video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ekran svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ekran .bak{fill:none;stroke:var(--altin);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.ekran .egr{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.perdeoynat{position:absolute;inset:0;width:100%;display:grid;place-items:start center;padding-top:10.4%}.dik .perdeoynat{padding-top:25%}
+.perdeoynat span{display:flex;align-items:center;gap:14px;background:var(--altin);color:#000;font-weight:600;font-size:1.14rem;padding:15px 26px 15px 22px}
+.perdeoynat:hover span{background:#fff}
+.perdeoynat svg{position:static;width:18px;height:20px;fill:#000}
+.kumanda{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 18px;align-items:center;padding-top:14px}
+.kd{padding:7px 14px;border:1px solid rgba(242,235,217,.35);font-size:1rem;white-space:nowrap;color:var(--krem)}
+.kd:hover{border-color:var(--altin)}.kd[aria-pressed=true]{border-color:var(--altin);color:var(--altin)}
+.kd.ana{min-width:112px;text-align:center}
+.cubuk{position:relative;height:36px}
+.cubuk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.yol{position:absolute;left:0;right:0;top:17px;height:2px;background:rgba(242,235,217,.28)}
+.gecen{position:absolute;left:0;top:17px;height:2px;background:var(--altin);width:0}
+.bas{position:absolute;top:9px;width:2px;height:18px;background:#fff;margin-left:-1px}
+.cubuk input:focus-visible~.bas{outline:2px solid var(--altin);outline-offset:3px}
+.im{position:absolute;top:5px;width:3px;height:9px;margin-left:-1.5px;background:var(--altin);z-index:2;padding:0}
+.im::after{content:"";position:absolute;inset:-6px -4px}
+.im:hover{height:12px;top:2px}
+.zaman{font-variant-numeric:tabular-nums;color:var(--krem);font-size:1rem;white-space:nowrap}
+.yanlar{display:flex;gap:8px}
+
+/* ---- fis ---- */
+.yuva{grid-column:2;grid-row:1/3;position:relative;min-height:420px}
+.yuva::after{content:"";position:absolute;left:-10px;right:-10px;bottom:0;height:5px;background:#2b2e34}
+.rulo{position:absolute;left:0;right:0;bottom:5px;max-height:calc(100% - 5px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9bec4 #fff}
+.fis{background:#fff;color:var(--murekkep);font:400 .97rem/1.4 var(--fis);padding:26px 20px 20px;position:relative;margin-top:9px}
+.fis::before{content:"";position:absolute;left:0;right:0;top:-8px;height:9px;background:linear-gradient(135deg,transparent 50%,#fff 51%) 0 0/12px 9px repeat-x,linear-gradient(225deg,transparent 50%,#fff 51%) 0 0/12px 9px repeat-x}
+.fis h2{font:400 1.16rem/1.25 var(--fis);text-align:center}
+.fis .alt{text-align:center;margin:5px 0 0}
+.fis hr{border:0;border-top:1.5px dashed var(--delik);margin:13px 0}
+.fis ol{list-style:none}
+.fis li{padding:6px 0 7px}
+.fis li.yeni{animation:bas .24s steps(6)}
+@keyframes bas{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.git{display:grid;grid-template-columns:4.4ch minmax(0,1fr) auto;gap:0 1ch;width:100%;text-align:left;align-items:baseline}
+.git .s{overflow-wrap:anywhere;font-size:1.08em}
+.git:hover .s{text-decoration:underline;text-underline-offset:.2em}
+.fis li p{margin-left:5.4ch;color:var(--gri);line-height:1.32}
+.fis li p.so{color:var(--murekkep)}
+.fis .mk{width:15px;height:13px;align-self:center}.mk path{fill:none;stroke:currentColor;stroke-width:2.4}
+.fis li.dus .mk,.fis li.dus .so{color:var(--kirmizi)}
+.fis dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 1ch}.fis dd{text-align:right}
+.fis .iz{overflow-wrap:anywhere;margin-top:3px;line-height:1.3}
+.fis .ince{border:1px solid var(--murekkep);padding:2px 9px;margin-top:4px}
+.fis .ince:hover{background:var(--murekkep);color:#fff}
+.fis sup,.sayi sup{font-size:.72em;line-height:0}
+.hepsi{display:block;width:100%;margin-top:14px;padding:9px;border:1.5px solid var(--murekkep);text-align:center}.hepsi:hover{background:var(--murekkep);color:#fff}
+
+/* ---- kagit ---- */
+main{position:relative;background:var(--kagit);padding-top:20px}
+main::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:linear-gradient(135deg,transparent 50%,var(--kagit) 51%) 0 0/20px 14px repeat-x,linear-gradient(225deg,transparent 50%,var(--kagit) 51%) 0 0/20px 14px repeat-x}
+section{padding:clamp(56px,9vh,104px) var(--yan)}section>*{max-width:var(--genis);margin-left:auto;margin-right:auto}
+section+section{border-top:1.5px dashed var(--delik)}
+main h2{font:400 clamp(2rem,3.7vw,3.3rem)/1.08 var(--bas);letter-spacing:-.01em;text-wrap:balance}
+main h3{font:400 1.5rem/1.2 var(--rom)}
+.on{margin-top:.9em}.on>span,.dg{display:block;max-width:43rem}
+.dug{display:inline-block;border:1.5px solid var(--murekkep);padding:10px 20px;background:none;text-decoration:none}
+.dug:hover{background:var(--murekkep);color:#fff}.dug.dolu{background:var(--murekkep);color:#fff}.dug.dolu:hover{background:#000}
+.dug:disabled{opacity:.35;cursor:default;background:none;color:inherit}
+.sira{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:18px;align-items:center}
+.birak{display:block;border:2px dashed var(--murekkep);padding:clamp(28px,5vw,56px) 24px;text-align:center;margin-top:30px;cursor:pointer;position:relative}
+.birak:hover,.birak.ust{background:#fff;border-style:solid}
+.birak b{display:block;font:400 clamp(1.4rem,2.4vw,2rem)/1.2 var(--rom)}
+.birak input{position:absolute;opacity:0;width:1px;height:1px}
+.birak:focus-within{outline:2px solid var(--murekkep);outline-offset:4px}
+.ilerle{height:3px;background:rgba(21,24,28,.14);margin-top:22px}.ilerle i{display:block;height:100%;width:0;background:var(--murekkep)}
+.hkm{margin-top:36px}
+.hkm h3{font:400 clamp(1.8rem,3.2vw,2.9rem)/1.1 var(--bas)}
+.hkm.deg h3{color:var(--kirmizi)}
+.hkm>p{max-width:46rem;margin-top:.5em}
+.cift{display:grid;grid-template-columns:5.4ch minmax(0,1fr) minmax(0,1fr) 12.5rem;gap:0 18px;margin-top:24px;align-items:center}
+.cift>*{padding:7px 0}
+.cift .bs{color:var(--gri);border-bottom:1.5px dashed var(--delik)}
+.cift .z{font-variant-numeric:tabular-nums}
+.kes{background:#000;padding:0!important;margin:5px 0;line-height:0}
+.kb{display:block;position:relative;max-width:100%}.kb img,.kb canvas{display:block;width:100%;height:100%}
+.kb i{position:absolute;top:0;bottom:0;border:2px solid var(--kirmizi);background:rgba(200,16,46,.18)}
+.kb .yz{position:absolute;inset:0;display:grid;place-items:center;color:var(--altin);font:400 1.8rem/1 var(--rom);white-space:nowrap}
+.cift .d{line-height:1.3;overflow-wrap:anywhere}.cift .d.deg{color:var(--kirmizi)}
+.film35{background:#000;margin-top:26px;padding:15px 0;position:relative;overflow-x:auto;white-space:nowrap;font-size:0;
+  background-image:radial-gradient(circle at 50% 50%,var(--kagit) 0 2.6px,transparent 3px),radial-gradient(circle at 50% 50%,var(--kagit) 0 2.6px,transparent 3px);background-size:14px 15px,14px 15px;background-position:0 0,0 100%;background-repeat:repeat-x}
+.film35 span{display:inline-block;width:96px;height:54px;margin:0 2px;background-size:cover;position:relative}
+.film35.dik span{width:58px;height:72px}
+.film35 span.deg{outline:3px solid var(--kirmizi);outline-offset:-3px}.film35.bak span.deg{outline:3px dashed var(--altin)}
+.altbilgi{color:var(--gri);margin-top:9px}
+.bulgu{list-style:none;margin-top:22px;border-top:1.5px dashed var(--delik);max-width:60rem}
+.bulgu li{padding:14px 0 16px;border-bottom:1.5px dashed var(--delik)}
+.bulgu p{font:400 clamp(1.16rem,1.7vw,1.4rem)/1.3 var(--rom)}
+.bulgu li.deg p{color:var(--kirmizi)}
+.ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.ikili .kb{background:#000;overflow:hidden}.ikili .kb i{background:none}
+.ikili figcaption{color:var(--gri);margin-top:4px}
+
+/* ---- sahteci ---- */
+.tezgah{margin-top:30px}
+.sahnecik{background:#000;position:relative;overflow:hidden}
+.sahnecik canvas{display:block;width:100%;height:auto}
+.hn{position:absolute;border:1.5px solid transparent}
+.hn:hover{border-color:var(--altin)}.hn[aria-pressed=true]{border-color:var(--altin);background:rgba(255,204,120,.16)}
+.hn.yak{border:2.5px solid #ff3b4e;background:rgba(255,59,78,.16)}
+.sahnecik :focus-visible{outline-color:var(--altin)}
+.secim{display:flex;flex-wrap:wrap;gap:0;margin-top:16px}
+.secim button{border:1.5px solid var(--murekkep);margin:0 -1.5px -1.5px 0;padding:8px 14px;font-family:var(--rom)}
+.secim button:hover{background:#fff}.secim button[aria-pressed=true]{background:var(--murekkep);color:#fff}
+.rk button{min-width:46px;font-size:1.3rem;padding:6px 8px}
+.rk button:disabled{opacity:.25;cursor:default}
+.et{display:block;margin-top:20px;color:var(--gri)}
+.sonuc{font:400 clamp(1.35rem,2.4vw,2rem)/1.22 var(--rom);margin-top:22px;min-height:2.5em}.sonuc.yak{color:var(--kirmizi)}
+
+/* ---- kendi filmin ---- */
+.makine{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);margin-top:28px;align-items:start}
+.kutula{position:relative;background:#000;touch-action:none;line-height:0}
+.kutula video{width:100%;height:auto;display:block;max-height:70vh}
+.kutula canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.mbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:12px}.mbar input{width:100%;accent-color:var(--murekkep)}.mbar .dug{min-width:112px}.mbar span{font-variant-numeric:tabular-nums}
+.alan{margin-top:12px}.alan:first-child{margin-top:0}
+.alan label{display:block;color:var(--gri)}
+.alan input{width:100%;border:0;border-bottom:1.5px solid var(--murekkep);background:none;padding:6px 2px;border-radius:0}
+.alan input:focus{background:#fff}
+.liste{list-style:none;margin-top:18px;border-top:1.5px dashed var(--delik)}
+.liste li{display:grid;grid-template-columns:5ch minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1.5px dashed var(--delik);align-items:center}
+.liste canvas{background:#000;max-width:100%;max-height:44px;grid-column:2}.d sup{font-size:.72em;line-height:0}
+.liste small{font-size:.94em;color:var(--gri);grid-column:2;overflow-wrap:anywhere}
+.uy{color:var(--kirmizi)}
+.uclu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.uclu p{margin-top:.55em}
+.kaynak p+p{margin-top:.7em}
+footer{background:var(--salon);color:var(--soluk);padding:38px var(--yan)}footer p{max-width:var(--genis);margin:0 auto}
+
+@media(max-width:900px){
+  .sahne{display:block;max-width:34rem}
+  .kumanda{grid-template-columns:auto minmax(0,1fr) auto}.yanlar{grid-column:1/-1}
+  .yuva{position:static;min-height:0;margin-top:18px}.yuva::after{position:static;display:block;height:5px;margin:0 -8px}
+  .yuva{display:flex;flex-direction:column}.yuva::after{order:-1}
+  .rulo{position:static;max-height:none;overflow:visible}
+  .fis{margin-top:0;padding-top:16px;padding-bottom:24px;display:flex;flex-direction:column}
+  .fis::before{top:auto;bottom:-8px;transform:scaleY(-1)}
+  .fis ol{display:flex;flex-direction:column-reverse}
+  .fis .ust{order:3;display:flex;flex-direction:column}.fis .ust hr{order:-1}.fis .orta{order:2;margin-top:10px}.fis .son{order:1}.fis .hepsi{margin-top:0}
+  .makine,.uclu{grid-template-columns:minmax(0,1fr)}
+  .cift{grid-template-columns:5ch minmax(0,1fr);gap:0 12px}.cift .bs{display:none}.cift .z{grid-row:span 3;align-self:start}.cift .kes{grid-column:2}.cift .d{grid-column:2;padding:0 0 14px}
+}
+@media(prefers-reduced-motion:reduce){.fis li.yeni{animation:none}}
+</style>
+</head>
+<body>
+<div class="salon">
+<nav><a class="logo" href="/">M.A.<span>OLTULU</span></a><button class="dil" id="langBtn">Türkçe</button></nav>
+<div class="sahne">
+  <header class="giris"><h1 data-i="h1">Every number in this film has a receipt.</h1><p data-i="h1a"></p></header>
+  <div class="perde">
+    <div class="ekran" id="ekran">
+      <video id="film" playsinline preload="metadata"></video>
+      <svg id="isaretler" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <button class="perdeoynat" id="perdeoynat"><span><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z"/></svg><b data-i="oynat" style="font-weight:600"></b></span></button>
+    </div>
+    <div class="kumanda">
+      <button class="kd ana" id="oynat"></button>
+      <div class="cubuk" id="cubuk"><div class="yol"></div><div class="gecen" id="gecen"></div><input type="range" id="kafa" min="0" max="84" step="0.1" value="0"><div class="bas" id="bas"></div></div>
+      <span class="zaman" id="zaman">0:00 / 1:24</span>
+      <div class="yanlar"><button class="kd" id="ses" aria-pressed="true" data-i="ses"></button><button class="kd" id="isaret" aria-pressed="true" data-i="isaret"></button></div>
+    </div>
+  </div>
+  <aside class="yuva"><div class="rulo" id="rulo" tabindex="-1"><div class="fis" id="fis">
+    <div class="ust"><h2 data-i="fis"></h2><p class="alt" data-i="fisa"></p><hr></div>
+    <div class="orta"><ol id="satirlar"></ol><p id="bekle" data-i="hesapliyor"></p></div>
+    <div class="son"><div id="toplam" hidden></div><button class="hepsi" id="hepsi" data-i="hepsi"></button></div>
+  </div></div></aside>
+</div>
+</div>
+
+<main>
+<section id="denetle">
+  <h2 data-i="d"></h2><p class="on"><span data-i="da"></span></p>
+  <label class="birak" id="birak"><input type="file" id="dosya" accept="video/*,.mp4,.mov,.webm,.m4v,.json"><b data-i="birak"></b><span data-i="biraka"></span></label>
+  <div class="sira"><button class="dug" id="ornek" data-i="ornek"></button><a class="dug" href="#sahte" data-i="ornekF"></a><button class="dug" id="baska" data-i="baska"></button><input type="file" id="baskaD" accept=".json,application/json" hidden></div>
+  <p class="altbilgi" id="makbuzadi" hidden></p>
+  <div id="durum" hidden><div class="ilerle"><i id="cizgi"></i></div><p class="altbilgi" id="durumyazi" aria-live="polite"></p><p class="altbilgi" data-i="a_sekme"></p></div>
+  <div class="hkm" id="hukum" aria-live="polite" hidden></div>
+</section>
+
+<section id="sahte">
+  <h2 data-i="s"></h2><p class="on"><span data-i="sa"></span></p>
+  <div class="tezgah">
+    <div class="secim" id="ssayi" role="group"></div>
+    <div class="sahnecik" id="sahnecik" style="margin-top:18px"><canvas id="stuval" width="1200" height="240"></canvas></div>
+    <span class="et" id="syeni"></span><div class="secim rk" id="srakam" role="group" style="margin-top:6px"></div>
+    <span class="et" data-i="s_sik"></span><div class="secim" id="sboy" role="group" style="margin-top:6px"></div>
+    <div class="sira"><button class="dug dolu" id="ssor" data-i="s_denetle"></button><button class="dug" id="sgeri" data-i="s_geri"></button></div>
+    <p class="sonuc" id="ssonuc" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="makbuzkes">
+  <h2 data-i="m"></h2><p class="on"><span data-i="ma"></span></p>
+  <div class="sira"><button class="dug dolu" id="mac" data-i="m_ac"></button><input type="file" id="mdosya" accept="video/*,.mp4,.mov,.webm,.m4v" hidden></div>
+  <div class="makine" id="makine" hidden>
+    <div><div class="kutula" id="kutula"><video id="mfilm" playsinline muted></video><canvas id="mkutu"></canvas></div><div class="mbar"><button class="dug" id="moynat"></button><input type="range" id="mkafa" min="0" max="1" step="0.01" value="0"><span id="mzaman">0:00</span></div><p class="altbilgi" id="mipucu" data-i="m_kutu"></p></div>
+    <div><form id="mform" autocomplete="off">
+      <div class="alan"><label for="msayi" data-i="m_sayi"></label><input id="msayi" maxlength="80"></div>
+      <div class="alan"><label for="mne" data-i="m_ne"></label><input id="mne" maxlength="160"></div>
+      <div class="alan"><label for="mkaynak" data-i="m_kaynak"></label><input id="mkaynak" maxlength="300" data-iy="m_kaynakY"></div>
+      <div class="alan"><label for="mdeger" data-i="m_deger"></label><input id="mdeger" maxlength="60" inputmode="decimal" data-iy="m_degerY"></div>
+      <div class="sira"><button class="dug" id="mekle" type="submit" data-i="m_ekle"></button></div><p class="altbilgi" id="muyari" aria-live="polite"></p></form>
+      <ul class="liste" id="mliste"></ul>
+      <div class="alan"><label for="mad" data-i="m_ad"></label><input id="mad" maxlength="160"></div>
+      <div class="alan"><label for="myapan" data-i="m_yapan"></label><input id="myapan" maxlength="120"></div>
+      <div class="sira"><button class="dug dolu" id="mkes" data-i="m_kes" disabled></button></div>
+      <p class="altbilgi" data-i="m_beyan"></p>
+      <div id="mson" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="nedir">
+  <h2 data-i="n"></h2>
+  <div class="uclu"><div><h3 data-i="n1"></h3><p data-i="n1a"></p></div><div><h3 data-i="n2"></h3><p data-i="n2a"></p></div><div><h3 data-i="n3"></h3><p data-i="n3a"></p></div></div>
+</section>
+<section class="kaynak"><h2 data-i="k"></h2><p class="on" data-i="k1"></p><p data-i="k2"></p><p data-i="k3"></p></section>
+</main>
+<footer><p data-i="f"></p></footer>
+<script src="metin_film_v1.js"></script>
+<script src="motor_film_v1.js"></script>
+<script src="denetci_film_v1.js"></script>
+<script src="cekim_film_v1.js"></script>
+<script src="lab_film_v1.js"></script>
+</body>
+</html>

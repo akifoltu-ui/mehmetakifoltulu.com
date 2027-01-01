@@ -1,0 +1,14 @@
+Verified Film (film/)
+Copyright (c) 2026 Mehmet Akif Oltulu
+
+Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE.txt).
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Required Notice: Copyright (c) 2026 Mehmet Akif Oltulu (https://www.mehmetakifoltulu.com)
+
+The licence covers the page, the checker, the film "A pole-character criterion for the Riemann hypothesis" and its receipt.
+A film you check here and the receipt you make for it stay yours.
+The typeface in yazi/ is Latin Modern, by B. Jackowski and J. M. Nowacki, under the GUST Font License (yazi/LISANS.txt).
+
+Noncommercial use is free. For a commercial licence, contact Mehmet Akif Oltulu <Akifoltu@gmail.com> (ORCID 0009-0003-0928-0854).

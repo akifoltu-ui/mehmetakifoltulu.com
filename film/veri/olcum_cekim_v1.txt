@@ -1,0 +1,138 @@
+VERIFIED FILM: HOW THE CHECKER FOR ORDINARY FILMS WAS MEASURED
+Mehmet Akif Oltulu, Istanbul, 1 January 2027
+https://www.mehmetakifoltulu.com/film/
+(Türkçesi aşağıda)
+
+A visitor makes a receipt for a film on the page and checks a copy with it. These are the measurements of that checker (cekim_film_v1.js), on film clips it did not make itself.
+Predictions were written down and the code was frozen before every exam. Receipts and checks went through the page itself, in Chromium on Linux. After the last exam the 730 frames in its receipts were compared with the films, read without a browser: none of them was a wrong frame.
+
+THREE ANSWERS
+  "The same film", "This copy differs from the film", and between them "The same film; look at the marked spot yourself". The third one is given when a difference stays in a single sample frame or passes the limit by less than half; the two frames are then shown side by side. It is also given when the sound differs slightly and steadily, as it does after a loudness leveller.
+
+THE RESULT, exam 7, final version: 287 copies made from 13 clips, none of them opened before the exam
+  130 honest copies: 0 called different, 1 with a spot to look at
+   all   same   look  diff.
+    26     26      0      0   compressed again; other size, codec, frame rate or brightness
+    78     77      1      0   heavily processed: up to three times compressed, 15 to 60 frames per second, AV1, VP8, VP9, strong tone change, noise, blur, black frame, sound levelled
+    13     13      0      0   set into a blurred background
+    13     13      0      0   with black bars
+  157 shortened or tampered copies: 156 caught with the right kind and place, 1 shown as the spot to look at, 0 neither
+   all caught   look  other
+    11     11      0      0   an excerpt, beginning and end left out
+    23     23      0      0   a piece cut out, 0.4 to 6 s
+    12     12      0      0   a scene of another film put in
+    12     12      0      0   a scene replaced
+    11     11      0      0   one scene mirrored
+    11     11      0      0   a cut and a replaced scene together
+    13     13      0      0   speed changed by 4 to 30%
+    13     13      0      0   mirrored
+    13     13      0      0   enlarged, edges lost
+    13     13      0      0   cropped to another shape
+    13     13      0      0   a channel logo added
+     5      4      1      0   sound muted, beeped or replaced for 0.5 to 4 s
+     7      7      0      0   another sound track
+  tampered copies with an additional finding that was wrong: 0 of 157
+Honest copies called different:
+  none
+Honest copies with a spot to look at:
+  z7_h06_agir.mp4  {"kat": 1, "olcek": 0.5, "fps": "50", "eq": [0.858, 0.029, 1.35, 1], "suzgec": "unsharp=5:5:1.0", "kod": "av1", "crf": 45}  |  Aynı film; işaretli yere bir de sen bak / 0:15,3 ile 0:15,8 arasında seste küçük bir fark var. / Bu kopyanın parlaklığı ya da karşıtlığı ayarlanmış; ölçü buna göre yapıldı.
+Tampered copies in the column "other":
+  none
+Wrong additional findings:
+  none
+
+HOW IT GOT THERE
+  Exam 1, 56 copies of 3 clips, first version of the page. Cuts and inserted scenes were found; subtitles over a moving picture were called changed in untouched copies. The comparison was rewritten: always the same moment, copy against receipt.
+  Exam 2, 207 copies of 7 clips. 152 of 153 tampered copies caught. 4 of 54 honest copies were called different: half a pixel of misplacement beside black bars, dark scenes clipped by a brightness change, one frame with a colour flicker.
+  Exam 3, two further clips. Stopped at the 77th copy: one honest copy with changed contrast was called different. Then 64 honest copies processed as heavily as copies get in practice: 9 were called different, because of frames dropped with the frame rate, colours the screen cannot show, edges beside a black frame, and sound levelling.
+  Exam 4, 345 copies of 10 clips, one of them new. 207 of 213 tampered copies caught, 24 of 24 changed subtitles inside a drawn box among them. 1 of 132 honest copies was called different; it came from the new clip, whose colours had been decoded with another matrix.
+  Exam 5, 356 copies of 19 clips, all of them new. 192 of 204 tampered copies caught. 12 of 152 honest copies were called different. Ten of them came from two receipts that held a wrong frame: a browser can report a jump as finished while the previous frame is still on the screen. In a clip with three frames a second this happened in 12 of 150 jumps. The page now waits until the browser names the frame it is showing; 3,019 jumps measured that way gave the right frame every time. The other two came from a dropped frame on a bare conveyor belt and from a saturated flower.
+  The third answer was added after exam 5; its limit was chosen from the records of the five exams.
+  Exam 6, 257 copies of 13 clips, all of them new. 126 of 127 tampered copies shown. 2 of 130 honest copies were called different, both from a clip with 60 frames a second: the copies had lost two frames in three, the sampled frame and the one after it among them. In fast scenes of such films the receipt now keeps every frame of the next sixteenth of a second.
+  Between exams 6 and 7 the checker was run on 981 further honest copies of 81 clips kept for tuning, processed at random. 9 of them were called different. Each was traced and mended: a film made smaller inside a black frame and darkened at the same time, two shots with a moving camera beside black bars, a film with dark edges of its own, a thin added border, flashing lettering, a loudness leveller on a windy sound, sound squeezed so hard that the codec put noise beside a clear tone, and plain hiss that the codec had replaced with hiss of its own.
+  Exam 7, 13 clips never opened before, the result above.
+
+WHAT SETS THE LIMIT
+  The receipt holds one small frame every half second (at most 240 frames, so fewer per second in films over two minutes), in fast scenes also the frames right after it, and a trace of the sound. A change that is shorter, or that stays in a spot smaller than about a twentieth of the picture, is seen when a box is drawn around it. A fine mosaic over fine texture averages out in the small frame; a box covers that as well.
+  A copy that is both cropped and cut, or filmed from a screen, is reported as not matched.
+  The sound of a copy with changed speed is left unmeasured, and the page says so.
+  In clips of two or three seconds a small change of speed can pass as the same film.
+  On the two-core machine of the exam a check took 27 seconds in the median and 299 at most, two checks running side by side.
+
+THE CLIPS (used for the exams only)
+  Exams 5, 6 and 7: example clips that ship with open-source projects: intel-iot-devkit/sample-videos (CC BY 4.0), OpenCV, torchvision, mmaction2, mmtracking, decord, moviepy, MDN, co-tracker, sam2, Depth-Anything-V2, Video-Depth-Anything, imageio-binaries, Track-Anything, Grounded-SAM-2, pips2, vggt, twitchslam, gpmf-parser, ByteTrack, OC_SORT, CarND-LaneLines-P1, Segment-and-Track-Anything.
+  Exams 1 to 4: Tears of Steel, Sintel, Big Buck Bunny, (c) Blender Foundation, CC BY 3.0. His Girl Friday (1940) and a Chaplin film. Recordings from intel-iot-devkit/sample-videos and scikit-video. The subtitles were written for the exam.
+  Two clips of exam 7 were shown at double speed to reach 60 frames a second.
+  Copies with a person in the picture were only recompressed, cut, joined, sped up, mirrored, cropped, marked with a logo or given other sound.
+
+SHA-256
+  prediction file, exam 7  7aff625335cbbd76959f10d835d2921902f6068a293e028717837ad0152b0372
+  prediction file, exam 6  ffd9da0c2c2600ef220986d0498fff9db792d849ef6e4d9adeecf44f6df54f37
+  prediction file, exam 5  29c724ededa122c836555062d8e54f512b784bca059670d168ce04f44cb1bcf9
+  prediction file, exam 4  fc986965b51dcd131328df6df0d9c9fb693095d72463dec7e84a924f9b350d9e
+  prediction file, exam 3  3b4c1b8ba0218529a2f097cf212e254ff2988918992c9da8bd61fdd9fc15d8f2
+  prediction file, exam 2  a32defdb404ac74972cf032d54e5ddcd97cf61c64a1652d3e0deb22b899c60bc
+  prediction file, exam 1  93cc1eab0315b1def7b0aefbea28974b2919fe93e42bd17f47b130e93d6d0532
+  cekim_film_v1.js in exam 7 and on the page  ea1c0a602b0ed5e97840f808a1c56dd99e3de9e45b6e9584e4ff7757a988cdbc
+
+----------------------------------------------------------------
+
+DOĞRULANMIŞ FİLM: SIRADAN FİLMLER İÇİN DENETÇİ NASIL ÖLÇÜLDÜ
+Mehmet Akif Oltulu, İstanbul, 1 Ocak 2027
+
+Ziyaretçi sayfada bir filme makbuz keser, bir kopyayı onunla denetler. Bunlar o denetçinin (cekim_film_v1.js), kendi üretmediği film kesitlerindeki ölçümleridir.
+Her sınavdan önce öngörüler yazıldı ve kod donduruldu. Makbuz ve denetim sayfanın kendisinden geçti; tarayıcı Linux üzerinde Chromium. Son sınavdan sonra makbuzlardaki 730 kare, tarayıcısız okunan filmlerle kıyaslandı: yanlış kare yok.
+
+ÜÇ CEVAP
+  "Aynı film", "Bu kopya filmin aslından farklı", ikisinin arasında "Aynı film; işaretli yere bir de sen bak". Üçüncüsü, fark tek bir örnek karede kaldığında ya da sınırı yarısından az aştığında verilir; o zaman iki kare yan yana gösterilir. Seste küçük ve sürekli bir fark varsa da verilir; ses dengeleyici böyle bir iz bırakır.
+
+SONUÇ, 7. sınav, son sürüm: sınavdan önce hiç açılmamış 13 kesitten 287 kopya
+  130 dürüst kopya: 0 tanesine "farklı" dendi, 1 tanesinde bakılacak bir yer gösterildi
+   hepsi  aynı    bak  farklı
+    26     26      0      0   yeniden sıkıştırılmış; boyu, kodlayıcısı, kare hızı ya da parlaklığı değişmiş
+    78     77      1      0   ağır işlenmiş: üç kuşak sıkıştırma, saniyede 15 ile 60 kare, AV1, VP8, VP9, güçlü ton ayarı, gürültü, bulanıklık, siyah çerçeve, ses dengeleyici
+    13     13      0      0   bulanık bir arka plana yerleştirilmiş
+    13     13      0      0   siyah şeritli
+  157 kısaltılmış ya da oynanmış kopya: 156 tanesi türü ve yeri doğru olarak yakalandı, 1 tanesinde doğru yer "bir de sen bak" diye gösterildi, 0 tanesi ikisine de girmedi
+   hepsi yakal.   bak  öteki
+    11     11      0      0   parça: başı ve sonu alınmış
+    23     23      0      0   arasından 0,4 ile 6 saniye çıkarılmış
+    12     12      0      0   araya başka bir filmden sahne konmuş
+    12     12      0      0   bir sahnesi değiştirilmiş
+    11     11      0      0   bir sahnesi aynalanmış
+    11     11      0      0   hem kesilmiş hem bir sahnesi değiştirilmiş
+    13     13      0      0   hızı %4 ile %30 arasında değiştirilmiş
+    13     13      0      0   aynalanmış
+    13     13      0      0   yakınlaştırılmış, kenarları kesilmiş
+    13     13      0      0   başka bir biçime kırpılmış
+    13     13      0      0   kanal logosu eklenmiş
+     5      4      1      0   sesi 0,5 ile 4 saniye susturulmuş, biplenmiş ya da değiştirilmiş
+     7      7      0      0   sesi baştan sona başka
+  fazladan ve yanlış bir bulgu taşıyan oynanmış kopya: 0 / 157
+"Farklı" denen dürüst kopyalar:
+  yok
+Bakılacak yer gösterilen dürüst kopyalar:
+  z7_h06_agir.mp4  {"kat": 1, "olcek": 0.5, "fps": "50", "eq": [0.858, 0.029, 1.35, 1], "suzgec": "unsharp=5:5:1.0", "kod": "av1", "crf": 45}  |  Aynı film; işaretli yere bir de sen bak / 0:15,3 ile 0:15,8 arasında seste küçük bir fark var. / Bu kopyanın parlaklığı ya da karşıtlığı ayarlanmış; ölçü buna göre yapıldı.
+"Öteki" sütunundaki oynanmış kopyalar:
+  yok
+Fazladan yanlış bulgu:
+  yok
+
+BURAYA NASIL GELİNDİ
+  1. sınav, 3 kesitten 56 kopya, sayfanın ilk sürümü. Kesikler ve eklenen sahneler bulundu; akan görüntünün üstündeki altyazılara, dokunulmamış kopyalarda da "değişmiş" dendi. Kıyas yeniden yazıldı: hep aynı an, kopya ile makbuz.
+  2. sınav, 7 kesitten 207 kopya. Oynanmış 153 kopyanın 152 tanesi yakalandı. Dürüst 54 kopyanın 4 tanesine "farklı" dendi: siyah şeridin yanında yarım piksellik kayma, parlaklık ayarıyla siyaha yapışan koyu sahneler, tek karelik renk oynaması.
+  3. sınav, iki yeni kesit. 77. kopyada durduruldu: karşıtlığı değişmiş dürüst bir kopyaya "farklı" dendi. Ardından gerçekte olabileceği kadar ağır işlenmiş 64 dürüst kopya: dokuzuna "farklı" dendi. Sebepler: kare hızıyla atılan kareler, ekranın gösteremediği renkler, siyah çerçeveye değen kenarlar, ses dengeleyici.
+  4. sınav, 10 kesitten 345 kopya, kesitlerden biri yeni. Oynanmış 213 kopyanın 207 tanesi yakalandı; çevresine kutu çizilmiş 24 altyazı değişikliğinin 24'ü de bunun içinde. Dürüst 132 kopyanın 1 tanesine "farklı" dendi; yeni kesittendi, renkleri başka bir matrisle açılmıştı.
+  5. sınav, 19 kesitten 356 kopya, kesitlerin hepsi yeni. Oynanmış 204 kopyanın 192 tanesi yakalandı. Dürüst 152 kopyanın 12 tanesine "farklı" dendi. Onu, içinde yanlış kare duran iki makbuzdan geldi: tarayıcı, ekranda hâlâ bir önceki kare dururken gidişi bitmiş sayabiliyor. Saniyede üç karelik bir kesitte 150 gidişin 12'sinde böyle oldu. Sayfa artık tarayıcının gösterdiği kareyi kendi zamanıyla bildirmesini bekliyor; bu yolla ölçülen 3.019 gidişin hepsinde doğru kare geldi. Kalan ikisi, boş bir taşıma bandında atlanmış bir kareden ve rengi artırılmış bir çiçekten geldi.
+  Üçüncü cevap 5. sınavdan sonra eklendi; sınırı beş sınavın kayıtlarından seçildi.
+  6. sınav, 13 kesitten 257 kopya, kesitlerin hepsi yeni. Oynanmış 127 kopyanın 126 tanesi gösterildi. Dürüst 130 kopyanın 2 tanesine "farklı" dendi; ikisi de saniyede 60 karelik bir kesittendi: kopyalarda karelerin üçte ikisi atılmıştı, örnek kare ile ardındaki kare de atılanların içindeydi. Makbuz artık böyle filmlerin hızlı sahnelerinde, saniyenin on altıda biri içindeki bütün kareleri saklıyor.
+  6. ile 7. sınav arasında denetçi, ayar için ayrılmış 81 kesitin rastgele işlenmiş 981 dürüst kopyasında daha koşuldu. 9 tanesine "farklı" dendi. Her birinin sebebi ölçülüp giderildi: siyah çerçeve içinde küçültülürken koyulaştırılmış film, siyah şerit yanında hareketli kamerayla çekilmiş iki görüntü, kendi kenarı koyu olan film, eklenmiş ince kenar, yanıp sönen yazı, rüzgârlı seste ses dengeleyici, berrak bir sesin yanına gürültü koyacak kadar sıkıştırılmış ses ve kodlayıcının kendi hışırtısıyla değiştirdiği düz bir hışırtı.
+  7. sınav, daha önce hiç açılmamış 13 kesit: yukarıdaki sonuç.
+
+SINIRI NE BELİRLİYOR
+  Makbuz yarım saniyede bir küçük kare (en çok 240 kare; iki dakikadan uzun filmde saniyeye düşen kare azalır), hızlı sahnede onun hemen ardındaki kareleri ve sesin izini taşır. Daha kısa süren ya da görüntünün yaklaşık yirmide birinden küçük bir yerde kalan oynama, çevresine kutu çizilince görülür. İnce desenin üstündeki ince mozaik küçük karede ortalanıp kaybolur; onu da kutu yakalar.
+  Hem kırpılmış hem kesilmiş ya da ekrandan çekilmiş kopya, eşleşmedi diye bildirilir.
+  Hızı değiştirilmiş kopyanın sesi ölçülmez; sayfa bunu söyler.
+  İki üç saniyelik kesitte küçük bir hız değişikliği aynı film diye geçebilir.
+  Sınavın iki çekirdekli makinesinde, iki denetim yan yana koşarken, bir denetim ortanca 27 saniye, en çok 299 saniye sürdü.
+  7. sınavın iki kesiti, saniyede 60 kareye çıksın diye iki kat hızda gösterildi.

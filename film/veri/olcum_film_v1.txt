@@ -1,0 +1,77 @@
+VERIFIED FILM: HOW THE COPY CHECKER WAS MEASURED
+Mehmet Akif Oltulu, Istanbul, 31 December 2026
+https://www.mehmetakifoltulu.com/film/
+
+The checker gives every text on the screen one verdict: matches the receipt, changed, or not clear enough at this size.
+Predictions were written down before every exam. Thresholds were chosen on copies kept apart from the exams.
+
+THE RESULT, final version
+  22 honest full copies (H.264, AV1, VP8, VP9; grain and shifted colours; short side 300 to 900 pixels), 2,288 texts
+      2,232 match, 56 not clear enough, 0 changed
+  20 forged full copies (short side 400 to 900 pixels), 1,211 forged texts
+      1,062 changed, 149 not clear enough, 0 matching
+      540 pixels and above: 835 of 842 named as changed
+      the forged number was read off the screen exactly in 451 of 454 cases
+  12 honest copies with random cuts, 1,144 texts measured: 0 called changed
+  8 forged copies with random cuts, 445 forged texts measured: 0 called matching
+  11 copies with a logo, a watermark or a caption strip: all recognised, and marked as different
+  place in the film found in 31 of 31 cut, shortened or marked copies; 43 of 43 offsets within one frame, the largest error 0.01 s
+
+HOW IT GOT THERE
+  Exam 1, 70 copies. 5 forged texts passed as matching, 3 honest texts were called changed. Causes measured, checker corrected.
+  Exam 2, 38 new copies. Every prediction held: 0 of 1,107 forged texts passed, 0 of 1,664 honest texts accused. The rules for reading texts have stayed the same since.
+  Exam 3, 20 new copies. Full copies held. 4 cut copies were placed wrongly, and 61 honest texts were called changed. The placing was rewritten.
+  Exam 4, 49 new copies, most of them cut. 0 of 3,057 texts accused in honest copies, 0 of 955 forged texts passed. One marked excerpt stopped the checker; two copies were placed 0.12 s and 0.35 s off, and 1 honest text was called changed for it. Corrected; in the slowest scene of the film the place still carries about a tenth of a second.
+  Exam 5, 34 new copies with cuts and marks, and the full copies again, final version: the result above. All five predictions held.
+
+How it looks: at each text in two or three random frames (up to five when they are unclear), at the running counter in seven, at the rest of the picture in 42 small sample frames.
+How the forgeries were made: the film was drawn again with other digits and other counter values; in further copies signs and dots were erased, turned round or added on the finished frames. Then everything was compressed.
+Random cuts were played from a cut list on an already compressed copy; the exams also hold copies that were cut and then compressed again.
+The full copies are those of exams 2 and 3, measured again with the final version.
+
+MD5 of the prediction files
+  v1.1  2aa7137006f438189fa4635d28c2ac77
+  v1.2  d9cb5ba3e28bd60fa1f9ee02cdc72ab3
+  v1.3  933e07c467a46da4aa5a48a2a8f06676
+  v1.4  5415ca08eb3f95d40dd07c5bc9ded221
+  v1.5  9227ab536a0af06dec729815e253958e
+MD5 of the full record  e4dec6e6587d093e039ceb2e0c42effa
+
+
+DOĞRULANMIŞ FİLM: KOPYA DENETÇİSİ NASIL ÖLÇÜLDÜ
+Mehmet Akif Oltulu, İstanbul, 31 Aralık 2026
+
+Denetçi ekrandaki her yazıya bir hüküm verir: makbuzla tutuyor, değişmiş ya da bu boyda yeterince net değil.
+Her sınavdan önce öngörüler yazıldı. Eşikler sınavlardan ayrı tutulan kopyalarda seçildi.
+
+SONUÇ, son sürüm
+  22 asıl tam kopya (H.264, AV1, VP8, VP9; gren ve kaydırılmış renk; kısa kenar 300 ile 900 piksel arası), 2.288 yazı
+      2.232 tutuyor, 56 yeterince net değil, 0 değişmiş
+  20 sahte tam kopya (kısa kenar 400 ile 900 piksel arası), 1.211 sahte yazı
+      1.062 değişmiş, 149 yeterince net değil, 0 tutuyor
+      540 piksel ve üstü: 842 sahtenin 835 tanesi adıyla gösterildi
+      sahte sayı 454 durumun 451 tanesinde ekrandan birebir okundu
+  Rastgele kesilmiş 12 asıl kopya, ölçülen 1.144 yazı: değişmiş denen 0
+  Rastgele kesilmiş 8 sahte kopya, ölçülen 445 sahte yazı: tutuyor denen 0
+  Logo, filigran ya da yazı şeridi taşıyan 11 kopya: hepsi tanındı ve farklı diye işaretlendi
+  Kesilmiş, kısaltılmış ya da işaretlenmiş 31 kopyanın 31 tanesinde filmdeki yeri bulundu; 43 kaymanın 43 tanesi bir kare içinde, en büyük sapma 0,01 sn
+
+BURAYA NASIL GELİNDİ
+  1. sınav, 70 kopya. 5 sahte yazı tutuyor diye geçti, 3 asıl yazıya değişmiş dendi. Sebepleri ölçüldü, denetçi düzeltildi.
+  2. sınav, 38 yeni kopya. Bütün öngörüler tuttu: 1.107 sahte yazıdan geçen 0, 1.664 asıl yazıdan suçlanan 0. Yazı okuma kuralları o günden beri aynı.
+  3. sınav, 20 yeni kopya. Tam kopyalar tuttu. Kesilmiş 4 kopyanın yeri yanlış bulundu, 61 asıl yazıya değişmiş dendi. Yer bulma baştan yazıldı.
+  4. sınav, çoğu kesilmiş 49 yeni kopya. Asıl kopyalardaki 3.057 yazıdan suçlanan 0, 955 sahte yazıdan geçen 0. Filigranlı bir parça denetçiyi durdurdu; iki kopyanın yeri 0,12 ve 0,35 sn yanlıştı, bu yüzden 1 asıl yazıya değişmiş dendi. Düzeltildi; filmin en yavaş sahnesinde yer hâlâ saniyenin onda biri kadar belirsiz.
+  5. sınav, kesilmiş ve işaretlenmiş 34 yeni kopya ile bütün tam kopyalar, son sürüm: yukarıdaki sonuç. Beş öngörünün beşi de tuttu.
+
+Nasıl bakar: her yazıya rastgele iki ya da üç karede (net değilse beşe kadar), akan sayaca yedi karede, resmin geri kalanına 42 küçük örnek karede.
+Sahteler nasıl yapıldı: film başka rakamlar ve başka sayaç değerleriyle yeniden çizildi; başka kopyalarda işaretler ve noktalar bitmiş karelerin üstünde silindi, ters çevrildi ya da eklendi. Sonra hepsi sıkıştırıldı.
+Rastgele kesimler, sıkıştırılmış bir kopya üzerinde kesim listesinden oynatıldı; sınavlarda kesildikten sonra yeniden sıkıştırılmış kopyalar da var.
+Tam kopyalar 2. ve 3. sınavın kopyalarıdır; son sürümle yeniden ölçüldü.
+
+Öngörü dosyalarının MD5 özetleri
+  v1.1  2aa7137006f438189fa4635d28c2ac77
+  v1.2  d9cb5ba3e28bd60fa1f9ee02cdc72ab3
+  v1.3  933e07c467a46da4aa5a48a2a8f06676
+  v1.4  5415ca08eb3f95d40dd07c5bc9ded221
+  v1.5  9227ab536a0af06dec729815e253958e
+Tam kaydın MD5 özeti  e4dec6e6587d093e039ceb2e0c42effa
