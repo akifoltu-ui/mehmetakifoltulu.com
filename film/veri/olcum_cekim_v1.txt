@@ -1,5 +1,5 @@
 VERIFIED FILM: HOW THE CHECKER FOR ORDINARY FILMS WAS MEASURED
-Mehmet Akif Oltulu, Istanbul, 1 January 2027
+Mehmet Akif Oltulu, Istanbul, 2 January 2027
 https://www.mehmetakifoltulu.com/film/
 (Türkçesi aşağıda)
 
@@ -9,7 +9,7 @@ Predictions were written down and the code was frozen before every exam. Receipt
 THREE ANSWERS
   "The same film", "This copy differs from the film", and between them "The same film; look at the marked spot yourself". The third one is given when a difference stays in a single sample frame or passes the limit by less than half; the two frames are then shown side by side. It is also given when the sound differs slightly and steadily, as it does after a loudness leveller.
 
-THE RESULT, exam 7, final version: 287 copies made from 13 clips, none of them opened before the exam
+THE RESULT, exam 7: 287 copies made from 13 clips, none of them opened before the exam
   130 honest copies: 0 called different, 1 with a spot to look at
    all   same   look  diff.
     26     26      0      0   compressed again; other size, codec, frame rate or brightness
@@ -41,6 +41,14 @@ Tampered copies in the column "other":
 Wrong additional findings:
   none
 
+BOXES, exam 9, final version
+  Exam 7 drew no boxes. After the page was published, random boxes in untouched copies were called changed 3 times in 300. The rule for boxes was rewritten and examined on its own. Exam 8 still called 2 of 780 random boxes changed, both on one pale strip of horizon whose faint detail heavy compression had wiped out; exam 9 was held on the version on the page. The measurement of frames and sound stayed as it was: 174 copies of exam 7, checked again in exam 8, gave the same answer 174 times, sample frame by sample frame.
+  A box is read every half second for as long as its content stays in place, at most 24 times. A difference counts when it is as large as the contrast of the box and at least 25 grey levels, larger than the box's own lines would give if they moved by one pixel, larger than the movement of that place, which the receipt keeps for every reading, and clearly above the general wear of the box. It also counts when two readings in a row stand three times above the best readings of the same box. Two readings in a row: "changed". A single one: "look yourself".
+  Ten boxes drawn at random in each of 25 further clips, read in 100 untouched copies, three in four of them heavily processed: 1,000 boxes, 0 called changed, 0 shown as a spot to look at, 140 reported as not clear enough to read.
+  Four lines of text set into each of four clips (subtitle, date or count in a corner, price tag, title), then one digit, sign or word changed in each of 48 copies, the smallest 320 pixels wide: 45 called changed, where at least 46 had been predicted; the other 3, a single digit in 12 or 13 pixel type each, were reported as not clear enough to read. Boxes around text that had not been changed: 192, 0 called changed. Exam 8, other clips and texts: 48 of 48 called changed, 0 of 192 untouched ones.
+  Small spots (4 to 16% of the width) pixelated, blurred, blackened or filled for 1 to 4 s in seven clips: 28 copies. 26 were shown without any help from a box; 24 by the box drawn around them (21 called changed, 3 to look at); 27 by one or the other. Exam 8, other clips: 25 of 28 by one or the other. In places that move, a box often stays unreadable, and the page says so.
+  In exam 8 the sealed scorer matched the boxes by their order; it was corrected to match them by name, as the prediction file says. Criteria and limits stayed as sealed.
+
 HOW IT GOT THERE
   Exam 1, 56 copies of 3 clips, first version of the page. Cuts and inserted scenes were found; subtitles over a moving picture were called changed in untouched copies. The comparison was rewritten: always the same moment, copy against receipt.
   Exam 2, 207 copies of 7 clips. 152 of 153 tampered copies caught. 4 of 54 honest copies were called different: half a pixel of misplacement beside black bars, dark scenes clipped by a brightness change, one frame with a colour flicker.
@@ -50,22 +58,24 @@ HOW IT GOT THERE
   The third answer was added after exam 5; its limit was chosen from the records of the five exams.
   Exam 6, 257 copies of 13 clips, all of them new. 126 of 127 tampered copies shown. 2 of 130 honest copies were called different, both from a clip with 60 frames a second: the copies had lost two frames in three, the sampled frame and the one after it among them. In fast scenes of such films the receipt now keeps every frame of the next sixteenth of a second.
   Between exams 6 and 7 the checker was run on 981 further honest copies of 81 clips kept for tuning, processed at random. 9 of them were called different. Each was traced and mended: a film made smaller inside a black frame and darkened at the same time, two shots with a moving camera beside black bars, a film with dark edges of its own, a thin added border, flashing lettering, a loudness leveller on a windy sound, sound squeezed so hard that the codec put noise beside a clear tone, and plain hiss that the codec had replaced with hiss of its own.
-  Exam 7, 13 clips never opened before, the result above.
+  Exam 7, 13 clips never opened before, and exams 8 and 9, the boxes: the results above.
 
 WHAT SETS THE LIMIT
-  The receipt holds one small frame every half second (at most 240 frames, so fewer per second in films over two minutes), in fast scenes also the frames right after it, and a trace of the sound. A change that is shorter, or that stays in a spot smaller than about a twentieth of the picture, is seen when a box is drawn around it. A fine mosaic over fine texture averages out in the small frame; a box covers that as well.
+  The receipt holds one small frame every half second (at most 240 frames, so fewer per second in films over two minutes), in fast scenes also the frames right after it, and a trace of the sound. It sees a change that lasts half a second or longer; the smaller the spot, the longer and stronger the change has to be. A number or a line of text is seen down to one digit when a box is drawn around it. A change shorter than half a second can fall between two samples, with or without a box.
   A copy that is both cropped and cut, or filmed from a screen, is reported as not matched.
   The sound of a copy with changed speed is left unmeasured, and the page says so.
   In clips of two or three seconds a small change of speed can pass as the same film.
   On the two-core machine of the exam a check took 27 seconds in the median and 299 at most, two checks running side by side.
 
 THE CLIPS (used for the exams only)
-  Exams 5, 6 and 7: example clips that ship with open-source projects: intel-iot-devkit/sample-videos (CC BY 4.0), OpenCV, torchvision, mmaction2, mmtracking, decord, moviepy, MDN, co-tracker, sam2, Depth-Anything-V2, Video-Depth-Anything, imageio-binaries, Track-Anything, Grounded-SAM-2, pips2, vggt, twitchslam, gpmf-parser, ByteTrack, OC_SORT, CarND-LaneLines-P1, Segment-and-Track-Anything.
+  Exams 5 to 9: example clips that ship with open-source projects: intel-iot-devkit/sample-videos (CC BY 4.0), OpenCV, torchvision, mmaction2, mmtracking, decord, moviepy, MDN, co-tracker, sam2, Depth-Anything-V2, Video-Depth-Anything, imageio-binaries, Track-Anything, Grounded-SAM-2, pips2, vggt, twitchslam, gpmf-parser, ByteTrack, OC_SORT, CarND-LaneLines-P1, Segment-and-Track-Anything.
   Exams 1 to 4: Tears of Steel, Sintel, Big Buck Bunny, (c) Blender Foundation, CC BY 3.0. His Girl Friday (1940) and a Chaplin film. Recordings from intel-iot-devkit/sample-videos and scikit-video. The subtitles were written for the exam.
   Two clips of exam 7 were shown at double speed to reach 60 frames a second.
   Copies with a person in the picture were only recompressed, cut, joined, sped up, mirrored, cropped, marked with a logo or given other sound.
 
 SHA-256
+  prediction file, exam 9  cd05db9fed4b445a298f8495395c8acec75ed01b79d7a0de4f2c595a40d999bc
+  prediction file, exam 8  df4e2b35b81a9efaee14bac0e7b46546e9657d7903cbd76f75326bc3479ed578
   prediction file, exam 7  7aff625335cbbd76959f10d835d2921902f6068a293e028717837ad0152b0372
   prediction file, exam 6  ffd9da0c2c2600ef220986d0498fff9db792d849ef6e4d9adeecf44f6df54f37
   prediction file, exam 5  29c724ededa122c836555062d8e54f512b784bca059670d168ce04f44cb1bcf9
@@ -73,12 +83,16 @@ SHA-256
   prediction file, exam 3  3b4c1b8ba0218529a2f097cf212e254ff2988918992c9da8bd61fdd9fc15d8f2
   prediction file, exam 2  a32defdb404ac74972cf032d54e5ddcd97cf61c64a1652d3e0deb22b899c60bc
   prediction file, exam 1  93cc1eab0315b1def7b0aefbea28974b2919fe93e42bd17f47b130e93d6d0532
-  cekim_film_v1.js in exam 7 and on the page  ea1c0a602b0ed5e97840f808a1c56dd99e3de9e45b6e9584e4ff7757a988cdbc
+  note on copy sizes, exam 9  ce9bbd4cb2508e1bcc3a7f3aadcfb79ee0cd74afeb63544ee0b5daf252a45180
+  note on the scorer, exam 8  5c30d408c554d8a4d6e0685e0d78cb68c6faa41e36e0f60a92f34efd358ac3e9
+  cekim_film_v1.js in exam 7  ea1c0a602b0ed5e97840f808a1c56dd99e3de9e45b6e9584e4ff7757a988cdbc
+  cekim_film_v1.js in exam 8  abb2ea05f1ffd72233a0218cb85f9f00e9ad1610bd643207ebcc2136f1c2a37b
+  cekim_film_v1.js in exam 9 and on the page  082cced5d189c83be31b475f950353507ea2d9f7e76e8722140cc21b9b0ddf96
 
 ----------------------------------------------------------------
 
 DOĞRULANMIŞ FİLM: SIRADAN FİLMLER İÇİN DENETÇİ NASIL ÖLÇÜLDÜ
-Mehmet Akif Oltulu, İstanbul, 1 Ocak 2027
+Mehmet Akif Oltulu, İstanbul, 2 Ocak 2027
 
 Ziyaretçi sayfada bir filme makbuz keser, bir kopyayı onunla denetler. Bunlar o denetçinin (cekim_film_v1.js), kendi üretmediği film kesitlerindeki ölçümleridir.
 Her sınavdan önce öngörüler yazıldı ve kod donduruldu. Makbuz ve denetim sayfanın kendisinden geçti; tarayıcı Linux üzerinde Chromium. Son sınavdan sonra makbuzlardaki 730 kare, tarayıcısız okunan filmlerle kıyaslandı: yanlış kare yok.
@@ -86,7 +100,7 @@ Her sınavdan önce öngörüler yazıldı ve kod donduruldu. Makbuz ve denetim 
 ÜÇ CEVAP
   "Aynı film", "Bu kopya filmin aslından farklı", ikisinin arasında "Aynı film; işaretli yere bir de sen bak". Üçüncüsü, fark tek bir örnek karede kaldığında ya da sınırı yarısından az aştığında verilir; o zaman iki kare yan yana gösterilir. Seste küçük ve sürekli bir fark varsa da verilir; ses dengeleyici böyle bir iz bırakır.
 
-SONUÇ, 7. sınav, son sürüm: sınavdan önce hiç açılmamış 13 kesitten 287 kopya
+SONUÇ, 7. sınav: sınavdan önce hiç açılmamış 13 kesitten 287 kopya
   130 dürüst kopya: 0 tanesine "farklı" dendi, 1 tanesinde bakılacak bir yer gösterildi
    hepsi  aynı    bak  farklı
     26     26      0      0   yeniden sıkıştırılmış; boyu, kodlayıcısı, kare hızı ya da parlaklığı değişmiş
@@ -118,6 +132,14 @@ Bakılacak yer gösterilen dürüst kopyalar:
 Fazladan yanlış bulgu:
   yok
 
+KUTULAR, 9. sınav, son sürüm
+  7. sınavda kutu çizilmemişti. Sayfa yayına girdikten sonra, dokunulmamış kopyalara rastgele çizilen 300 kutunun 3'üne "değişmiş" dendiği görüldü. Kutu kuralı yeniden yazıldı ve ayrıca sınandı. 8. sınavda 780 rastgele kutunun 2 tanesine yine "değişmiş" dendi; ikisi de, soluk ayrıntısını ağır sıkıştırmanın sildiği aynı ufuk şeridiydi. 9. sınav, sayfada duran sürümle yapıldı. Kare ve ses ölçüsüne dokunulmadı: 7. sınavın 174 kopyası 8. sınavda yeniden denetlendi, 174 tanesi örnek kare örnek kare aynı cevabı verdi.
+  Kutu, içindeki yerinde durduğu sürece yarım saniyede bir okunur, en çok 24 kez. Fark; kutunun karşıtlığı kadar ve en az 25 gri basamak büyükse, kutunun çizgileri bir piksel kaysa oluşacak farktan büyükse, o yerin kendi hareketinden (makbuz her okumada bunu da saklar) büyükse ve kutunun genel bozulmasının belirgin üstündeyse sayılır. Arka arkaya iki okuma aynı kutunun en iyi okumalarının üç katına çıkarsa da sayılır. Arka arkaya iki okumada: "değişmiş". Tek okumada: "bir de sen bak".
+  Başka 25 kesitin her birine rastgele çizilen on kutu, dörtte üçü ağır işlenmiş 100 dokunulmamış kopyada okundu: 1.000 kutunun 0 tanesine "değişmiş" dendi, 0 tanesi bakılacak yer diye gösterildi, 140 tanesi için "yeterince net değil" dendi.
+  Dört kesitin her birine dört yazı işlendi (altyazı, köşede tarih ya da sayaç, fiyat plakası, başlık); en küçüğü 320 piksel geniş 48 kopyanın her birinde tek bir rakam, işaret ya da sözcük değiştirildi: 45 tanesine "değişmiş" dendi, öngörü en az 46'ydı; kalan 3 tanesi, her birinde 12 ya da 13 piksellik yazıda tek bir rakam, "net okunamıyor" diye bildirildi. Değiştirilmemiş yazının çevresindeki 192 kutunun 0 tanesine "değişmiş" dendi. 8. sınavda, başka kesit ve yazılarla: 48 değişikliğin 48 tanesi, dokunulmamış 192 kutunun 0 tanesi.
+  Yedi kesitte küçük yerler (görüntü genişliğinin %4 ile %16'sı) 1 ile 4 saniye mozaiklendi, bulanıklaştırıldı, karartıldı ya da dolduruldu: 28 kopya. 26 tanesi kutunun yardımı olmadan gösterildi; 24 tanesi çevresine çizilen kutuyla (21 "değişmiş", 3 "bir de sen bak"); ikisinden en az biriyle 27. 8. sınavda, başka kesitlerle: 28 kopyanın 25 tanesi. Hareketli yerde kutu çoğu zaman okunamaz; sayfa bunu söyler.
+  8. sınavda mühürlenen puanlayıcı kutuları sırasıyla eşliyordu; ön kayıtta yazdığı gibi adıyla eşleyecek biçimde düzeltildi. Ölçüt ve sınırlar mühürlendiği gibi kaldı.
+
 BURAYA NASIL GELİNDİ
   1. sınav, 3 kesitten 56 kopya, sayfanın ilk sürümü. Kesikler ve eklenen sahneler bulundu; akan görüntünün üstündeki altyazılara, dokunulmamış kopyalarda da "değişmiş" dendi. Kıyas yeniden yazıldı: hep aynı an, kopya ile makbuz.
   2. sınav, 7 kesitten 207 kopya. Oynanmış 153 kopyanın 152 tanesi yakalandı. Dürüst 54 kopyanın 4 tanesine "farklı" dendi: siyah şeridin yanında yarım piksellik kayma, parlaklık ayarıyla siyaha yapışan koyu sahneler, tek karelik renk oynaması.
@@ -127,10 +149,10 @@ BURAYA NASIL GELİNDİ
   Üçüncü cevap 5. sınavdan sonra eklendi; sınırı beş sınavın kayıtlarından seçildi.
   6. sınav, 13 kesitten 257 kopya, kesitlerin hepsi yeni. Oynanmış 127 kopyanın 126 tanesi gösterildi. Dürüst 130 kopyanın 2 tanesine "farklı" dendi; ikisi de saniyede 60 karelik bir kesittendi: kopyalarda karelerin üçte ikisi atılmıştı, örnek kare ile ardındaki kare de atılanların içindeydi. Makbuz artık böyle filmlerin hızlı sahnelerinde, saniyenin on altıda biri içindeki bütün kareleri saklıyor.
   6. ile 7. sınav arasında denetçi, ayar için ayrılmış 81 kesitin rastgele işlenmiş 981 dürüst kopyasında daha koşuldu. 9 tanesine "farklı" dendi. Her birinin sebebi ölçülüp giderildi: siyah çerçeve içinde küçültülürken koyulaştırılmış film, siyah şerit yanında hareketli kamerayla çekilmiş iki görüntü, kendi kenarı koyu olan film, eklenmiş ince kenar, yanıp sönen yazı, rüzgârlı seste ses dengeleyici, berrak bir sesin yanına gürültü koyacak kadar sıkıştırılmış ses ve kodlayıcının kendi hışırtısıyla değiştirdiği düz bir hışırtı.
-  7. sınav, daha önce hiç açılmamış 13 kesit: yukarıdaki sonuç.
+  7. sınav, daha önce hiç açılmamış 13 kesit; 8. ve 9. sınav, kutular: yukarıdaki sonuçlar.
 
 SINIRI NE BELİRLİYOR
-  Makbuz yarım saniyede bir küçük kare (en çok 240 kare; iki dakikadan uzun filmde saniyeye düşen kare azalır), hızlı sahnede onun hemen ardındaki kareleri ve sesin izini taşır. Daha kısa süren ya da görüntünün yaklaşık yirmide birinden küçük bir yerde kalan oynama, çevresine kutu çizilince görülür. İnce desenin üstündeki ince mozaik küçük karede ortalanıp kaybolur; onu da kutu yakalar.
+  Makbuz yarım saniyede bir küçük kare (en çok 240 kare; iki dakikadan uzun filmde saniyeye düşen kare azalır), hızlı sahnede onun hemen ardındaki kareleri ve sesin izini taşır. Yarım saniye ve daha uzun süren değişikliği görür; yer küçüldükçe değişikliğin daha uzun ve daha belirgin olması gerekir. Çevresine kutu çizilen sayıda ya da yazıda tek bir rakamın değiştiğini de görür. Yarım saniyeden kısa bir değişiklik, kutu olsa da olmasa da iki örneğin arasına düşebilir.
   Hem kırpılmış hem kesilmiş ya da ekrandan çekilmiş kopya, eşleşmedi diye bildirilir.
   Hızı değiştirilmiş kopyanın sesi ölçülmez; sayfa bunu söyler.
   İki üç saniyelik kesitte küçük bir hız değişikliği aynı film diye geçebilir.
